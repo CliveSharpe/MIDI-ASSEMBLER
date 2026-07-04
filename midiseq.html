@@ -131,6 +131,24 @@
       flex-wrap: wrap;
     }
 
+    .loop-count {
+      width: 68px;
+      background: #242424;
+      color: #eee;
+    }
+
+    button.loop-active {
+      background: linear-gradient(180deg, #ffb3b3 0%, #d45c5c 45%, #932424 100%);
+      border-color: #ff8a8a;
+      color: #fff4f4;
+      text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.35);
+      box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        0 1px 2px rgba(0, 0, 0, 0.45);
+      transform: translateY(1px);
+    }
+
     .track-bar {
       display: grid;
       grid-template-columns: repeat(16, 54px);
@@ -243,7 +261,7 @@
   <div class="panel">
     Record mode writes into the selected track and advances on note release.
     Press <b>Space</b> while recording to insert a rest and advance. Use the track buttons to switch
-    between 16 MIDI tracks, and the row buttons to transpose, duplicate, solo, add, or remove rows.
+    between 16 MIDI tracks, and the row buttons to transpose, duplicate, solo, add, remove, or loop rows.
   </div>
 
   <script>
@@ -254,7 +272,8 @@
     const PPQN = 480;
     const STEP_TICKS = PPQN / 4;
     const PROJECT_TYPE = "midiseq-project";
-    const PROJECT_VERSION = 1;
+    const PROJECT_VERSION = 2;
+    const MAX_LOOP_COUNT = 999;
     const FLASH_MS = 180;
     const textEncoder = new TextEncoder();
     const textDecoder = new TextDecoder();
@@ -297,13 +316,23 @@
     const pendingRecordedNotes = new Map();
     const tracks = Array.from({ length: TRACK_COUNT }, (_, index) => createEmptyTrack(index));
 
+    function createEmptyRowLoop() {
+      return {
+        start: false,
+        end: false,
+        count: 2
+      };
+    }
+
     function createEmptyTrack(index) {
       return {
         sequence: Array.from({ length: STEPS_PER_ROW }, () => ({ rest: true })),
+        rowLoops: [createEmptyRowLoop()],
         selectedIndex: 0,
         playIndex: 0,
         soloRowIndex: null,
-        outputChannel: index % 16
+        outputChannel: index % 16,
+        loopRuntime: new Map()
       };
     }
 
@@ -335,8 +364,30 @@
     }
 
     function clampTrackIndices(track) {
+      syncTrackRowLoops(track);
       track.selectedIndex = Math.max(0, Math.min(track.selectedIndex, totalSteps(track) - 1));
       track.playIndex = Math.max(0, Math.min(track.playIndex, totalSteps(track) - 1));
+    }
+
+    function syncTrackRowLoops(track) {
+      const expectedRows = rowCount(track);
+      if (!Array.isArray(track.rowLoops)) {
+        track.rowLoops = [];
+      }
+
+      while (track.rowLoops.length < expectedRows) {
+        track.rowLoops.push(createEmptyRowLoop());
+      }
+
+      if (track.rowLoops.length > expectedRows) {
+        track.rowLoops.length = expectedRows;
+      }
+
+      return track.rowLoops;
+    }
+
+    function resetTrackLoopRuntime(track) {
+      track.loopRuntime = new Map();
     }
 
     function playbackBounds(track) {
@@ -348,6 +399,7 @@
     }
 
     function resetTrackPlaybackCursor(track) {
+      resetTrackLoopRuntime(track);
       track.playIndex = playbackBounds(track).start;
     }
 
@@ -359,6 +411,132 @@
     function cloneStep(item) {
       if (!item) return null;
       return { ...item };
+    }
+
+    function normalizeLoopCount(value, fallback = 2) {
+      return clampNumber(value, fallback, 0, MAX_LOOP_COUNT);
+    }
+
+    function normalizeRowLoop(marker) {
+      return {
+        start: Boolean(marker?.start),
+        end: Boolean(marker?.end),
+        count: normalizeLoopCount(marker?.count, 2)
+      };
+    }
+
+    function serializeRowLoop(marker) {
+      const normalized = normalizeRowLoop(marker);
+      return {
+        start: normalized.start,
+        end: normalized.end,
+        count: normalized.count
+      };
+    }
+
+    function describeLoopCount(count) {
+      return count === 0 ? "endlessly" : `${count} time${count === 1 ? "" : "s"}`;
+    }
+
+    function loopStatusText(track, rowIndex) {
+      const marker = syncTrackRowLoops(track)[rowIndex];
+      const parts = [];
+      if (marker.start) {
+        parts.push(`start (${describeLoopCount(marker.count)})`);
+      }
+      if (marker.end) {
+        parts.push("end");
+      }
+      return parts.length ? parts.join(", ") : "cleared";
+    }
+
+    function applyLoopMarkerChange(rowIndex, message) {
+      const track = currentTrack();
+      resetTrackLoopRuntime(track);
+      renderGrid();
+      if (isPlaying) {
+        restartPlaybackForScope();
+      }
+      setStatus(`${message} Row ${rowIndex + 1} loop markers on track ${selectedTrackIndex + 1}: ${loopStatusText(track, rowIndex)}.`);
+    }
+
+    function toggleLoopStart(rowIndex) {
+      const track = currentTrack();
+      const marker = syncTrackRowLoops(track)[rowIndex];
+      marker.start = !marker.start;
+      applyLoopMarkerChange(rowIndex, marker.start ? "Enabled" : "Disabled");
+    }
+
+    function toggleLoopEnd(rowIndex) {
+      const track = currentTrack();
+      const marker = syncTrackRowLoops(track)[rowIndex];
+      marker.end = !marker.end;
+      applyLoopMarkerChange(rowIndex, marker.end ? "Enabled" : "Disabled");
+    }
+
+    function setLoopCount(rowIndex, value) {
+      const track = currentTrack();
+      const marker = syncTrackRowLoops(track)[rowIndex];
+      marker.count = normalizeLoopCount(value, marker.count);
+      applyLoopMarkerChange(rowIndex, "Updated");
+    }
+
+    function buildRowLoopsByEnd(track) {
+      const loopsByEnd = Array.from({ length: rowCount(track) }, () => []);
+      const openLoops = [];
+
+      syncTrackRowLoops(track).forEach((marker, rowIndex) => {
+        if (marker.start) {
+          openLoops.push({
+            startRowIndex: rowIndex,
+            count: normalizeLoopCount(marker.count, 2)
+          });
+        }
+
+        if (marker.end && openLoops.length) {
+          const loop = openLoops.pop();
+          loopsByEnd[rowIndex].push({
+            startRowIndex: loop.startRowIndex,
+            endRowIndex: rowIndex,
+            count: loop.count
+          });
+        }
+      });
+
+      const lastRowIndex = loopsByEnd.length - 1;
+      while (openLoops.length) {
+        const loop = openLoops.pop();
+        loopsByEnd[lastRowIndex].push({
+          startRowIndex: loop.startRowIndex,
+          endRowIndex: lastRowIndex,
+          count: loop.count
+        });
+      }
+
+      return loopsByEnd;
+    }
+
+    function loopRuntimeKey(loop) {
+      return `${loop.startRowIndex}:${loop.endRowIndex}`;
+    }
+
+    function shouldJumpForLoop(track, loop) {
+      if (loop.count === 0) {
+        return true;
+      }
+
+      const key = loopRuntimeKey(loop);
+      const remainingRepeats = track.loopRuntime.has(key)
+        ? track.loopRuntime.get(key)
+        : Math.max(0, loop.count - 1);
+
+      if (remainingRepeats > 0) {
+        track.loopRuntime.set(key, remainingRepeats - 1);
+        return true;
+      }
+
+      track.loopRuntime.delete(key);
+      return false;
     }
 
     function flashRowButton(kind, rowIndex) {
@@ -524,10 +702,12 @@
       const track = currentTrack();
       const insertAt = (afterRowIndex + 1) * STEPS_PER_ROW;
       track.sequence.splice(insertAt, 0, ...Array.from({ length: STEPS_PER_ROW }, () => ({ rest: true })));
+      track.rowLoops.splice(afterRowIndex + 1, 0, createEmptyRowLoop());
 
       if (track.selectedIndex >= insertAt) track.selectedIndex += STEPS_PER_ROW;
       if (track.playIndex >= insertAt) track.playIndex += STEPS_PER_ROW;
       shiftPendingRecordedNotes(insertAt, STEPS_PER_ROW, selectedTrackIndex);
+      resetTrackLoopRuntime(track);
       clampTrackIndices(track);
       renderGrid();
       setStatus(`Added row ${afterRowIndex + 2} on track ${selectedTrackIndex + 1}.`);
@@ -539,6 +719,7 @@
 
       const { start, end } = rowBounds(rowIndex);
       track.sequence.splice(start, STEPS_PER_ROW);
+      track.rowLoops.splice(rowIndex, 1);
 
       if (track.selectedIndex >= end) {
         track.selectedIndex -= STEPS_PER_ROW;
@@ -559,6 +740,7 @@
       }
 
       removePendingRecordedNotesInRange(start, end, selectedTrackIndex);
+      resetTrackLoopRuntime(track);
       clampTrackIndices(track);
       renderGrid();
       setStatus(`Removed row ${rowIndex + 1} from track ${selectedTrackIndex + 1}.`);
@@ -609,23 +791,28 @@
     function serializeTrack(track) {
       return {
         sequence: track.sequence.map(serializeStep),
+        rowLoops: syncTrackRowLoops(track).map(serializeRowLoop),
         selectedIndex: track.selectedIndex,
         soloRowIndex: track.soloRowIndex,
         outputChannel: track.outputChannel
       };
     }
 
-    function normalizeTrack(rawTrack, index) {
+    function normalizeTrack(rawTrack, index, projectVersion = PROJECT_VERSION) {
       const outputChannel = clampNumber(rawTrack?.outputChannel ?? rawTrack?.midiChannel, index % 16, 0, 15);
       const rawSequence = Array.isArray(rawTrack?.sequence) ? rawTrack.sequence.map(item => deserializeStep(item, outputChannel)) : [];
       const paddedLength = normalizeSequenceLength(rawSequence.length || STEPS_PER_ROW);
       const sequence = Array.from({ length: paddedLength }, (_, stepIndex) => rawSequence[stepIndex] ?? { rest: true });
+      const totalRows = paddedLength / STEPS_PER_ROW;
+      const rawRowLoops = projectVersion >= 2 && Array.isArray(rawTrack?.rowLoops) ? rawTrack.rowLoops : [];
       const track = {
         sequence,
+        rowLoops: Array.from({ length: totalRows }, (_, rowIndex) => normalizeRowLoop(rawRowLoops[rowIndex])),
         selectedIndex: clampNumber(rawTrack?.selectedIndex, 0, 0, paddedLength - 1),
         playIndex: 0,
         soloRowIndex: null,
-        outputChannel
+        outputChannel,
+        loopRuntime: new Map()
       };
 
       const maxRowIndex = rowCount(track) - 1;
@@ -767,6 +954,7 @@
 
         const controlsEl = document.createElement("div");
         controlsEl.className = "row-controls";
+        const loopMarker = syncTrackRowLoops(track)[rowIndex];
 
         const downBtn = document.createElement("button");
         downBtn.textContent = "[-]";
@@ -803,7 +991,32 @@
         pasteBtn.classList.toggle("flash", flashedPasteRowIndex === rowIndex);
         pasteBtn.addEventListener("click", () => pasteRow(rowIndex));
 
-        controlsEl.append(downBtn, upBtn, addBtn, removeBtn, soloBtn, copyBtn, pasteBtn);
+        const loopCountInput = document.createElement("input");
+        loopCountInput.type = "number";
+        loopCountInput.min = "0";
+        loopCountInput.max = String(MAX_LOOP_COUNT);
+        loopCountInput.value = String(loopMarker.count);
+        loopCountInput.className = "loop-count";
+        loopCountInput.title = "Loop count. Use 0 to loop endlessly.";
+        loopCountInput.addEventListener("click", event => event.stopPropagation());
+        loopCountInput.addEventListener("change", () => {
+          loopCountInput.value = String(normalizeLoopCount(loopCountInput.value, loopMarker.count));
+          setLoopCount(rowIndex, loopCountInput.value);
+        });
+
+        const loopStartBtn = document.createElement("button");
+        loopStartBtn.textContent = "Loop Start";
+        loopStartBtn.classList.toggle("loop-active", loopMarker.start);
+        loopStartBtn.title = "Marks the first row in a loop. Use 0 for an endless loop.";
+        loopStartBtn.addEventListener("click", () => toggleLoopStart(rowIndex));
+
+        const loopEndBtn = document.createElement("button");
+        loopEndBtn.textContent = "Loop End";
+        loopEndBtn.classList.toggle("loop-active", loopMarker.end);
+        loopEndBtn.title = "Marks the last row in a loop.";
+        loopEndBtn.addEventListener("click", () => toggleLoopEnd(rowIndex));
+
+        controlsEl.append(downBtn, upBtn, addBtn, removeBtn, soloBtn, copyBtn, pasteBtn, loopCountInput, loopStartBtn, loopEndBtn);
         rowEl.append(rowCellsEl, controlsEl);
         gridEl.appendChild(rowEl);
       }
@@ -949,6 +1162,17 @@
     }
 
     function advanceTrackPlayback(track) {
+      if (track.soloRowIndex === null && track.playIndex % STEPS_PER_ROW === STEPS_PER_ROW - 1) {
+        const rowIndex = Math.floor(track.playIndex / STEPS_PER_ROW);
+        const loopsEndingHere = buildRowLoopsByEnd(track)[rowIndex];
+        for (const loop of loopsEndingHere) {
+          if (shouldJumpForLoop(track, loop)) {
+            track.playIndex = loop.startRowIndex * STEPS_PER_ROW;
+            return;
+          }
+        }
+      }
+
       const { start, end } = playbackBounds(track);
       track.playIndex += 1;
       if (track.playIndex >= end) {
@@ -1270,10 +1494,12 @@
       const firstNoteChannel = parsedTrack.noteOns[0]?.channel ?? (index % 16);
       return {
         sequence,
+        rowLoops: Array.from({ length: sequenceLength / STEPS_PER_ROW }, () => createEmptyRowLoop()),
         selectedIndex: 0,
         playIndex: 0,
         soloRowIndex: null,
-        outputChannel: firstNoteChannel
+        outputChannel: firstNoteChannel,
+        loopRuntime: new Map()
       };
     }
 
@@ -1283,11 +1509,12 @@
         throw new Error("Unsupported project file.");
       }
 
+      const projectVersion = Number.isInteger(project?.version) ? project.version : 1;
       prepareForLoad();
       bpmEl.value = clampNumber(project.bpm, 90, 20, 300);
       playScope = project.playScope === "all" ? "all" : "selected";
 
-      const nextTracks = Array.from({ length: TRACK_COUNT }, (_, index) => normalizeTrack(project.tracks?.[index], index));
+      const nextTracks = Array.from({ length: TRACK_COUNT }, (_, index) => normalizeTrack(project.tracks?.[index], index, projectVersion));
       replaceTracks(nextTracks, project.selectedTrackIndex ?? 0);
       setStatus("Loaded project file.");
     }
@@ -1392,7 +1619,9 @@
     clearAllBtn.addEventListener("click", () => {
       const track = currentTrack();
       track.sequence = Array.from({ length: track.sequence.length }, () => ({ rest: true }));
+      track.rowLoops = Array.from({ length: rowCount(track) }, () => createEmptyRowLoop());
       track.soloRowIndex = null;
+      resetTrackLoopRuntime(track);
       clearPendingRecordedNotesForTrack(selectedTrackIndex);
       renderGrid();
       renderTrackBar();
