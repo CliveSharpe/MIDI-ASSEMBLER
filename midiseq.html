@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kronos → WebMIDI Step Sequencer</title>
+  <style>
+    body {
+      font-family: system-ui, Arial, sans-serif;
+      background: #181818;
+      color: #f2f2f2;
+      margin: 0;
+      padding: 24px;
+    }
+
+    h1 {
+      margin: 0 0 20px;
+      font-size: 42px;
+      text-align: center;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-family: Impact, Haettenschweiler, "Arial Black", "Segoe UI", sans-serif;
+      color: #ffcc00;
+      text-shadow:
+        0 0 8px rgba(255, 204, 0, 0.35),
+        0 0 18px rgba(59, 108, 255, 0.35),
+        3px 3px 0 #111;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    button, input {
+      font-size: 15px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid #5e5e5e;
+    }
+
+    button {
+      background: linear-gradient(180deg, #d9d9d9 0%, #b7b7b7 45%, #7d7d7d 100%);
+      color: #111;
+      font-weight: 600;
+      cursor: pointer;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+        0 2px 3px rgba(0, 0, 0, 0.4);
+      transition: transform 0.06s ease, box-shadow 0.06s ease, filter 0.06s ease, border-color 0.06s ease;
+    }
+
+    button:hover:not(:disabled) {
+      filter: brightness(1.03);
+    }
+
+    button.active {
+      background: linear-gradient(180deg, #8f8f8f 0%, #737373 45%, #575757 100%);
+      border-color: #a9a9a9;
+      color: #f2f2f2;
+      text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.35);
+      box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        0 1px 2px rgba(0, 0, 0, 0.45);
+      transform: translateY(1px);
+    }
+
+    .status, .monitor {
+      margin-bottom: 12px;
+      color: #ccc;
+      font-size: 14px;
+      white-space: pre-wrap;
+    }
+
+    .ok { color: #9be89b; }
+    .bad { color: #ff9b9b; }
+
+    button:active:not(:disabled),
+    button.flash {
+      background: linear-gradient(180deg, #f2d39d 0%, #d7a85c 50%, #a7752a 100%);
+      border-color: #edc884;
+      color: #241700;
+      text-shadow: 0 1px 0 rgba(255, 247, 224, 0.55);
+      box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 250, 232, 0.4);
+      transform: translateY(1px);
+      filter: none;
+    }
+
+    button:disabled {
+      background: linear-gradient(180deg, #8b8b8b 0%, #6e6e6e 45%, #555 100%);
+      border-color: #444;
+      color: #d0d0d0;
+      text-shadow: none;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+
+    .grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      user-select: none;
+    }
+
+    .grid-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .row-cells {
+      display: grid;
+      grid-template-columns: repeat(16, 54px);
+      gap: 4px;
+    }
+
+    .row-controls {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .track-bar {
+      display: grid;
+      grid-template-columns: repeat(16, 54px);
+      gap: 4px;
+      margin-bottom: 16px;
+      width: max-content;
+    }
+
+    .track-bar button {
+      min-width: 54px;
+    }
+
+    .play-mode {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .cell {
+      border: 1px solid #444;
+      background: #242424;
+      color: #eee;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cell.selected {
+      outline: 2px solid #ffcc00;
+      background: #3a331c;
+    }
+
+    .cell.has-note { background: #244028; }
+
+    .cell.rest {
+      background: #303030;
+      color: #999;
+    }
+
+    .cell.playing {
+      box-shadow: 0 0 0 2px #00e5ff inset;
+      background: #1e5964;
+    }
+
+    .cell small {
+      position: absolute;
+      bottom: 2px;
+      right: 4px;
+      color: #aaa;
+      font-size: 9px;
+    }
+
+    .panel {
+      margin-top: 16px;
+      max-width: 980px;
+      color: #bbb;
+      line-height: 1.45;
+      font-size: 14px;
+      background: #202020;
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 12px;
+    }
+  </style>
+</head>
+<body>
+  <h1>MEGA TRACKER!!</h1>
+
+  <div class="controls">
+    <label>
+      BPM
+      <input id="bpm" type="number" min="20" max="300" value="90" />
+    </label>
+
+    <label>
+      Track Output Channel
+      <input id="outChannel" type="number" min="1" max="16" value="1" />
+    </label>
+
+    <button id="testBtn">Test Output C4</button>
+    <button id="resetBtn">Reset Notes</button>
+    <button id="refreshBtn">Refresh MIDI Ports</button>
+    <button id="saveMidiBtn">Save MIDI</button>
+    <button id="saveProjectBtn">Save Project</button>
+    <button id="loadFileBtn">Load File</button>
+  </div>
+
+  <div id="status" class="status">Waiting for MIDI access...</div>
+  <div id="monitor" class="monitor">MIDI monitor: none yet.</div>
+  <input id="loadFileInput" type="file" accept=".mid,.midi,.json,.midiseq.json,audio/midi,audio/x-midi,application/json" hidden />
+  <div class="play-mode">
+    <button id="playBtn">Play</button>
+    <button id="playSelectedModeBtn" class="active">Play Selected Track</button>
+    <button id="playAllModeBtn">Play All Tracks</button>
+    <button id="recordBtn">Record</button>
+    <button id="clearCellBtn">Clear Cell</button>
+    <button id="clearAllBtn" class="danger">Clear Track</button>
+  </div>
+  <div id="trackBar" class="track-bar"></div>
+
+  <div id="grid" class="grid"></div>
+
+  <div class="panel">
+    Record mode writes into the selected track and advances on note release.
+    Press <b>Space</b> while recording to insert a rest and advance. Use the track buttons to switch
+    between 16 MIDI tracks, and the row buttons to transpose, duplicate, solo, add, or remove rows.
+  </div>
+
+  <script>
+    const PREFERRED_INPUT_NAMES = ["kronos"];
+    const PREFERRED_OUTPUT_NAMES = ["webmidi", "loopmidi", "loop midi", "loop"];
+    const TRACK_COUNT = 16;
+    const STEPS_PER_ROW = 16;
+    const PPQN = 480;
+    const STEP_TICKS = PPQN / 4;
+    const PROJECT_TYPE = "midiseq-project";
+    const PROJECT_VERSION = 1;
+    const FLASH_MS = 180;
+    const textEncoder = new TextEncoder();
+    const textDecoder = new TextDecoder();
+
+    const gridEl = document.getElementById("grid");
+    const trackBarEl = document.getElementById("trackBar");
+    const bpmEl = document.getElementById("bpm");
+    const outChannelEl = document.getElementById("outChannel");
+    const playBtn = document.getElementById("playBtn");
+    const recordBtn = document.getElementById("recordBtn");
+    const testBtn = document.getElementById("testBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const refreshBtn = document.getElementById("refreshBtn");
+    const saveMidiBtn = document.getElementById("saveMidiBtn");
+    const saveProjectBtn = document.getElementById("saveProjectBtn");
+    const loadFileBtn = document.getElementById("loadFileBtn");
+    const loadFileInput = document.getElementById("loadFileInput");
+    const playSelectedModeBtn = document.getElementById("playSelectedModeBtn");
+    const playAllModeBtn = document.getElementById("playAllModeBtn");
+    const clearCellBtn = document.getElementById("clearCellBtn");
+    const clearAllBtn = document.getElementById("clearAllBtn");
+    const statusEl = document.getElementById("status");
+    const monitorEl = document.getElementById("monitor");
+
+    let midiAccess = null;
+    let midiInput = null;
+    let midiOutput = null;
+    let selectedTrackIndex = 0;
+    let playScope = "selected";
+    let isRecording = false;
+    let isPlaying = false;
+    let playTimer = null;
+    let copiedRow = null;
+    let flashedCopyRowIndex = null;
+    let flashedPasteRowIndex = null;
+    let copyFlashTimer = null;
+    let pasteFlashTimer = null;
+
+    const noteNames = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+    const pendingRecordedNotes = new Map();
+    const tracks = Array.from({ length: TRACK_COUNT }, (_, index) => createEmptyTrack(index));
+
+    function createEmptyTrack(index) {
+      return {
+        sequence: Array.from({ length: STEPS_PER_ROW }, () => ({ rest: true })),
+        selectedIndex: 0,
+        playIndex: 0,
+        soloRowIndex: null,
+        outputChannel: index % 16
+      };
+    }
+
+    function currentTrack() {
+      return tracks[selectedTrackIndex];
+    }
+
+    function totalSteps(track = currentTrack()) {
+      return track.sequence.length;
+    }
+
+    function rowCount(track = currentTrack()) {
+      return Math.max(1, Math.ceil(totalSteps(track) / STEPS_PER_ROW));
+    }
+
+    function rowBounds(rowIndex) {
+      const start = rowIndex * STEPS_PER_ROW;
+      return { start, end: start + STEPS_PER_ROW };
+    }
+
+    function normalizeSequenceLength(length) {
+      return Math.max(STEPS_PER_ROW, Math.ceil(length / STEPS_PER_ROW) * STEPS_PER_ROW);
+    }
+
+    function clampNumber(value, fallback, min, max) {
+      const num = Number(value);
+      if (!Number.isFinite(num)) return fallback;
+      return Math.max(min, Math.min(max, num));
+    }
+
+    function clampTrackIndices(track) {
+      track.selectedIndex = Math.max(0, Math.min(track.selectedIndex, totalSteps(track) - 1));
+      track.playIndex = Math.max(0, Math.min(track.playIndex, totalSteps(track) - 1));
+    }
+
+    function playbackBounds(track) {
+      if (track.soloRowIndex === null) {
+        return { start: 0, end: totalSteps(track) };
+      }
+
+      return rowBounds(track.soloRowIndex);
+    }
+
+    function resetTrackPlaybackCursor(track) {
+      track.playIndex = playbackBounds(track).start;
+    }
+
+    function noteName(noteNumber) {
+      const octave = Math.floor(noteNumber / 12) - 1;
+      return noteNames[noteNumber % 12] + octave;
+    }
+
+    function cloneStep(item) {
+      if (!item) return null;
+      return { ...item };
+    }
+
+    function flashRowButton(kind, rowIndex) {
+      if (kind === "copy") {
+        clearTimeout(copyFlashTimer);
+        flashedCopyRowIndex = rowIndex;
+      } else {
+        clearTimeout(pasteFlashTimer);
+        flashedPasteRowIndex = rowIndex;
+      }
+
+      renderGrid();
+
+      const timer = setTimeout(() => {
+        if (kind === "copy") {
+          flashedCopyRowIndex = null;
+          copyFlashTimer = null;
+        } else {
+          flashedPasteRowIndex = null;
+          pasteFlashTimer = null;
+        }
+        renderGrid();
+      }, FLASH_MS);
+
+      if (kind === "copy") {
+        copyFlashTimer = timer;
+      } else {
+        pasteFlashTimer = timer;
+      }
+    }
+
+    function outputChannel() {
+      return Math.max(0, Math.min(15, Number(outChannelEl.value || 1) - 1));
+    }
+
+    function syncOutputChannelInput() {
+      outChannelEl.value = currentTrack().outputChannel + 1;
+    }
+
+    function activePlaybackTracks() {
+      return playScope === "all" ? tracks : [currentTrack()];
+    }
+
+    function updatePlayModeButtons() {
+      playSelectedModeBtn.classList.toggle("active", playScope === "selected");
+      playAllModeBtn.classList.toggle("active", playScope === "all");
+    }
+
+    function restartPlaybackForScope() {
+      if (!isPlaying) return;
+
+      clearTimeout(playTimer);
+      playTimer = null;
+      activePlaybackTracks().forEach(resetTrackPlaybackCursor);
+      tick();
+    }
+
+    function setRecordingEnabled(enabled) {
+      isRecording = enabled;
+      pendingRecordedNotes.clear();
+      recordBtn.classList.toggle("active", isRecording);
+      recordBtn.textContent = isRecording ? "Recording" : "Record";
+    }
+
+    function advanceSelectedCell(track = currentTrack()) {
+      track.selectedIndex = (track.selectedIndex + 1) % totalSteps(track);
+      renderGrid();
+    }
+
+    function matchesAny(name, wanted) {
+      const normalized = (name || "").toLowerCase();
+      return wanted.some(wantedName => normalized.includes(wantedName));
+    }
+
+    function trackHasContent(track) {
+      return track.sequence.some(item => item && !item.rest);
+    }
+
+    function shiftPendingRecordedNotes(startIndex, delta, trackIndex) {
+      for (const [noteKey, info] of pendingRecordedNotes.entries()) {
+        if (info.trackIndex === trackIndex && info.stepIndex >= startIndex) {
+          pendingRecordedNotes.set(noteKey, { ...info, stepIndex: info.stepIndex + delta });
+        }
+      }
+    }
+
+    function removePendingRecordedNotesInRange(startIndex, endIndex, trackIndex) {
+      for (const [noteKey, info] of pendingRecordedNotes.entries()) {
+        if (info.trackIndex !== trackIndex) continue;
+
+        if (info.stepIndex >= startIndex && info.stepIndex < endIndex) {
+          pendingRecordedNotes.delete(noteKey);
+        } else if (info.stepIndex >= endIndex) {
+          pendingRecordedNotes.set(noteKey, { ...info, stepIndex: info.stepIndex - STEPS_PER_ROW });
+        }
+      }
+    }
+
+    function clearPendingRecordedNotesForRange(startIndex, endIndex, trackIndex) {
+      for (const [noteKey, info] of pendingRecordedNotes.entries()) {
+        if (info.trackIndex === trackIndex && info.stepIndex >= startIndex && info.stepIndex < endIndex) {
+          pendingRecordedNotes.delete(noteKey);
+        }
+      }
+    }
+
+    function clearPendingRecordedNotesForTrack(trackIndex) {
+      for (const [noteKey, info] of pendingRecordedNotes.entries()) {
+        if (info.trackIndex === trackIndex) {
+          pendingRecordedNotes.delete(noteKey);
+        }
+      }
+    }
+
+    function canTransposeRow(rowIndex, track = currentTrack(), delta) {
+      const { start, end } = rowBounds(rowIndex);
+      return track.sequence
+        .slice(start, end)
+        .every(item => !item || item.rest || (item.note + delta >= 0 && item.note + delta <= 127));
+    }
+
+    function transposeRow(rowIndex, delta) {
+      const track = currentTrack();
+      if (!canTransposeRow(rowIndex, track, delta)) return;
+
+      const { start, end } = rowBounds(rowIndex);
+      for (let index = start; index < end; index++) {
+        const item = track.sequence[index];
+        if (item && !item.rest) {
+          item.note += delta;
+        }
+      }
+
+      renderGrid();
+      setStatus(`Transposed row ${rowIndex + 1} on track ${selectedTrackIndex + 1} by ${delta > 0 ? "+" : ""}${delta} semitone.`);
+    }
+
+    function copyRow(rowIndex) {
+      const track = currentTrack();
+      const { start, end } = rowBounds(rowIndex);
+      copiedRow = track.sequence.slice(start, end).map(cloneStep);
+      flashRowButton("copy", rowIndex);
+      setStatus(`Copied row ${rowIndex + 1} from track ${selectedTrackIndex + 1}.`);
+    }
+
+    function pasteRow(rowIndex) {
+      if (!copiedRow) return;
+
+      const track = currentTrack();
+      const { start, end } = rowBounds(rowIndex);
+      clearPendingRecordedNotesForRange(start, end, selectedTrackIndex);
+
+      for (let index = start; index < end; index++) {
+        track.sequence[index] = cloneStep(copiedRow[index - start]);
+      }
+
+      flashRowButton("paste", rowIndex);
+      renderGrid();
+      setStatus(`Pasted into row ${rowIndex + 1} on track ${selectedTrackIndex + 1}.`);
+    }
+
+    function addRow(afterRowIndex) {
+      const track = currentTrack();
+      const insertAt = (afterRowIndex + 1) * STEPS_PER_ROW;
+      track.sequence.splice(insertAt, 0, ...Array.from({ length: STEPS_PER_ROW }, () => ({ rest: true })));
+
+      if (track.selectedIndex >= insertAt) track.selectedIndex += STEPS_PER_ROW;
+      if (track.playIndex >= insertAt) track.playIndex += STEPS_PER_ROW;
+      shiftPendingRecordedNotes(insertAt, STEPS_PER_ROW, selectedTrackIndex);
+      clampTrackIndices(track);
+      renderGrid();
+      setStatus(`Added row ${afterRowIndex + 2} on track ${selectedTrackIndex + 1}.`);
+    }
+
+    function removeRow(rowIndex) {
+      const track = currentTrack();
+      if (rowCount(track) === 1) return;
+
+      const { start, end } = rowBounds(rowIndex);
+      track.sequence.splice(start, STEPS_PER_ROW);
+
+      if (track.selectedIndex >= end) {
+        track.selectedIndex -= STEPS_PER_ROW;
+      } else if (track.selectedIndex >= start) {
+        track.selectedIndex = Math.min(start, totalSteps(track) - 1);
+      }
+
+      if (track.playIndex >= end) {
+        track.playIndex -= STEPS_PER_ROW;
+      } else if (track.playIndex >= start) {
+        track.playIndex = Math.min(start, totalSteps(track) - 1);
+      }
+
+      if (track.soloRowIndex === rowIndex) {
+        track.soloRowIndex = null;
+      } else if (track.soloRowIndex !== null && track.soloRowIndex > rowIndex) {
+        track.soloRowIndex -= 1;
+      }
+
+      removePendingRecordedNotesInRange(start, end, selectedTrackIndex);
+      clampTrackIndices(track);
+      renderGrid();
+      setStatus(`Removed row ${rowIndex + 1} from track ${selectedTrackIndex + 1}.`);
+    }
+
+    function toggleSoloRow(rowIndex) {
+      const track = currentTrack();
+      track.soloRowIndex = track.soloRowIndex === rowIndex ? null : rowIndex;
+
+      if (isPlaying) {
+        resetTrackPlaybackCursor(track);
+      }
+
+      renderGrid();
+
+      if (track.soloRowIndex === null) {
+        setStatus(`Solo cleared on track ${selectedTrackIndex + 1}.`);
+      } else {
+        setStatus(`Solo enabled for row ${rowIndex + 1} on track ${selectedTrackIndex + 1}.`);
+      }
+    }
+
+    function serializeStep(item) {
+      if (!item) return null;
+      if (item.rest) return { rest: true };
+
+      return {
+        note: clampNumber(item.note, 60, 0, 127),
+        velocity: clampNumber(item.velocity, 100, 1, 127),
+        channel: clampNumber(item.channel, 0, 0, 15)
+      };
+    }
+
+    function deserializeStep(item, fallbackChannel) {
+      if (!item) return null;
+      if (item.rest) return { rest: true };
+
+      const channel = clampNumber(item.channel, fallbackChannel, 0, 15);
+      return {
+        note: clampNumber(item.note, 60, 0, 127),
+        velocity: clampNumber(item.velocity, 100, 1, 127),
+        keyOn: 0x90 | channel,
+        keyOff: 0x90 | channel,
+        channel
+      };
+    }
+
+    function serializeTrack(track) {
+      return {
+        sequence: track.sequence.map(serializeStep),
+        selectedIndex: track.selectedIndex,
+        soloRowIndex: track.soloRowIndex,
+        outputChannel: track.outputChannel
+      };
+    }
+
+    function normalizeTrack(rawTrack, index) {
+      const outputChannel = clampNumber(rawTrack?.outputChannel ?? rawTrack?.midiChannel, index % 16, 0, 15);
+      const rawSequence = Array.isArray(rawTrack?.sequence) ? rawTrack.sequence.map(item => deserializeStep(item, outputChannel)) : [];
+      const paddedLength = normalizeSequenceLength(rawSequence.length || STEPS_PER_ROW);
+      const sequence = Array.from({ length: paddedLength }, (_, stepIndex) => rawSequence[stepIndex] ?? { rest: true });
+      const track = {
+        sequence,
+        selectedIndex: clampNumber(rawTrack?.selectedIndex, 0, 0, paddedLength - 1),
+        playIndex: 0,
+        soloRowIndex: null,
+        outputChannel
+      };
+
+      const maxRowIndex = rowCount(track) - 1;
+      const requestedSolo = rawTrack?.soloRowIndex;
+      if (Number.isInteger(requestedSolo) && requestedSolo >= 0 && requestedSolo <= maxRowIndex) {
+        track.soloRowIndex = requestedSolo;
+      }
+
+      clampTrackIndices(track);
+      return track;
+    }
+
+    function replaceTracks(nextTracks, nextSelectedTrackIndex = 0) {
+      for (let index = 0; index < TRACK_COUNT; index++) {
+        tracks[index] = nextTracks[index] ?? createEmptyTrack(index);
+        clampTrackIndices(tracks[index]);
+        resetTrackPlaybackCursor(tracks[index]);
+      }
+
+      selectedTrackIndex = clampNumber(nextSelectedTrackIndex, 0, 0, TRACK_COUNT - 1);
+      copiedRow = null;
+      flashedCopyRowIndex = null;
+      flashedPasteRowIndex = null;
+      clearTimeout(copyFlashTimer);
+      clearTimeout(pasteFlashTimer);
+      copyFlashTimer = null;
+      pasteFlashTimer = null;
+      pendingRecordedNotes.clear();
+      syncOutputChannelInput();
+      updatePlayModeButtons();
+      renderTrackBar();
+      renderGrid();
+    }
+
+    function stopPlayback(silent = false) {
+      isPlaying = false;
+      clearTimeout(playTimer);
+      playTimer = null;
+      if (midiOutput) {
+        resetAllNotes(true);
+      }
+      playBtn.classList.remove("active");
+      playBtn.textContent = "Play";
+      renderGrid();
+      if (!silent) {
+        setStatus("Stopped and reset notes.");
+      }
+    }
+
+    function prepareForLoad() {
+      if (isPlaying) {
+        stopPlayback(true);
+      } else if (midiOutput) {
+        resetAllNotes(true);
+      }
+
+      setRecordingEnabled(false);
+      pendingRecordedNotes.clear();
+    }
+
+    function setStatus(msg) {
+      statusEl.textContent = msg;
+    }
+
+    function logMidi(direction, bytes, portName) {
+      const hex = bytes.map(b => "0x" + b.toString(16).padStart(2, "0")).join(" ");
+      monitorEl.textContent = `${direction}: [${bytes.join(", ")}] ${hex} via ${portName || "unknown port"}`;
+    }
+
+    function renderTrackBar() {
+      trackBarEl.innerHTML = "";
+
+      for (let index = 0; index < TRACK_COUNT; index++) {
+        const button = document.createElement("button");
+        button.textContent = index + 1;
+        button.classList.toggle("active", index === selectedTrackIndex);
+        button.title = trackHasContent(tracks[index]) ? `Track ${index + 1} contains data` : `Track ${index + 1} is empty`;
+        button.addEventListener("click", () => {
+          selectedTrackIndex = index;
+          syncOutputChannelInput();
+          renderTrackBar();
+          renderGrid();
+          if (playScope === "selected") {
+            restartPlaybackForScope();
+          }
+          setStatus(`Selected track ${index + 1}.`);
+        });
+        trackBarEl.appendChild(button);
+      }
+    }
+
+    function renderGrid() {
+      const track = currentTrack();
+      clampTrackIndices(track);
+      gridEl.innerHTML = "";
+
+      for (let rowIndex = 0; rowIndex < rowCount(track); rowIndex++) {
+        const rowEl = document.createElement("div");
+        rowEl.className = "grid-row";
+
+        const rowCellsEl = document.createElement("div");
+        rowCellsEl.className = "row-cells";
+
+        const { start, end } = rowBounds(rowIndex);
+        for (let index = start; index < end; index++) {
+          const cell = document.createElement("div");
+          cell.className = "cell";
+
+          const item = track.sequence[index];
+          if (index === track.selectedIndex) cell.classList.add("selected");
+          if (item && !item.rest) cell.classList.add("has-note");
+          if (item && item.rest) cell.classList.add("rest");
+          if (index === track.playIndex && isPlaying) cell.classList.add("playing");
+
+          if (item?.rest) {
+            cell.textContent = "—";
+            cell.title = `Track ${selectedTrackIndex + 1}\nStep ${index + 1}\nRest`;
+          } else if (item) {
+            cell.textContent = noteName(item.note);
+            cell.title =
+              `Track ${selectedTrackIndex + 1}\n` +
+              `Step ${index + 1}\n` +
+              `Note: ${item.note} ${noteName(item.note)}\n` +
+              `Velocity: ${item.velocity}\n` +
+              `Output Channel: ${(track.outputChannel ?? item.channel ?? 0) + 1}`;
+          }
+
+          const step = document.createElement("small");
+          step.textContent = index + 1;
+          cell.appendChild(step);
+
+          cell.addEventListener("click", () => {
+            track.selectedIndex = index;
+            renderGrid();
+          });
+
+          rowCellsEl.appendChild(cell);
+        }
+
+        const controlsEl = document.createElement("div");
+        controlsEl.className = "row-controls";
+
+        const downBtn = document.createElement("button");
+        downBtn.textContent = "[-]";
+        downBtn.disabled = !canTransposeRow(rowIndex, track, -1);
+        downBtn.addEventListener("click", () => transposeRow(rowIndex, -1));
+
+        const upBtn = document.createElement("button");
+        upBtn.textContent = "[+]";
+        upBtn.disabled = !canTransposeRow(rowIndex, track, 1);
+        upBtn.addEventListener("click", () => transposeRow(rowIndex, 1));
+
+        const addBtn = document.createElement("button");
+        addBtn.textContent = "Add";
+        addBtn.addEventListener("click", () => addRow(rowIndex));
+
+        const removeBtn = document.createElement("button");
+        removeBtn.textContent = "Remove";
+        removeBtn.disabled = rowCount(track) === 1;
+        removeBtn.addEventListener("click", () => removeRow(rowIndex));
+
+        const soloBtn = document.createElement("button");
+        soloBtn.textContent = "Solo";
+        soloBtn.classList.toggle("active", track.soloRowIndex === rowIndex);
+        soloBtn.addEventListener("click", () => toggleSoloRow(rowIndex));
+
+        const copyBtn = document.createElement("button");
+        copyBtn.textContent = "Copy";
+        copyBtn.classList.toggle("flash", flashedCopyRowIndex === rowIndex);
+        copyBtn.addEventListener("click", () => copyRow(rowIndex));
+
+        const pasteBtn = document.createElement("button");
+        pasteBtn.textContent = "Paste";
+        pasteBtn.disabled = copiedRow === null;
+        pasteBtn.classList.toggle("flash", flashedPasteRowIndex === rowIndex);
+        pasteBtn.addEventListener("click", () => pasteRow(rowIndex));
+
+        controlsEl.append(downBtn, upBtn, addBtn, removeBtn, soloBtn, copyBtn, pasteBtn);
+        rowEl.append(rowCellsEl, controlsEl);
+        gridEl.appendChild(rowEl);
+      }
+    }
+
+    async function initMidi() {
+      if (!navigator.requestMIDIAccess) {
+        setStatus("Web MIDI is not supported here. Use Chrome or Edge.");
+        return;
+      }
+
+      try {
+        midiAccess = await navigator.requestMIDIAccess({ sysex: false });
+        midiAccess.onstatechange = selectFixedPorts;
+        selectFixedPorts();
+      } catch (err) {
+        setStatus("Could not access MIDI devices: " + err.message);
+      }
+    }
+
+    function selectFixedPorts() {
+      if (!midiAccess) return;
+
+      if (midiInput) midiInput.onmidimessage = null;
+
+      const inputs = Array.from(midiAccess.inputs.values());
+      const outputs = Array.from(midiAccess.outputs.values());
+
+      midiInput = inputs.find(port => matchesAny(port.name, PREFERRED_INPUT_NAMES)) || null;
+      midiOutput = outputs.find(port => matchesAny(port.name, PREFERRED_OUTPUT_NAMES)) || null;
+
+      if (midiInput) {
+        midiInput.onmidimessage = handleMidiMessage;
+      }
+
+      if (midiInput && midiOutput) {
+        setStatus("MIDI ports ready.");
+      } else {
+        setStatus("Could not find one or both MIDI ports.");
+      }
+    }
+
+    function handleMidiMessage(event) {
+      const data = Array.from(event.data);
+      const [status, note, velocity] = data;
+      const command = status & 0xf0;
+      const channel = status & 0x0f;
+
+      logMidi("IN", data, midiInput?.name);
+
+      const isNoteOn = command === 0x90 && velocity > 0;
+      const isNoteOff = command === 0x80 || (command === 0x90 && velocity === 0);
+      if (!isRecording) return;
+
+      const noteKey = `${channel}:${note}`;
+      const track = currentTrack();
+
+      if (isNoteOn) {
+        track.sequence[track.selectedIndex] = {
+          note,
+          velocity,
+          keyOn: status,
+          keyOff: 0x90 | track.outputChannel,
+          channel: track.outputChannel
+        };
+        pendingRecordedNotes.set(noteKey, { trackIndex: selectedTrackIndex, stepIndex: track.selectedIndex });
+        setStatus(`Recorded ${noteName(note)} on track ${selectedTrackIndex + 1} step ${track.selectedIndex + 1}. Release note to advance.`);
+        renderGrid();
+      }
+
+      if (isNoteOff) {
+        const recorded = pendingRecordedNotes.get(noteKey);
+        if (!recorded) return;
+
+        const recordedTrack = tracks[recorded.trackIndex];
+        const recordedStep = recordedTrack.sequence[recorded.stepIndex];
+        if (!recordedStep || recordedStep.note !== note) return;
+
+        recordedStep.keyOff = 0x90 | recordedTrack.outputChannel;
+        pendingRecordedNotes.delete(noteKey);
+
+        if (recordedTrack.selectedIndex === recorded.stepIndex) {
+          advanceSelectedCell(recordedTrack);
+          setStatus(`Advanced track ${recorded.trackIndex + 1} to step ${recordedTrack.selectedIndex + 1}.`);
+        } else if (recorded.trackIndex === selectedTrackIndex) {
+          renderGrid();
+        }
+      }
+    }
+
+    function sendRaw(bytes, label) {
+      if (!midiOutput) {
+        setStatus("No fixed MIDI output found.");
+        return false;
+      }
+
+      midiOutput.send(bytes);
+      logMidi(label, bytes, midiOutput.name);
+      return true;
+    }
+
+    function resetAllNotes(silent = false) {
+      if (!midiOutput) {
+        if (!silent) {
+          setStatus("No fixed MIDI output found.");
+        }
+        return;
+      }
+
+      for (let channel = 0; channel < 16; channel++) {
+        midiOutput.send([0xB0 | channel, 123, 0]);
+        midiOutput.send([0xB0 | channel, 120, 0]);
+
+        for (let note = 0; note < 128; note++) {
+          midiOutput.send([0x90 | channel, note, 0]);
+        }
+      }
+
+      logMidi("OUT reset", [0xB0 | outputChannel(), 123, 0], midiOutput.name);
+    }
+
+    function sendNote(note, velocity, channel, lengthMs = 250) {
+      const noteOn = [0x90 | channel, note, velocity];
+      const noteOff = [0x90 | channel, note, 0];
+
+      if (!sendRaw(noteOn, "OUT note-on")) return;
+
+      setTimeout(() => {
+        sendRaw(noteOff, "OUT note-off");
+      }, lengthMs);
+    }
+
+    function stepDurationMs() {
+      const bpm = Math.max(20, Math.min(300, Number(bpmEl.value) || 90));
+      return (60000 / bpm) / 4;
+    }
+
+    function playTrackStep(track) {
+      const data = track.sequence[track.playIndex];
+      if (!data || data.rest) return;
+
+      sendNote(data.note, data.velocity || 100, track.outputChannel, Math.max(40, stepDurationMs() * 0.85));
+    }
+
+    function advanceTrackPlayback(track) {
+      const { start, end } = playbackBounds(track);
+      track.playIndex += 1;
+      if (track.playIndex >= end) {
+        track.playIndex = start;
+      }
+    }
+
+    function tick() {
+      activePlaybackTracks().forEach(playTrackStep);
+      renderGrid();
+      activePlaybackTracks().forEach(advanceTrackPlayback);
+      playTimer = setTimeout(tick, stepDurationMs());
+    }
+
+    function startPlayback() {
+      if (isPlaying) return;
+
+      isPlaying = true;
+      activePlaybackTracks().forEach(resetTrackPlaybackCursor);
+      playBtn.classList.add("active");
+      playBtn.textContent = "Stop";
+      setStatus(playScope === "all" ? "Started playback for all tracks." : `Started playback for track ${selectedTrackIndex + 1}.`);
+      tick();
+    }
+
+    function asciiBytes(text) {
+      return Array.from(text, char => char.charCodeAt(0) & 0x7f);
+    }
+
+    function encodeVariableLength(value) {
+      let buffer = value & 0x7f;
+      const bytes = [];
+
+      while ((value >>= 7)) {
+        buffer <<= 8;
+        buffer |= ((value & 0x7f) | 0x80);
+      }
+
+      while (true) {
+        bytes.push(buffer & 0xff);
+        if (buffer & 0x80) {
+          buffer >>= 8;
+        } else {
+          break;
+        }
+      }
+
+      return bytes;
+    }
+
+    function u16Bytes(value) {
+      return [(value >> 8) & 0xff, value & 0xff];
+    }
+
+    function u32Bytes(value) {
+      return [(value >> 24) & 0xff, (value >> 16) & 0xff, (value >> 8) & 0xff, value & 0xff];
+    }
+
+    function makeChunk(type, data) {
+      return new Uint8Array([...asciiBytes(type), ...u32Bytes(data.length), ...data]);
+    }
+
+    function concatBytes(...arrays) {
+      const totalLength = arrays.reduce((sum, array) => sum + array.length, 0);
+      const result = new Uint8Array(totalLength);
+      let offset = 0;
+
+      for (const array of arrays) {
+        result.set(array, offset);
+        offset += array.length;
+      }
+
+      return result;
+    }
+
+    function createTempoTrackChunk() {
+      const bpm = clampNumber(bpmEl.value, 90, 20, 300);
+      const microsecondsPerQuarter = Math.round(60000000 / bpm);
+      const data = [
+        0x00, 0xff, 0x51, 0x03,
+        (microsecondsPerQuarter >> 16) & 0xff,
+        (microsecondsPerQuarter >> 8) & 0xff,
+        microsecondsPerQuarter & 0xff,
+        0x00, 0xff, 0x2f, 0x00
+      ];
+
+      return makeChunk("MTrk", data);
+    }
+
+    function createMidiTrackChunk(track, index) {
+      const channel = clampNumber(track.outputChannel, index % 16, 0, 15);
+      const events = [];
+      const trackNameBytes = asciiBytes(`Track ${index + 1}`);
+      events.push({ tick: 0, order: 0, bytes: [0xff, 0x03, trackNameBytes.length, ...trackNameBytes] });
+
+      for (let stepIndex = 0; stepIndex < track.sequence.length; stepIndex++) {
+        const item = track.sequence[stepIndex];
+        if (!item || item.rest) continue;
+
+        const startTick = stepIndex * STEP_TICKS;
+        const endTick = startTick + STEP_TICKS;
+        const velocity = clampNumber(item.velocity, 100, 1, 127);
+
+        events.push({ tick: startTick, order: 2, bytes: [0x90 | channel, clampNumber(item.note, 60, 0, 127), velocity] });
+        events.push({ tick: endTick, order: 1, bytes: [0x80 | channel, clampNumber(item.note, 60, 0, 127), 0] });
+      }
+
+      events.sort((left, right) => left.tick - right.tick || left.order - right.order);
+
+      const data = [];
+      let lastTick = 0;
+      for (const event of events) {
+        data.push(...encodeVariableLength(event.tick - lastTick), ...event.bytes);
+        lastTick = event.tick;
+      }
+
+      data.push(0x00, 0xff, 0x2f, 0x00);
+      return makeChunk("MTrk", data);
+    }
+
+    function buildMidiFile() {
+      const header = new Uint8Array([
+        ...asciiBytes("MThd"),
+        ...u32Bytes(6),
+        ...u16Bytes(1),
+        ...u16Bytes(TRACK_COUNT + 1),
+        ...u16Bytes(PPQN)
+      ]);
+
+      const chunks = [header, createTempoTrackChunk(), ...tracks.map((track, index) => createMidiTrackChunk(track, index))];
+      return concatBytes(...chunks);
+    }
+
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 0);
+    }
+
+    function saveMidiFile() {
+      downloadBlob(new Blob([buildMidiFile()], { type: "audio/midi" }), "midiseq-sequence.mid");
+      setStatus("Saved MIDI file.");
+    }
+
+    function saveProjectFile() {
+      const project = {
+        type: PROJECT_TYPE,
+        version: PROJECT_VERSION,
+        bpm: clampNumber(bpmEl.value, 90, 20, 300),
+        selectedTrackIndex,
+        playScope,
+        tracks: tracks.map(serializeTrack)
+      };
+
+      downloadBlob(new Blob([textEncoder.encode(JSON.stringify(project, null, 2))], { type: "application/json" }), "midiseq-project.json");
+      setStatus("Saved project file.");
+    }
+
+    function readVariableLength(bytes, state) {
+      let value = 0;
+
+      while (true) {
+        if (state.offset >= bytes.length) {
+          throw new Error("Unexpected end of MIDI data.");
+        }
+
+        const byte = bytes[state.offset++];
+        value = (value << 7) | (byte & 0x7f);
+        if ((byte & 0x80) === 0) {
+          return value;
+        }
+      }
+    }
+
+    function parseMidiTrack(bytes) {
+      const state = { offset: 0 };
+      let absoluteTick = 0;
+      let runningStatus = null;
+      let tempoBpm = null;
+      let hadChannelEvent = false;
+      const noteOns = [];
+
+      while (state.offset < bytes.length) {
+        absoluteTick += readVariableLength(bytes, state);
+        if (state.offset >= bytes.length) break;
+
+        let status = bytes[state.offset++];
+        if (status < 0x80) {
+          if (runningStatus === null) {
+            throw new Error("Invalid MIDI running status.");
+          }
+          state.offset -= 1;
+          status = runningStatus;
+        } else if (status < 0xf0) {
+          runningStatus = status;
+        }
+
+        if (status === 0xff) {
+          runningStatus = null;
+          const metaType = bytes[state.offset++];
+          const length = readVariableLength(bytes, state);
+          if (metaType === 0x51 && length === 3 && tempoBpm === null) {
+            const microsecondsPerQuarter =
+              (bytes[state.offset] << 16) |
+              (bytes[state.offset + 1] << 8) |
+              bytes[state.offset + 2];
+            tempoBpm = Math.round(60000000 / microsecondsPerQuarter);
+          }
+          state.offset += length;
+          if (metaType === 0x2f) break;
+          continue;
+        }
+
+        if (status === 0xf0 || status === 0xf7) {
+          runningStatus = null;
+          const length = readVariableLength(bytes, state);
+          state.offset += length;
+          continue;
+        }
+
+        const eventType = status & 0xf0;
+        const channel = status & 0x0f;
+        hadChannelEvent = true;
+
+        if (eventType === 0xc0 || eventType === 0xd0) {
+          state.offset += 1;
+          continue;
+        }
+
+        const note = bytes[state.offset++];
+        const velocity = bytes[state.offset++];
+        if (eventType === 0x90 && velocity > 0) {
+          noteOns.push({ tick: absoluteTick, note, velocity, channel });
+        }
+      }
+
+      return { noteOns, tempoBpm, hadChannelEvent };
+    }
+
+    function parseMidiFile(buffer) {
+      const view = new DataView(buffer);
+      let offset = 0;
+
+      function readAscii(length) {
+        const text = String.fromCharCode(...new Uint8Array(buffer, offset, length));
+        offset += length;
+        return text;
+      }
+
+      if (readAscii(4) !== "MThd") {
+        throw new Error("Not a MIDI file.");
+      }
+
+      const headerLength = view.getUint32(offset);
+      offset += 4;
+      if (headerLength < 6) {
+        throw new Error("Invalid MIDI header.");
+      }
+
+      const format = view.getUint16(offset);
+      const trackCount = view.getUint16(offset + 2);
+      const division = view.getUint16(offset + 4);
+      offset += headerLength;
+
+      const parsedTracks = [];
+      let tempoBpm = null;
+
+      for (let trackIndex = 0; trackIndex < trackCount; trackIndex++) {
+        if (readAscii(4) !== "MTrk") {
+          throw new Error("Invalid MIDI track chunk.");
+        }
+
+        const chunkLength = view.getUint32(offset);
+        offset += 4;
+        const bytes = new Uint8Array(buffer, offset, chunkLength);
+        offset += chunkLength;
+
+        const parsedTrack = parseMidiTrack(bytes);
+        if (tempoBpm === null && parsedTrack.tempoBpm !== null) {
+          tempoBpm = parsedTrack.tempoBpm;
+        }
+        parsedTracks.push(parsedTrack);
+      }
+
+      return { format, division, tempoBpm, tracks: parsedTracks };
+    }
+
+    function quantizeStep(tick, division) {
+      const stepTicks = division / 4;
+      return Math.max(0, Math.round(tick / stepTicks));
+    }
+
+    function buildTrackFromMidi(parsedTrack, index, division) {
+      const maxStep = parsedTrack.noteOns.reduce(
+        (highest, noteOn) => Math.max(highest, quantizeStep(noteOn.tick, division)),
+        0
+      );
+      const sequenceLength = normalizeSequenceLength(parsedTrack.noteOns.length ? maxStep + 1 : STEPS_PER_ROW);
+      const sequence = Array.from({ length: sequenceLength }, () => ({ rest: true }));
+
+      for (const noteOn of parsedTrack.noteOns) {
+        const stepIndex = quantizeStep(noteOn.tick, division);
+        if (stepIndex >= sequence.length || sequence[stepIndex]) continue;
+
+        sequence[stepIndex] = {
+          note: clampNumber(noteOn.note, 60, 0, 127),
+          velocity: clampNumber(noteOn.velocity, 100, 1, 127),
+          keyOn: 0x90 | noteOn.channel,
+          keyOff: 0x90 | noteOn.channel,
+          channel: noteOn.channel
+        };
+      }
+
+      const firstNoteChannel = parsedTrack.noteOns[0]?.channel ?? (index % 16);
+      return {
+        sequence,
+        selectedIndex: 0,
+        playIndex: 0,
+        soloRowIndex: null,
+        outputChannel: firstNoteChannel
+      };
+    }
+
+    function loadProjectFromText(text) {
+      const project = JSON.parse(text);
+      if (project?.type !== PROJECT_TYPE) {
+        throw new Error("Unsupported project file.");
+      }
+
+      prepareForLoad();
+      bpmEl.value = clampNumber(project.bpm, 90, 20, 300);
+      playScope = project.playScope === "all" ? "all" : "selected";
+
+      const nextTracks = Array.from({ length: TRACK_COUNT }, (_, index) => normalizeTrack(project.tracks?.[index], index));
+      replaceTracks(nextTracks, project.selectedTrackIndex ?? 0);
+      setStatus("Loaded project file.");
+    }
+
+    function loadMidiFromBuffer(buffer) {
+      const midi = parseMidiFile(buffer);
+      if ((midi.division & 0x8000) !== 0) {
+        throw new Error("SMPTE MIDI timing is not supported.");
+      }
+
+      prepareForLoad();
+
+      const sourceTracks = [...midi.tracks];
+      if (sourceTracks[0] && !sourceTracks[0].hadChannelEvent && sourceTracks[0].tempoBpm !== null) {
+        sourceTracks.shift();
+      }
+
+      const nextTracks = Array.from({ length: TRACK_COUNT }, (_, index) => {
+        const parsedTrack = sourceTracks[index];
+        return parsedTrack ? buildTrackFromMidi(parsedTrack, index, midi.division) : createEmptyTrack(index);
+      });
+
+      if (midi.tempoBpm !== null) {
+        bpmEl.value = clampNumber(midi.tempoBpm, 90, 20, 300);
+      }
+
+      const firstNonEmptyTrack = nextTracks.findIndex(track => trackHasContent(track));
+      replaceTracks(nextTracks, firstNonEmptyTrack >= 0 ? firstNonEmptyTrack : 0);
+      setStatus("Loaded MIDI file.");
+    }
+
+    async function handleLoadFile(file) {
+      if (!file) return;
+
+      try {
+        const buffer = await file.arrayBuffer();
+        const bytes = new Uint8Array(buffer, 0, Math.min(buffer.byteLength, 4));
+        const header = String.fromCharCode(...bytes);
+        const lowerName = file.name.toLowerCase();
+
+        if (header === "MThd" || lowerName.endsWith(".mid") || lowerName.endsWith(".midi")) {
+          loadMidiFromBuffer(buffer);
+        } else {
+          loadProjectFromText(textDecoder.decode(buffer));
+        }
+      } catch (err) {
+        setStatus("Could not load file: " + err.message);
+      } finally {
+        loadFileInput.value = "";
+      }
+    }
+
+    playBtn.addEventListener("click", () => isPlaying ? stopPlayback() : startPlayback());
+
+    recordBtn.addEventListener("click", () => {
+      const nextState = !isRecording;
+      setRecordingEnabled(nextState);
+      setStatus(nextState ? `Recording enabled on track ${selectedTrackIndex + 1}. Play/release notes, or press Space for a rest.` : "Recording disabled.");
+    });
+
+    testBtn.addEventListener("click", () => {
+      resetAllNotes(true);
+      sendNote(60, 100, currentTrack().outputChannel, 500);
+      setStatus("Reset notes and sent test note C4.");
+    });
+
+    resetBtn.addEventListener("click", () => {
+      resetAllNotes();
+      setStatus("Reset all currently playing notes.");
+    });
+
+    refreshBtn.addEventListener("click", selectFixedPorts);
+    saveMidiBtn.addEventListener("click", saveMidiFile);
+    saveProjectBtn.addEventListener("click", saveProjectFile);
+    loadFileBtn.addEventListener("click", () => loadFileInput.click());
+    loadFileInput.addEventListener("change", () => handleLoadFile(loadFileInput.files?.[0]));
+    outChannelEl.addEventListener("change", () => {
+      currentTrack().outputChannel = outputChannel();
+      renderGrid();
+      setStatus(`Set track ${selectedTrackIndex + 1} output channel to ${currentTrack().outputChannel + 1}.`);
+    });
+    playSelectedModeBtn.addEventListener("click", () => {
+      playScope = "selected";
+      updatePlayModeButtons();
+      restartPlaybackForScope();
+      setStatus(`Playback mode set to selected track ${selectedTrackIndex + 1}.`);
+    });
+    playAllModeBtn.addEventListener("click", () => {
+      playScope = "all";
+      updatePlayModeButtons();
+      restartPlaybackForScope();
+      setStatus("Playback mode set to all tracks.");
+    });
+
+    clearCellBtn.addEventListener("click", () => {
+      const track = currentTrack();
+      track.sequence[track.selectedIndex] = { rest: true };
+      renderGrid();
+      setStatus(`Cleared track ${selectedTrackIndex + 1} step ${track.selectedIndex + 1} to a rest.`);
+    });
+
+    clearAllBtn.addEventListener("click", () => {
+      const track = currentTrack();
+      track.sequence = Array.from({ length: track.sequence.length }, () => ({ rest: true }));
+      track.soloRowIndex = null;
+      clearPendingRecordedNotesForTrack(selectedTrackIndex);
+      renderGrid();
+      renderTrackBar();
+      setStatus(`Cleared track ${selectedTrackIndex + 1} to rests.`);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.code !== "Space" || !isRecording) return;
+
+      const tag = document.activeElement?.tagName?.toLowerCase();
+      if (tag === "input" || tag === "textarea") return;
+
+      event.preventDefault();
+
+      const track = currentTrack();
+      track.sequence[track.selectedIndex] = { rest: true };
+      clearPendingRecordedNotesForTrack(selectedTrackIndex);
+
+      const previousStep = track.selectedIndex + 1;
+      advanceSelectedCell(track);
+      setStatus(`Inserted rest on track ${selectedTrackIndex + 1} step ${previousStep}. Advanced to step ${track.selectedIndex + 1}.`);
+    });
+
+    renderTrackBar();
+    syncOutputChannelInput();
+    updatePlayModeButtons();
+    renderGrid();
+    initMidi();
+  </script>
+</body>
+</html>
