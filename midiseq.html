@@ -20,11 +20,54 @@
       letter-spacing: 0.18em;
       text-transform: uppercase;
       font-family: Impact, Haettenschweiler, "Arial Black", "Segoe UI", sans-serif;
-      color: #ffcc00;
-      text-shadow:
-        0 0 8px rgba(255, 204, 0, 0.35),
-        0 0 18px rgba(59, 108, 255, 0.35),
-        3px 3px 0 #111;
+      color: transparent;
+      background-image:
+        linear-gradient(180deg, #6d6d6d 0%, #ffffff 100%),
+        linear-gradient(90deg, #0b3a17 0%, #ffffff 100%);
+      background-repeat: no-repeat, no-repeat;
+      background-size: 100% 0%, 220% 100%;
+      background-position: 0 0, 0 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: none;
+      transform: translateX(-120vw);
+      opacity: 0;
+      animation:
+        title-slide-in 1.35s cubic-bezier(0.18, 0.9, 0.2, 1.15) 0.05s forwards,
+        title-flood-fill 1s ease-out 1.1s forwards;
+    }
+
+    @keyframes title-slide-in {
+      0% {
+        transform: translateX(-120vw);
+        opacity: 0;
+      }
+
+      58% {
+        transform: translateX(8vw);
+        opacity: 1;
+      }
+
+      78% {
+        transform: translateX(-2vw);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes title-flood-fill {
+      0% {
+        background-size: 100% 0%, 220% 100%;
+      }
+
+      100% {
+        background-size: 100% 100%, 220% 100%;
+      }
     }
 
     .controls {
@@ -69,6 +112,28 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.18),
         0 1px 2px rgba(0, 0, 0, 0.45);
       transform: translateY(1px);
+    }
+
+    #playBtn.active {
+      background: linear-gradient(180deg, #8ee38e 0%, #49b649 48%, #207520 100%);
+      border-color: #9df09d;
+      color: #f6fff6;
+      text-shadow: 0 -1px 0 rgba(0, 40, 0, 0.45);
+      box-shadow:
+        inset 0 2px 4px rgba(0, 50, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24),
+        0 1px 2px rgba(0, 0, 0, 0.45);
+    }
+
+    #recordBtn.active {
+      background: linear-gradient(180deg, #ef8e8e 0%, #cf4b4b 48%, #7f1f1f 100%);
+      border-color: #ffaaaa;
+      color: #fff4f4;
+      text-shadow: 0 -1px 0 rgba(60, 0, 0, 0.45);
+      box-shadow:
+        inset 0 2px 4px rgba(60, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24),
+        0 1px 2px rgba(0, 0, 0, 0.45);
     }
 
     .status, .monitor {
@@ -121,7 +186,6 @@
 
     .row-cells {
       display: grid;
-      grid-template-columns: repeat(16, 54px);
       gap: 4px;
     }
 
@@ -129,6 +193,7 @@
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
+      align-items: center;
     }
 
     .loop-count {
@@ -137,16 +202,37 @@
       color: #eee;
     }
 
-    button.loop-active {
-      background: linear-gradient(180deg, #ffb3b3 0%, #d45c5c 45%, #932424 100%);
-      border-color: #ff8a8a;
-      color: #fff4f4;
-      text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.35);
-      box-shadow:
-        inset 0 2px 4px rgba(0, 0, 0, 0.3),
-        inset 0 1px 0 rgba(255, 255, 255, 0.18),
-        0 1px 2px rgba(0, 0, 0, 0.45);
-      transform: translateY(1px);
+    .row-note-count {
+      width: 56px;
+      background: #242424;
+      color: #eee;
+    }
+
+    .row-note-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13px;
+      color: #ddd;
+    }
+
+    .loop-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 13px;
+      color: #ddd;
+      cursor: pointer;
+    }
+
+    .loop-toggle input {
+      margin: 0;
+      padding: 0;
+      accent-color: #d45c5c;
+    }
+
+    .loop-toggle.active {
+      color: #ffb3b3;
     }
 
     .track-bar {
@@ -159,6 +245,64 @@
 
     .track-bar button {
       min-width: 54px;
+    }
+
+    .track-bar button.track-play-flash {
+      animation: track-button-play-flash 1.1s ease-out forwards;
+    }
+
+    .track-bar button.track-play-flash.active {
+      animation-name: track-button-play-flash-selected;
+    }
+
+    @keyframes track-button-play-flash {
+      0% {
+        background: linear-gradient(180deg, #8ee38e 0%, #49b649 48%, #207520 100%);
+        border-color: #9df09d;
+        color: #f6fff6;
+        text-shadow: 0 -1px 0 rgba(0, 40, 0, 0.45);
+        box-shadow:
+          inset 0 2px 4px rgba(0, 50, 0, 0.35),
+          inset 0 1px 0 rgba(255, 255, 255, 0.24),
+          0 1px 2px rgba(0, 0, 0, 0.45);
+      }
+
+      100% {
+        background: linear-gradient(180deg, #d9d9d9 0%, #b7b7b7 45%, #7d7d7d 100%);
+        border-color: #5e5e5e;
+        color: #111;
+        text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.9),
+          inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+          0 2px 3px rgba(0, 0, 0, 0.4);
+      }
+    }
+
+    @keyframes track-button-play-flash-selected {
+      0% {
+        background: linear-gradient(180deg, #8ee38e 0%, #49b649 48%, #207520 100%);
+        border-color: #9df09d;
+        color: #f6fff6;
+        text-shadow: 0 -1px 0 rgba(0, 40, 0, 0.45);
+        box-shadow:
+          inset 0 2px 4px rgba(0, 50, 0, 0.35),
+          inset 0 1px 0 rgba(255, 255, 255, 0.24),
+          0 1px 2px rgba(0, 0, 0, 0.45);
+        transform: translateY(0);
+      }
+
+      100% {
+        background: linear-gradient(180deg, #8f8f8f 0%, #737373 45%, #575757 100%);
+        border-color: #a9a9a9;
+        color: #f2f2f2;
+        text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.35);
+        box-shadow:
+          inset 0 2px 4px rgba(0, 0, 0, 0.35),
+          inset 0 1px 0 rgba(255, 255, 255, 0.18),
+          0 1px 2px rgba(0, 0, 0, 0.45);
+        transform: translateY(1px);
+      }
     }
 
     .play-mode {
@@ -219,40 +363,131 @@
       border-radius: 8px;
       padding: 12px;
     }
+
+    .row-note-control select,
+    .top-note-length select {
+      background: #242424;
+      color: #eee;
+    }
+
+    .top-note-length {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #ddd;
+    }
+
+    .mode-radio {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid #5e5e5e;
+      background: #242424;
+      color: #ddd;
+    }
+
+    .mode-radio input,
+    .top-note-length input {
+      margin: 0;
+      padding: 0;
+      accent-color: #ffcc00;
+    }
+
+    .status-overlay {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) scale(0.2);
+      transform-origin: center;
+      font-size: clamp(40px, 8vw, 96px);
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-shadow:
+        0 0 10px rgba(255, 255, 255, 0.65),
+        0 0 28px rgba(255, 255, 255, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 9999;
+      white-space: nowrap;
+    }
+
+    .status-overlay.active {
+      animation: status-overlay-pop 1.15s ease-out forwards;
+    }
+
+    @keyframes status-overlay-pop {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.2);
+      }
+
+      12% {
+        opacity: 1;
+      }
+
+      68% {
+        opacity: 0.95;
+        transform: translate(-50%, -50%) scale(1);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.2);
+      }
+    }
   </style>
 </head>
 <body>
-  <h1>MEGA TRACKER!!</h1>
+  <h1>MIDI-ASSEMBLER</h1>
 
   <div class="controls">
     <label>
       BPM
-      <input id="bpm" type="number" min="20" max="300" value="90" />
+      <input id="bpm" type="number" min="20" max="300" value="90" title="Set playback tempo in beats per minute" />
     </label>
 
     <label>
       Track Output Channel
-      <input id="outChannel" type="number" min="1" max="16" value="1" />
+      <input id="outChannel" type="number" min="1" max="16" value="1" title="Set the MIDI output channel for the selected track" />
     </label>
 
-    <button id="testBtn">Test Output C4</button>
-    <button id="resetBtn">Reset Notes</button>
-    <button id="refreshBtn">Refresh MIDI Ports</button>
-    <button id="saveMidiBtn">Save MIDI</button>
-    <button id="saveProjectBtn">Save Project</button>
-    <button id="loadFileBtn">Load File</button>
+    <button id="testBtn" title="Send a short test note on the selected track output">Test Output C4</button>
+    <button id="resetBtn" title="Send note-off and reset messages on all MIDI channels">Reset Notes</button>
+    <button id="refreshBtn" title="Rescan MIDI input and output ports">Refresh MIDI Ports</button>
+    <button id="saveMidiBtn" title="Export the current sequence as a MIDI file">Save MIDI</button>
+    <button id="saveProjectBtn" title="Save the full sequencer project as JSON">Save Project</button>
+    <button id="loadFileBtn" title="Load a MIDI file or saved project file">Load File</button>
   </div>
 
   <div id="status" class="status">Waiting for MIDI access...</div>
   <div id="monitor" class="monitor">MIDI monitor: none yet.</div>
-  <input id="loadFileInput" type="file" accept=".mid,.midi,.json,.midiseq.json,audio/midi,audio/x-midi,application/json" hidden />
+  <div id="statusOverlay" class="status-overlay" aria-hidden="true"></div>
+  <input id="loadFileInput" type="file" accept=".mid,.midi,.json,.midiseq.json,audio/midi,audio/x-midi,application/json" title="Choose a MIDI or project file to load" hidden />
   <div class="play-mode">
-    <button id="playBtn">Play</button>
-    <button id="playSelectedModeBtn" class="active">Play Selected Track</button>
-    <button id="playAllModeBtn">Play All Tracks</button>
-    <button id="recordBtn">Record</button>
-    <button id="clearCellBtn">Clear Cell</button>
-    <button id="clearAllBtn" class="danger">Clear Track</button>
+    <button id="playBtn" title="Start or stop playback">Play</button>
+    <button id="recordBtn" title="Arm or disarm recording on the selected track">Record</button>
+    <label class="mode-radio" title="Play only the currently selected track">
+      <input id="playSelectedModeInput" type="radio" name="playScope" checked title="Play only the currently selected track" />
+      Play Selected Track
+    </label>
+    <label class="mode-radio" title="Play all tracks together">
+      <input id="playAllModeInput" type="radio" name="playScope" title="Play all tracks together" />
+      Play All Tracks
+    </label>
+    <button id="clearCellBtn" title="Turn the selected step into a rest">Clear Cell</button>
+    <button id="clearAllBtn" class="danger" title="Clear every step in the selected track">Clear Track</button>
+    <label class="top-note-length" title="Set the note length for the selected step">
+      Note Length
+      <select id="stepDurationSelect" title="Set the note length for the selected step"></select>
+    </label>
+    <label class="top-note-length" title="Toggle dotted timing for the selected step">
+      <input id="stepDottedInput" type="checkbox" title="Toggle dotted timing for the selected step" />
+      Dotted
+    </label>
   </div>
   <div id="trackBar" class="track-bar"></div>
 
@@ -261,7 +496,8 @@
   <div class="panel">
     Record mode writes into the selected track and advances on note release.
     Press <b>Space</b> while recording to insert a rest and advance. Use the track buttons to switch
-    between 16 MIDI tracks, and the row buttons to transpose, duplicate, solo, add, remove, or loop rows.
+    between 16 MIDI tracks, and the row buttons to transpose, duplicate, solo, add, remove, loop,
+    or resize rows. Use Note Length and Dotted to control the selected cell independently from the row grid.
   </div>
 
   <script>
@@ -272,14 +508,26 @@
     const PPQN = 480;
     const STEP_TICKS = PPQN / 4;
     const PROJECT_TYPE = "midiseq-project";
-    const PROJECT_VERSION = 2;
+    const PROJECT_VERSION = 4;
     const MAX_LOOP_COUNT = 999;
     const FLASH_MS = 180;
     const textEncoder = new TextEncoder();
     const textDecoder = new TextDecoder();
+    const NOTE_VALUE_OPTIONS = [
+      { key: "whole", label: "Whole", ticks: PPQN * 4, baseUnits: 32 },
+      { key: "quarter", label: "Quarter", ticks: PPQN, baseUnits: 8 },
+      { key: "eighth", label: "8th", ticks: PPQN / 2, baseUnits: 4 },
+      { key: "sixteenth", label: "16th", ticks: PPQN / 4, baseUnits: 2 },
+      { key: "thirtySecond", label: "32nd", ticks: PPQN / 8, baseUnits: 1 }
+    ];
+    const NOTE_VALUE_BY_KEY = Object.fromEntries(NOTE_VALUE_OPTIONS.map(option => [option.key, option]));
+    const BASE_STEP_TICKS = NOTE_VALUE_BY_KEY.thirtySecond.ticks;
+    const DEFAULT_STEP_DURATION = "sixteenth";
 
     const gridEl = document.getElementById("grid");
     const trackBarEl = document.getElementById("trackBar");
+    const stepDurationSelect = document.getElementById("stepDurationSelect");
+    const stepDottedInput = document.getElementById("stepDottedInput");
     const bpmEl = document.getElementById("bpm");
     const outChannelEl = document.getElementById("outChannel");
     const playBtn = document.getElementById("playBtn");
@@ -291,12 +539,13 @@
     const saveProjectBtn = document.getElementById("saveProjectBtn");
     const loadFileBtn = document.getElementById("loadFileBtn");
     const loadFileInput = document.getElementById("loadFileInput");
-    const playSelectedModeBtn = document.getElementById("playSelectedModeBtn");
-    const playAllModeBtn = document.getElementById("playAllModeBtn");
+    const playSelectedModeInput = document.getElementById("playSelectedModeInput");
+    const playAllModeInput = document.getElementById("playAllModeInput");
     const clearCellBtn = document.getElementById("clearCellBtn");
     const clearAllBtn = document.getElementById("clearAllBtn");
     const statusEl = document.getElementById("status");
     const monitorEl = document.getElementById("monitor");
+    const statusOverlayEl = document.getElementById("statusOverlay");
 
     let midiAccess = null;
     let midiInput = null;
@@ -311,6 +560,9 @@
     let flashedPasteRowIndex = null;
     let copyFlashTimer = null;
     let pasteFlashTimer = null;
+    let statusOverlayTimer = null;
+    let showMidiReadyOverlayOnNextPortScan = false;
+    const trackButtonFlashUntil = Array.from({ length: TRACK_COUNT }, () => 0);
 
     const noteNames = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
     const pendingRecordedNotes = new Map();
@@ -320,16 +572,18 @@
       return {
         start: false,
         end: false,
-        count: 2
+        count: 0
       };
     }
 
     function createEmptyTrack(index) {
       return {
-        sequence: Array.from({ length: STEPS_PER_ROW }, () => ({ rest: true })),
+        sequence: createRestSteps(STEPS_PER_ROW),
+        rowStepCounts: [STEPS_PER_ROW],
         rowLoops: [createEmptyRowLoop()],
         selectedIndex: 0,
         playIndex: 0,
+        playCountdownUnits: 0,
         soloRowIndex: null,
         outputChannel: index % 16,
         loopRuntime: new Map()
@@ -344,13 +598,164 @@
       return track.sequence.length;
     }
 
-    function rowCount(track = currentTrack()) {
-      return Math.max(1, Math.ceil(totalSteps(track) / STEPS_PER_ROW));
+    function normalizeDurationKey(value, fallback = DEFAULT_STEP_DURATION) {
+      return NOTE_VALUE_BY_KEY[value] ? value : fallback;
     }
 
-    function rowBounds(rowIndex) {
-      const start = rowIndex * STEPS_PER_ROW;
-      return { start, end: start + STEPS_PER_ROW };
+    function noteValueLabel(key) {
+      return NOTE_VALUE_BY_KEY[normalizeDurationKey(key)].label;
+    }
+
+    function noteValueTicks(key, dotted = false) {
+      const ticks = NOTE_VALUE_BY_KEY[normalizeDurationKey(key)].ticks;
+      return dotted ? (ticks * 3) / 2 : ticks;
+    }
+
+    function noteValueBaseUnits(key) {
+      return NOTE_VALUE_BY_KEY[normalizeDurationKey(key)].baseUnits;
+    }
+
+    function normalizeStepNote(note, fallbackChannel = 0) {
+      return {
+        note: clampNumber(note?.note, 60, 0, 127),
+        velocity: clampNumber(note?.velocity, 100, 1, 127),
+        channel: clampNumber(note?.channel, fallbackChannel, 0, 15)
+      };
+    }
+
+    function createStep(notes = [], durationKey = DEFAULT_STEP_DURATION, dotted = false, fallbackChannel = 0) {
+      const normalizedNotes = notes.slice(0, 1).map(note => normalizeStepNote(note, fallbackChannel));
+      return {
+        notes: normalizedNotes,
+        durationKey: normalizeDurationKey(durationKey, DEFAULT_STEP_DURATION),
+        dotted: Boolean(dotted),
+        rest: normalizedNotes.length === 0
+      };
+    }
+
+    function normalizeStep(item, fallbackChannel = 0) {
+      if (!item || item.rest) {
+        return createStep([], item?.durationKey, item?.dotted, fallbackChannel);
+      }
+
+      if (Array.isArray(item.notes)) {
+        return createStep(item.notes.slice(0, 1), item.durationKey, item.dotted, fallbackChannel);
+      }
+
+      return createStep([item], item.durationKey, item.dotted, fallbackChannel);
+    }
+
+    function createRestSteps(count) {
+      return Array.from({ length: count }, () => createStep());
+    }
+
+    function normalizeRowStepCount(value, fallback = STEPS_PER_ROW) {
+      return clampNumber(value, fallback, 1, STEPS_PER_ROW);
+    }
+
+    function buildDefaultRowStepCounts(stepTotal) {
+      const counts = [];
+      let remaining = Math.max(1, stepTotal);
+
+      while (remaining > 0) {
+        const count = Math.min(STEPS_PER_ROW, remaining);
+        counts.push(count);
+        remaining -= count;
+      }
+
+      return counts;
+    }
+
+    function syncTrackRowStepCounts(track) {
+      if (!Array.isArray(track.rowStepCounts) || !track.rowStepCounts.length) {
+        track.rowStepCounts = buildDefaultRowStepCounts(totalSteps(track));
+      }
+
+      track.rowStepCounts = track.rowStepCounts.map(count => normalizeRowStepCount(count, STEPS_PER_ROW));
+
+      let sum = track.rowStepCounts.reduce((total, count) => total + count, 0);
+      const target = totalSteps(track);
+
+      if (sum < target) {
+        let remaining = target - sum;
+        while (remaining > 0) {
+          const count = Math.min(STEPS_PER_ROW, remaining);
+          track.rowStepCounts.push(count);
+          remaining -= count;
+        }
+      } else if (sum > target) {
+        let overflow = sum - target;
+
+        while (overflow > 0 && track.rowStepCounts.length > 1) {
+          const lastIndex = track.rowStepCounts.length - 1;
+          const lastCount = track.rowStepCounts[lastIndex];
+          if (lastCount <= overflow) {
+            overflow -= lastCount;
+            track.rowStepCounts.pop();
+          } else {
+            track.rowStepCounts[lastIndex] = lastCount - overflow;
+            overflow = 0;
+          }
+        }
+
+        if (overflow > 0) {
+          track.rowStepCounts = buildDefaultRowStepCounts(target);
+        }
+      }
+
+      return track.rowStepCounts;
+    }
+
+    function rowCount(track = currentTrack()) {
+      return syncTrackRowStepCounts(track).length;
+    }
+
+    function rowStepCount(rowIndex, track = currentTrack()) {
+      return syncTrackRowStepCounts(track)[rowIndex] ?? STEPS_PER_ROW;
+    }
+
+    function maxRowStepCount(track = currentTrack()) {
+      return Math.max(...syncTrackRowStepCounts(track));
+    }
+
+    function rowBounds(rowIndex, track = currentTrack()) {
+      const counts = syncTrackRowStepCounts(track);
+      let start = 0;
+      for (let index = 0; index < rowIndex; index++) {
+        start += counts[index] ?? 0;
+      }
+      return { start, end: start + (counts[rowIndex] ?? STEPS_PER_ROW) };
+    }
+
+    function rowIndexForStep(track, stepIndex) {
+      const counts = syncTrackRowStepCounts(track);
+      let start = 0;
+
+      for (let rowIndex = 0; rowIndex < counts.length; rowIndex++) {
+        const end = start + counts[rowIndex];
+        if (stepIndex < end) {
+          return rowIndex;
+        }
+        start = end;
+      }
+
+      return Math.max(0, counts.length - 1);
+    }
+
+    function stepHasNotes(item) {
+      return Array.isArray(item?.notes) ? item.notes.length > 0 : Boolean(item && !item.rest && Number.isFinite(item.note));
+    }
+
+    function stepNotes(item, fallbackChannel = 0) {
+      return normalizeStep(item, fallbackChannel).notes;
+    }
+
+    function stepDurationKey(item) {
+      return normalizeStep(item).durationKey;
+    }
+
+    function stepIsDotted(item) {
+      return normalizeStep(item).dotted;
     }
 
     function normalizeSequenceLength(length) {
@@ -364,9 +769,14 @@
     }
 
     function clampTrackIndices(track) {
+      syncTrackRowStepCounts(track);
       syncTrackRowLoops(track);
       track.selectedIndex = Math.max(0, Math.min(track.selectedIndex, totalSteps(track) - 1));
       track.playIndex = Math.max(0, Math.min(track.playIndex, totalSteps(track) - 1));
+      track.playCountdownUnits = Math.max(0, track.playCountdownUnits || 0);
+      if (track.soloRowIndex !== null) {
+        track.soloRowIndex = Math.max(0, Math.min(track.soloRowIndex, rowCount(track) - 1));
+      }
     }
 
     function syncTrackRowLoops(track) {
@@ -395,12 +805,13 @@
         return { start: 0, end: totalSteps(track) };
       }
 
-      return rowBounds(track.soloRowIndex);
+      return rowBounds(track.soloRowIndex, track);
     }
 
     function resetTrackPlaybackCursor(track) {
       resetTrackLoopRuntime(track);
       track.playIndex = playbackBounds(track).start;
+      track.playCountdownUnits = 0;
     }
 
     function noteName(noteNumber) {
@@ -408,12 +819,35 @@
       return noteNames[noteNumber % 12] + octave;
     }
 
-    function cloneStep(item) {
-      if (!item) return null;
-      return { ...item };
+    function describeStepDuration(item) {
+      return `${noteValueLabel(stepDurationKey(item))}${stepIsDotted(item) ? " dotted" : ""}`;
     }
 
-    function normalizeLoopCount(value, fallback = 2) {
+    function describeStepNotes(item, fallbackChannel = 0) {
+      const notes = stepNotes(item, fallbackChannel);
+      if (!notes.length) return "Rest";
+      return `${notes[0].note} ${noteName(notes[0].note)}`;
+    }
+
+    function stepCellText(item, fallbackChannel = 0) {
+      const notes = stepNotes(item, fallbackChannel);
+      if (!notes.length) return "—";
+      return noteName(notes[0].note);
+    }
+
+    function cloneStep(item, fallbackChannel = 0) {
+      if (!item) return null;
+      return createStep(stepNotes(item, fallbackChannel), stepDurationKey(item), stepIsDotted(item), fallbackChannel);
+    }
+
+    function syncSelectedStepControls() {
+      const track = currentTrack();
+      const step = normalizeStep(track.sequence[track.selectedIndex], track.outputChannel);
+      renderNoteValueOptions(stepDurationSelect, step.durationKey);
+      stepDottedInput.checked = step.dotted;
+    }
+
+    function normalizeLoopCount(value, fallback = 0) {
       return clampNumber(value, fallback, 0, MAX_LOOP_COUNT);
     }
 
@@ -421,7 +855,7 @@
       return {
         start: Boolean(marker?.start),
         end: Boolean(marker?.end),
-        count: normalizeLoopCount(marker?.count, 2)
+        count: normalizeLoopCount(marker?.count, 0)
       };
     }
 
@@ -489,7 +923,7 @@
         if (marker.start) {
           openLoops.push({
             startRowIndex: rowIndex,
-            count: normalizeLoopCount(marker.count, 2)
+            count: normalizeLoopCount(marker.count, 0)
           });
         }
 
@@ -581,8 +1015,8 @@
     }
 
     function updatePlayModeButtons() {
-      playSelectedModeBtn.classList.toggle("active", playScope === "selected");
-      playAllModeBtn.classList.toggle("active", playScope === "all");
+      playSelectedModeInput.checked = playScope === "selected";
+      playAllModeInput.checked = playScope === "all";
     }
 
     function restartPlaybackForScope() {
@@ -598,7 +1032,7 @@
       isRecording = enabled;
       pendingRecordedNotes.clear();
       recordBtn.classList.toggle("active", isRecording);
-      recordBtn.textContent = isRecording ? "Recording" : "Record";
+      recordBtn.textContent = "Record";
     }
 
     function advanceSelectedCell(track = currentTrack()) {
@@ -612,7 +1046,7 @@
     }
 
     function trackHasContent(track) {
-      return track.sequence.some(item => item && !item.rest);
+      return track.sequence.some(item => stepHasNotes(item));
     }
 
     function shiftPendingRecordedNotes(startIndex, delta, trackIndex) {
@@ -623,15 +1057,39 @@
       }
     }
 
-    function removePendingRecordedNotesInRange(startIndex, endIndex, trackIndex) {
+    function removePendingRecordedNotesInRange(startIndex, endIndex, trackIndex, removedCount = endIndex - startIndex) {
       for (const [noteKey, info] of pendingRecordedNotes.entries()) {
         if (info.trackIndex !== trackIndex) continue;
 
         if (info.stepIndex >= startIndex && info.stepIndex < endIndex) {
           pendingRecordedNotes.delete(noteKey);
         } else if (info.stepIndex >= endIndex) {
-          pendingRecordedNotes.set(noteKey, { ...info, stepIndex: info.stepIndex - STEPS_PER_ROW });
+          pendingRecordedNotes.set(noteKey, { ...info, stepIndex: info.stepIndex - removedCount });
         }
+      }
+    }
+
+    function insertRowMetadata(track, rowIndex, stepCount, marker = createEmptyRowLoop()) {
+      syncTrackRowStepCounts(track);
+      syncTrackRowLoops(track);
+      track.rowStepCounts.splice(rowIndex, 0, normalizeRowStepCount(stepCount, STEPS_PER_ROW));
+      track.rowLoops.splice(rowIndex, 0, normalizeRowLoop(marker));
+
+      if (track.soloRowIndex !== null && track.soloRowIndex >= rowIndex) {
+        track.soloRowIndex += 1;
+      }
+    }
+
+    function removeRowMetadata(track, rowIndex) {
+      syncTrackRowStepCounts(track);
+      syncTrackRowLoops(track);
+      track.rowStepCounts.splice(rowIndex, 1);
+      track.rowLoops.splice(rowIndex, 1);
+
+      if (track.soloRowIndex === rowIndex) {
+        track.soloRowIndex = null;
+      } else if (track.soloRowIndex !== null && track.soloRowIndex > rowIndex) {
+        track.soloRowIndex -= 1;
       }
     }
 
@@ -651,11 +1109,20 @@
       }
     }
 
+    function hasPendingNotesForStep(trackIndex, stepIndex) {
+      for (const info of pendingRecordedNotes.values()) {
+        if (info.trackIndex === trackIndex && info.stepIndex === stepIndex) {
+          return true;
+        }
+      }
+      return false;
+    }
+
     function canTransposeRow(rowIndex, track = currentTrack(), delta) {
-      const { start, end } = rowBounds(rowIndex);
+      const { start, end } = rowBounds(rowIndex, track);
       return track.sequence
         .slice(start, end)
-        .every(item => !item || item.rest || (item.note + delta >= 0 && item.note + delta <= 127));
+        .every(item => stepNotes(item, track.outputChannel).every(note => note.note + delta >= 0 && note.note + delta <= 127));
     }
 
     function transposeRow(rowIndex, delta) {
@@ -664,20 +1131,27 @@
 
       const { start, end } = rowBounds(rowIndex);
       for (let index = start; index < end; index++) {
-        const item = track.sequence[index];
-        if (item && !item.rest) {
-          item.note += delta;
-        }
+        const item = normalizeStep(track.sequence[index], track.outputChannel);
+        track.sequence[index] = createStep(
+          item.notes.map(note => ({ ...note, note: note.note + delta })),
+          item.durationKey,
+          item.dotted,
+          track.outputChannel
+        );
       }
 
       renderGrid();
+      renderTrackBar();
       setStatus(`Transposed row ${rowIndex + 1} on track ${selectedTrackIndex + 1} by ${delta > 0 ? "+" : ""}${delta} semitone.`);
     }
 
     function copyRow(rowIndex) {
       const track = currentTrack();
       const { start, end } = rowBounds(rowIndex);
-      copiedRow = track.sequence.slice(start, end).map(cloneStep);
+      copiedRow = {
+       stepCount: end - start,
+       steps: track.sequence.slice(start, end).map(item => cloneStep(item, track.outputChannel))
+      };
       flashRowButton("copy", rowIndex);
       setStatus(`Copied row ${rowIndex + 1} from track ${selectedTrackIndex + 1}.`);
     }
@@ -690,19 +1164,20 @@
       clearPendingRecordedNotesForRange(start, end, selectedTrackIndex);
 
       for (let index = start; index < end; index++) {
-        track.sequence[index] = cloneStep(copiedRow[index - start]);
+        track.sequence[index] = cloneStep(copiedRow.steps[index - start], track.outputChannel) ?? createStep();
       }
 
       flashRowButton("paste", rowIndex);
       renderGrid();
+      renderTrackBar();
       setStatus(`Pasted into row ${rowIndex + 1} on track ${selectedTrackIndex + 1}.`);
     }
 
     function addRow(afterRowIndex) {
       const track = currentTrack();
-      const insertAt = (afterRowIndex + 1) * STEPS_PER_ROW;
-      track.sequence.splice(insertAt, 0, ...Array.from({ length: STEPS_PER_ROW }, () => ({ rest: true })));
-      track.rowLoops.splice(afterRowIndex + 1, 0, createEmptyRowLoop());
+      const insertAt = rowBounds(afterRowIndex, track).end;
+      track.sequence.splice(insertAt, 0, ...createRestSteps(STEPS_PER_ROW));
+      insertRowMetadata(track, afterRowIndex + 1, STEPS_PER_ROW, createEmptyRowLoop());
 
       if (track.selectedIndex >= insertAt) track.selectedIndex += STEPS_PER_ROW;
       if (track.playIndex >= insertAt) track.playIndex += STEPS_PER_ROW;
@@ -718,32 +1193,90 @@
       if (rowCount(track) === 1) return;
 
       const { start, end } = rowBounds(rowIndex);
-      track.sequence.splice(start, STEPS_PER_ROW);
-      track.rowLoops.splice(rowIndex, 1);
+      const removedCount = end - start;
+      track.sequence.splice(start, removedCount);
+      removeRowMetadata(track, rowIndex);
 
       if (track.selectedIndex >= end) {
-        track.selectedIndex -= STEPS_PER_ROW;
+        track.selectedIndex -= removedCount;
       } else if (track.selectedIndex >= start) {
         track.selectedIndex = Math.min(start, totalSteps(track) - 1);
       }
 
       if (track.playIndex >= end) {
-        track.playIndex -= STEPS_PER_ROW;
+        track.playIndex -= removedCount;
       } else if (track.playIndex >= start) {
         track.playIndex = Math.min(start, totalSteps(track) - 1);
       }
 
-      if (track.soloRowIndex === rowIndex) {
-        track.soloRowIndex = null;
-      } else if (track.soloRowIndex !== null && track.soloRowIndex > rowIndex) {
-        track.soloRowIndex -= 1;
-      }
-
-      removePendingRecordedNotesInRange(start, end, selectedTrackIndex);
+      removePendingRecordedNotesInRange(start, end, selectedTrackIndex, removedCount);
       resetTrackLoopRuntime(track);
       clampTrackIndices(track);
       renderGrid();
       setStatus(`Removed row ${rowIndex + 1} from track ${selectedTrackIndex + 1}.`);
+    }
+
+    function moveLoopEndToNextRow(track, rowIndex) {
+      const markers = syncTrackRowLoops(track);
+      const currentMarker = markers[rowIndex];
+      if (!currentMarker?.end) return createEmptyRowLoop();
+
+      currentMarker.end = false;
+      return { start: false, end: true, count: 0 };
+    }
+
+    function setRowStepCount(rowIndex, value) {
+      const track = currentTrack();
+      const counts = syncTrackRowStepCounts(track);
+      const nextCount = normalizeRowStepCount(value, counts[rowIndex]);
+      const currentCount = counts[rowIndex];
+      if (nextCount === currentCount) {
+        renderGrid();
+        return;
+      }
+
+      if (nextCount < currentCount) {
+        const splitCount = currentCount - nextCount;
+        counts[rowIndex] = nextCount;
+        insertRowMetadata(track, rowIndex + 1, splitCount, moveLoopEndToNextRow(track, rowIndex));
+      } else {
+        let remaining = nextCount - currentCount;
+        counts[rowIndex] = currentCount;
+
+        while (remaining > 0) {
+          const nextRowIndex = rowIndex + 1;
+          if (nextRowIndex >= counts.length) {
+            track.sequence.push(...createRestSteps(remaining));
+            counts[rowIndex] += remaining;
+            remaining = 0;
+            break;
+          }
+
+          const nextRowCount = counts[nextRowIndex];
+          if (nextRowCount <= remaining) {
+            const markers = syncTrackRowLoops(track);
+            if (markers[nextRowIndex]?.end) {
+              markers[rowIndex].end = true;
+            }
+            counts[rowIndex] += nextRowCount;
+            remaining -= nextRowCount;
+            removeRowMetadata(track, nextRowIndex);
+            continue;
+          }
+
+          counts[rowIndex] += remaining;
+          counts[nextRowIndex] -= remaining;
+          remaining = 0;
+        }
+      }
+
+      resetTrackLoopRuntime(track);
+      clampTrackIndices(track);
+      renderGrid();
+      if (isPlaying) {
+        restartPlaybackForScope();
+      }
+      setStatus(`Set row ${rowIndex + 1} on track ${selectedTrackIndex + 1} to ${rowStepCount(rowIndex, track)} note${rowStepCount(rowIndex, track) === 1 ? "" : "s"}.`);
     }
 
     function toggleSoloRow(rowIndex) {
@@ -764,33 +1297,27 @@
     }
 
     function serializeStep(item) {
-      if (!item) return null;
-      if (item.rest) return { rest: true };
-
+      const step = normalizeStep(item);
       return {
-        note: clampNumber(item.note, 60, 0, 127),
-        velocity: clampNumber(item.velocity, 100, 1, 127),
-        channel: clampNumber(item.channel, 0, 0, 15)
+        notes: step.notes.map(note => ({
+          note: clampNumber(note.note, 60, 0, 127),
+          velocity: clampNumber(note.velocity, 100, 1, 127),
+          channel: clampNumber(note.channel, 0, 0, 15)
+        })),
+        durationKey: normalizeDurationKey(step.durationKey, DEFAULT_STEP_DURATION),
+        dotted: Boolean(step.dotted),
+        rest: step.notes.length === 0
       };
     }
 
     function deserializeStep(item, fallbackChannel) {
-      if (!item) return null;
-      if (item.rest) return { rest: true };
-
-      const channel = clampNumber(item.channel, fallbackChannel, 0, 15);
-      return {
-        note: clampNumber(item.note, 60, 0, 127),
-        velocity: clampNumber(item.velocity, 100, 1, 127),
-        keyOn: 0x90 | channel,
-        keyOff: 0x90 | channel,
-        channel
-      };
+      return normalizeStep(item, fallbackChannel);
     }
 
     function serializeTrack(track) {
       return {
         sequence: track.sequence.map(serializeStep),
+        rowStepCounts: syncTrackRowStepCounts(track),
         rowLoops: syncTrackRowLoops(track).map(serializeRowLoop),
         selectedIndex: track.selectedIndex,
         soloRowIndex: track.soloRowIndex,
@@ -801,19 +1328,31 @@
     function normalizeTrack(rawTrack, index, projectVersion = PROJECT_VERSION) {
       const outputChannel = clampNumber(rawTrack?.outputChannel ?? rawTrack?.midiChannel, index % 16, 0, 15);
       const rawSequence = Array.isArray(rawTrack?.sequence) ? rawTrack.sequence.map(item => deserializeStep(item, outputChannel)) : [];
-      const paddedLength = normalizeSequenceLength(rawSequence.length || STEPS_PER_ROW);
-      const sequence = Array.from({ length: paddedLength }, (_, stepIndex) => rawSequence[stepIndex] ?? { rest: true });
-      const totalRows = paddedLength / STEPS_PER_ROW;
+      const rawRowStepCounts = projectVersion >= 3 && Array.isArray(rawTrack?.rowStepCounts) ? rawTrack.rowStepCounts : [];
+      const fallbackSequenceLength = projectVersion >= 3
+        ? Math.max(rawSequence.length, rawRowStepCounts.length ? 1 : STEPS_PER_ROW)
+        : normalizeSequenceLength(rawSequence.length || STEPS_PER_ROW);
+      const sequenceLength = Math.max(
+        rawSequence.length,
+        rawRowStepCounts.reduce((total, count) => total + normalizeRowStepCount(count, STEPS_PER_ROW), 0),
+        fallbackSequenceLength
+      );
+      const sequence = Array.from({ length: sequenceLength }, (_, stepIndex) => rawSequence[stepIndex] ?? { rest: true });
       const rawRowLoops = projectVersion >= 2 && Array.isArray(rawTrack?.rowLoops) ? rawTrack.rowLoops : [];
       const track = {
         sequence,
-        rowLoops: Array.from({ length: totalRows }, (_, rowIndex) => normalizeRowLoop(rawRowLoops[rowIndex])),
-        selectedIndex: clampNumber(rawTrack?.selectedIndex, 0, 0, paddedLength - 1),
+        rowStepCounts: rawRowStepCounts.length ? rawRowStepCounts.map(count => normalizeRowStepCount(count, STEPS_PER_ROW)) : buildDefaultRowStepCounts(sequenceLength),
+        rowLoops: [],
+        selectedIndex: clampNumber(rawTrack?.selectedIndex, 0, 0, sequence.length - 1),
         playIndex: 0,
+        playCountdownUnits: 0,
         soloRowIndex: null,
         outputChannel,
         loopRuntime: new Map()
       };
+      syncTrackRowStepCounts(track);
+      syncTrackRowStepCounts(track);
+      track.rowLoops = Array.from({ length: rowCount(track) }, (_, rowIndex) => normalizeRowLoop(rawRowLoops[rowIndex]));
 
       const maxRowIndex = rowCount(track) - 1;
       const requestedSolo = rawTrack?.soloRowIndex;
@@ -877,9 +1416,31 @@
       statusEl.textContent = msg;
     }
 
+    function showStatusOverlay(text) {
+      clearTimeout(statusOverlayTimer);
+      statusOverlayEl.textContent = text;
+      statusOverlayEl.classList.remove("active");
+      void statusOverlayEl.offsetWidth;
+      statusOverlayEl.classList.add("active");
+      statusOverlayTimer = setTimeout(() => {
+        statusOverlayEl.classList.remove("active");
+        statusOverlayTimer = null;
+      }, 1250);
+    }
+
     function logMidi(direction, bytes, portName) {
       const hex = bytes.map(b => "0x" + b.toString(16).padStart(2, "0")).join(" ");
       monitorEl.textContent = `${direction}: [${bytes.join(", ")}] ${hex} via ${portName || "unknown port"}`;
+    }
+
+    function flashTrackButton(trackIndex) {
+      trackButtonFlashUntil[trackIndex] = Date.now() + 1150;
+      const button = document.getElementById(`trackBtn-${trackIndex}`);
+      if (!button) return;
+
+      button.classList.remove("track-play-flash");
+      void button.offsetWidth;
+      button.classList.add("track-play-flash");
     }
 
     function renderTrackBar() {
@@ -887,9 +1448,14 @@
 
       for (let index = 0; index < TRACK_COUNT; index++) {
         const button = document.createElement("button");
+        button.id = `trackBtn-${index}`;
+        button.classList.add("track-button");
         button.textContent = index + 1;
         button.classList.toggle("active", index === selectedTrackIndex);
-        button.title = trackHasContent(tracks[index]) ? `Track ${index + 1} contains data` : `Track ${index + 1} is empty`;
+        button.classList.toggle("track-play-flash", Date.now() < trackButtonFlashUntil[index]);
+        button.title = trackHasContent(tracks[index])
+          ? `Select track ${index + 1}. This track contains data.`
+          : `Select track ${index + 1}. This track is empty.`;
         button.addEventListener("click", () => {
           selectedTrackIndex = index;
           syncOutputChannelInput();
@@ -908,6 +1474,8 @@
       const track = currentTrack();
       clampTrackIndices(track);
       gridEl.innerHTML = "";
+      const widestRow = maxRowStepCount(track);
+      const rowCellsWidth = (widestRow * 54) + (Math.max(0, widestRow - 1) * 4);
 
       for (let rowIndex = 0; rowIndex < rowCount(track); rowIndex++) {
         const rowEl = document.createElement("div");
@@ -915,30 +1483,26 @@
 
         const rowCellsEl = document.createElement("div");
         rowCellsEl.className = "row-cells";
+        rowCellsEl.style.gridTemplateColumns = `repeat(${rowStepCount(rowIndex, track)}, 54px)`;
+        rowCellsEl.style.width = `${rowCellsWidth}px`;
 
-        const { start, end } = rowBounds(rowIndex);
+        const { start, end } = rowBounds(rowIndex, track);
         for (let index = start; index < end; index++) {
           const cell = document.createElement("div");
           cell.className = "cell";
 
           const item = track.sequence[index];
           if (index === track.selectedIndex) cell.classList.add("selected");
-          if (item && !item.rest) cell.classList.add("has-note");
-          if (item && item.rest) cell.classList.add("rest");
+          if (stepHasNotes(item)) cell.classList.add("has-note");
+          if (!stepHasNotes(item)) cell.classList.add("rest");
           if (index === track.playIndex && isPlaying) cell.classList.add("playing");
 
-          if (item?.rest) {
-            cell.textContent = "—";
-            cell.title = `Track ${selectedTrackIndex + 1}\nStep ${index + 1}\nRest`;
-          } else if (item) {
-            cell.textContent = noteName(item.note);
-            cell.title =
-              `Track ${selectedTrackIndex + 1}\n` +
-              `Step ${index + 1}\n` +
-              `Note: ${item.note} ${noteName(item.note)}\n` +
-              `Velocity: ${item.velocity}\n` +
-              `Output Channel: ${(track.outputChannel ?? item.channel ?? 0) + 1}`;
-          }
+          cell.textContent = stepCellText(item, track.outputChannel);
+          cell.title =
+            `Track ${selectedTrackIndex + 1}\n` +
+            `Step ${index + 1}\n` +
+            `Note: ${describeStepNotes(item, track.outputChannel)}\n` +
+            `Duration: ${describeStepDuration(item)}`;
 
           const step = document.createElement("small");
           step.textContent = index + 1;
@@ -957,36 +1521,43 @@
         const loopMarker = syncTrackRowLoops(track)[rowIndex];
 
         const downBtn = document.createElement("button");
-        downBtn.textContent = "[-]";
+        downBtn.textContent = "♪↓";
+        downBtn.title = "Transpose row down";
         downBtn.disabled = !canTransposeRow(rowIndex, track, -1);
         downBtn.addEventListener("click", () => transposeRow(rowIndex, -1));
 
         const upBtn = document.createElement("button");
-        upBtn.textContent = "[+]";
+        upBtn.textContent = "♪↑";
+        upBtn.title = "Transpose row up";
         upBtn.disabled = !canTransposeRow(rowIndex, track, 1);
         upBtn.addEventListener("click", () => transposeRow(rowIndex, 1));
 
         const addBtn = document.createElement("button");
         addBtn.textContent = "Add";
+        addBtn.title = "Insert a new row after this one";
         addBtn.addEventListener("click", () => addRow(rowIndex));
 
         const removeBtn = document.createElement("button");
         removeBtn.textContent = "Remove";
+        removeBtn.title = "Remove this row";
         removeBtn.disabled = rowCount(track) === 1;
         removeBtn.addEventListener("click", () => removeRow(rowIndex));
 
         const soloBtn = document.createElement("button");
         soloBtn.textContent = "Solo";
+        soloBtn.title = "Play only this row on the selected track";
         soloBtn.classList.toggle("active", track.soloRowIndex === rowIndex);
         soloBtn.addEventListener("click", () => toggleSoloRow(rowIndex));
 
         const copyBtn = document.createElement("button");
         copyBtn.textContent = "Copy";
+        copyBtn.title = "Copy this row";
         copyBtn.classList.toggle("flash", flashedCopyRowIndex === rowIndex);
         copyBtn.addEventListener("click", () => copyRow(rowIndex));
 
         const pasteBtn = document.createElement("button");
         pasteBtn.textContent = "Paste";
+        pasteBtn.title = "Paste the copied row into this row";
         pasteBtn.disabled = copiedRow === null;
         pasteBtn.classList.toggle("flash", flashedPasteRowIndex === rowIndex);
         pasteBtn.addEventListener("click", () => pasteRow(rowIndex));
@@ -997,6 +1568,7 @@
         loopCountInput.max = String(MAX_LOOP_COUNT);
         loopCountInput.value = String(loopMarker.count);
         loopCountInput.className = "loop-count";
+        loopCountInput.hidden = !loopMarker.start;
         loopCountInput.title = "Loop count. Use 0 to loop endlessly.";
         loopCountInput.addEventListener("click", event => event.stopPropagation());
         loopCountInput.addEventListener("change", () => {
@@ -1004,22 +1576,92 @@
           setLoopCount(rowIndex, loopCountInput.value);
         });
 
-        const loopStartBtn = document.createElement("button");
-        loopStartBtn.textContent = "Loop Start";
-        loopStartBtn.classList.toggle("loop-active", loopMarker.start);
-        loopStartBtn.title = "Marks the first row in a loop. Use 0 for an endless loop.";
-        loopStartBtn.addEventListener("click", () => toggleLoopStart(rowIndex));
+        const loopStartLabel = document.createElement("label");
+        loopStartLabel.className = "loop-toggle";
+        loopStartLabel.classList.toggle("active", loopMarker.start);
+        loopStartLabel.title = "Marks the first row in a loop. Use 0 for an endless loop.";
+        const loopStartRadio = document.createElement("input");
+        loopStartRadio.type = "radio";
+        loopStartRadio.checked = loopMarker.start;
+        loopStartRadio.name = `loop-start-${selectedTrackIndex}-${rowIndex}`;
+        loopStartRadio.addEventListener("click", event => {
+          event.preventDefault();
+          toggleLoopStart(rowIndex);
+        });
+        const loopStartText = document.createElement("span");
+        loopStartText.textContent = "Loop Start";
+        loopStartLabel.append(loopStartRadio, loopStartText);
 
-        const loopEndBtn = document.createElement("button");
-        loopEndBtn.textContent = "Loop End";
-        loopEndBtn.classList.toggle("loop-active", loopMarker.end);
-        loopEndBtn.title = "Marks the last row in a loop.";
-        loopEndBtn.addEventListener("click", () => toggleLoopEnd(rowIndex));
+        const loopEndLabel = document.createElement("label");
+        loopEndLabel.className = "loop-toggle";
+        loopEndLabel.classList.toggle("active", loopMarker.end);
+        loopEndLabel.title = "Marks the last row in a loop.";
+        const loopEndRadio = document.createElement("input");
+        loopEndRadio.type = "radio";
+        loopEndRadio.checked = loopMarker.end;
+        loopEndRadio.name = `loop-end-${selectedTrackIndex}-${rowIndex}`;
+        loopEndRadio.addEventListener("click", event => {
+          event.preventDefault();
+          toggleLoopEnd(rowIndex);
+        });
+        const loopEndText = document.createElement("span");
+        loopEndText.textContent = "Loop End";
+        loopEndLabel.append(loopEndRadio, loopEndText);
 
-        controlsEl.append(downBtn, upBtn, addBtn, removeBtn, soloBtn, copyBtn, pasteBtn, loopCountInput, loopStartBtn, loopEndBtn);
+        const notesLabel = document.createElement("label");
+        notesLabel.className = "row-note-control";
+        notesLabel.title = "Number of notes shown in this row.";
+        const notesText = document.createElement("span");
+        notesText.textContent = "Notes";
+        const notesInput = document.createElement("input");
+        notesInput.type = "number";
+        notesInput.min = "1";
+        notesInput.max = String(STEPS_PER_ROW);
+        notesInput.value = String(rowStepCount(rowIndex, track));
+        notesInput.className = "row-note-count";
+        notesInput.title = "Set how many steps this row contains";
+        notesInput.addEventListener("click", event => event.stopPropagation());
+        notesInput.addEventListener("change", () => {
+          notesInput.value = String(normalizeRowStepCount(notesInput.value, rowStepCount(rowIndex, track)));
+          setRowStepCount(rowIndex, notesInput.value);
+        });
+        notesLabel.append(notesText, notesInput);
+
+        controlsEl.append(downBtn, upBtn, addBtn, removeBtn, soloBtn, copyBtn, pasteBtn, loopStartLabel, loopCountInput, loopEndLabel, notesLabel);
         rowEl.append(rowCellsEl, controlsEl);
         gridEl.appendChild(rowEl);
       }
+
+      syncSelectedStepControls();
+    }
+
+    function renderNoteValueOptions(selectEl, selectedKey) {
+      selectEl.innerHTML = "";
+      for (const option of NOTE_VALUE_OPTIONS) {
+        const optionEl = document.createElement("option");
+        optionEl.value = option.key;
+        optionEl.textContent = option.label;
+        optionEl.selected = option.key === selectedKey;
+        selectEl.appendChild(optionEl);
+      }
+    }
+
+    function updateSelectedStepDuration(durationKey) {
+      const track = currentTrack();
+      const stepIndex = track.selectedIndex;
+      const step = normalizeStep(track.sequence[stepIndex], track.outputChannel);
+      track.sequence[stepIndex] = createStep(step.notes.slice(0, 1), durationKey, step.dotted, track.outputChannel);
+      renderGrid();
+      setStatus(`Set track ${selectedTrackIndex + 1} step ${stepIndex + 1} duration to ${describeStepDuration(track.sequence[stepIndex])}.`);
+    }
+
+    function updateSelectedStepDotted(dotted) {
+      const track = currentTrack();
+      const stepIndex = track.selectedIndex;
+      const step = normalizeStep(track.sequence[stepIndex], track.outputChannel);
+      track.sequence[stepIndex] = createStep(step.notes.slice(0, 1), step.durationKey, dotted, track.outputChannel);
+      renderGrid();
+      setStatus(`Set track ${selectedTrackIndex + 1} step ${stepIndex + 1} duration to ${describeStepDuration(track.sequence[stepIndex])}.`);
     }
 
     async function initMidi() {
@@ -1031,6 +1673,7 @@
       try {
         midiAccess = await navigator.requestMIDIAccess({ sysex: false });
         midiAccess.onstatechange = selectFixedPorts;
+        showMidiReadyOverlayOnNextPortScan = true;
         selectFixedPorts();
       } catch (err) {
         setStatus("Could not access MIDI devices: " + err.message);
@@ -1053,10 +1696,15 @@
       }
 
       if (midiInput && midiOutput) {
-        setStatus("MIDI ports ready.");
+        if (showMidiReadyOverlayOnNextPortScan) {
+          setStatus("");
+          showStatusOverlay("MIDI Ports Ready");
+        }
       } else {
         setStatus("Could not find one or both MIDI ports.");
       }
+
+      showMidiReadyOverlayOnNextPortScan = false;
     }
 
     function handleMidiMessage(event) {
@@ -1075,16 +1723,13 @@
       const track = currentTrack();
 
       if (isNoteOn) {
-        track.sequence[track.selectedIndex] = {
-          note,
-          velocity,
-          keyOn: status,
-          keyOff: 0x90 | track.outputChannel,
-          channel: track.outputChannel
-        };
+        const step = normalizeStep(track.sequence[track.selectedIndex], track.outputChannel);
+        const nextNotes = [{ note, velocity, channel: track.outputChannel }];
+        track.sequence[track.selectedIndex] = createStep(nextNotes, step.durationKey, step.dotted, track.outputChannel);
         pendingRecordedNotes.set(noteKey, { trackIndex: selectedTrackIndex, stepIndex: track.selectedIndex });
         setStatus(`Recorded ${noteName(note)} on track ${selectedTrackIndex + 1} step ${track.selectedIndex + 1}. Release note to advance.`);
         renderGrid();
+        renderTrackBar();
       }
 
       if (isNoteOff) {
@@ -1092,13 +1737,9 @@
         if (!recorded) return;
 
         const recordedTrack = tracks[recorded.trackIndex];
-        const recordedStep = recordedTrack.sequence[recorded.stepIndex];
-        if (!recordedStep || recordedStep.note !== note) return;
-
-        recordedStep.keyOff = 0x90 | recordedTrack.outputChannel;
         pendingRecordedNotes.delete(noteKey);
 
-        if (recordedTrack.selectedIndex === recorded.stepIndex) {
+        if (recordedTrack.selectedIndex === recorded.stepIndex && !hasPendingNotesForStep(recorded.trackIndex, recorded.stepIndex)) {
           advanceSelectedCell(recordedTrack);
           setStatus(`Advanced track ${recorded.trackIndex + 1} to step ${recordedTrack.selectedIndex + 1}.`);
         } else if (recorded.trackIndex === selectedTrackIndex) {
@@ -1149,25 +1790,42 @@
       }, lengthMs);
     }
 
-    function stepDurationMs() {
+    function quarterNoteDurationMs() {
       const bpm = Math.max(20, Math.min(300, Number(bpmEl.value) || 90));
-      return (60000 / bpm) / 4;
+      return 60000 / bpm;
+    }
+
+    function baseStepDurationMs() {
+      return quarterNoteDurationMs() / 8;
+    }
+
+    function stepPlaybackDurationMs(item) {
+      return (quarterNoteDurationMs() * noteValueTicks(stepDurationKey(item), stepIsDotted(item))) / PPQN;
     }
 
     function playTrackStep(track) {
-      const data = track.sequence[track.playIndex];
-      if (!data || data.rest) return;
+      const data = normalizeStep(track.sequence[track.playIndex], track.outputChannel);
+      if (!stepHasNotes(data)) return;
 
-      sendNote(data.note, data.velocity || 100, track.outputChannel, Math.max(40, stepDurationMs() * 0.85));
+      const lengthMs = Math.max(40, stepPlaybackDurationMs(data) * 0.85);
+      const trackIndex = tracks.indexOf(track);
+      if (trackIndex >= 0) {
+        flashTrackButton(trackIndex);
+      }
+      for (const note of data.notes) {
+        sendNote(note.note, note.velocity || 100, track.outputChannel, lengthMs);
+      }
     }
 
     function advanceTrackPlayback(track) {
-      if (track.soloRowIndex === null && track.playIndex % STEPS_PER_ROW === STEPS_PER_ROW - 1) {
-        const rowIndex = Math.floor(track.playIndex / STEPS_PER_ROW);
+      const rowIndex = rowIndexForStep(track, track.playIndex);
+      const { end: rowEnd } = rowBounds(rowIndex, track);
+
+      if (track.soloRowIndex === null && track.playIndex === rowEnd - 1) {
         const loopsEndingHere = buildRowLoopsByEnd(track)[rowIndex];
         for (const loop of loopsEndingHere) {
           if (shouldJumpForLoop(track, loop)) {
-            track.playIndex = loop.startRowIndex * STEPS_PER_ROW;
+            track.playIndex = rowBounds(loop.startRowIndex, track).start;
             return;
           }
         }
@@ -1181,14 +1839,29 @@
     }
 
     function tick() {
-      activePlaybackTracks().forEach(playTrackStep);
+      activePlaybackTracks().forEach(track => {
+        if (track.playCountdownUnits <= 0) {
+          playTrackStep(track);
+          track.playCountdownUnits = Math.max(1, noteValueBaseUnits("sixteenth"));
+        }
+
+        track.playCountdownUnits -= 1;
+      });
       renderGrid();
-      activePlaybackTracks().forEach(advanceTrackPlayback);
-      playTimer = setTimeout(tick, stepDurationMs());
+      activePlaybackTracks().forEach(track => {
+        if (track.playCountdownUnits <= 0) {
+          advanceTrackPlayback(track);
+        }
+      });
+      playTimer = setTimeout(tick, baseStepDurationMs());
     }
 
     function startPlayback() {
       if (isPlaying) return;
+
+      if (isRecording) {
+        setRecordingEnabled(false);
+      }
 
       isPlaying = true;
       activePlaybackTracks().forEach(resetTrackPlaybackCursor);
@@ -1268,16 +1941,19 @@
       const trackNameBytes = asciiBytes(`Track ${index + 1}`);
       events.push({ tick: 0, order: 0, bytes: [0xff, 0x03, trackNameBytes.length, ...trackNameBytes] });
 
+      let currentTick = 0;
       for (let stepIndex = 0; stepIndex < track.sequence.length; stepIndex++) {
-        const item = track.sequence[stepIndex];
-        if (!item || item.rest) continue;
+        const item = normalizeStep(track.sequence[stepIndex], channel);
+        const startTick = currentTick;
+        const endTick = startTick + noteValueTicks(item.durationKey, item.dotted);
 
-        const startTick = stepIndex * STEP_TICKS;
-        const endTick = startTick + STEP_TICKS;
-        const velocity = clampNumber(item.velocity, 100, 1, 127);
+        for (const note of item.notes) {
+          const velocity = clampNumber(note.velocity, 100, 1, 127);
+          events.push({ tick: startTick, order: 2, bytes: [0x90 | channel, clampNumber(note.note, 60, 0, 127), velocity] });
+          events.push({ tick: endTick, order: 1, bytes: [0x80 | channel, clampNumber(note.note, 60, 0, 127), 0] });
+        }
 
-        events.push({ tick: startTick, order: 2, bytes: [0x90 | channel, clampNumber(item.note, 60, 0, 127), velocity] });
-        events.push({ tick: endTick, order: 1, bytes: [0x80 | channel, clampNumber(item.note, 60, 0, 127), 0] });
+        currentTick += STEP_TICKS;
       }
 
       events.sort((left, right) => left.tick - right.tick || left.order - right.order);
@@ -1475,28 +2151,33 @@
         (highest, noteOn) => Math.max(highest, quantizeStep(noteOn.tick, division)),
         0
       );
-      const sequenceLength = normalizeSequenceLength(parsedTrack.noteOns.length ? maxStep + 1 : STEPS_PER_ROW);
-      const sequence = Array.from({ length: sequenceLength }, () => ({ rest: true }));
+      const sequenceLength = Math.max(parsedTrack.noteOns.length ? maxStep + 1 : STEPS_PER_ROW, 1);
+      const sequence = createRestSteps(sequenceLength);
+      const rowStepCounts = buildDefaultRowStepCounts(sequenceLength);
 
       for (const noteOn of parsedTrack.noteOns) {
         const stepIndex = quantizeStep(noteOn.tick, division);
-        if (stepIndex >= sequence.length || sequence[stepIndex]) continue;
+        if (stepIndex >= sequence.length) continue;
 
-        sequence[stepIndex] = {
+        const step = normalizeStep(sequence[stepIndex], noteOn.channel);
+        const notes = step.notes.filter(existing => existing.note !== noteOn.note);
+        notes.push({
           note: clampNumber(noteOn.note, 60, 0, 127),
           velocity: clampNumber(noteOn.velocity, 100, 1, 127),
-          keyOn: 0x90 | noteOn.channel,
-          keyOff: 0x90 | noteOn.channel,
           channel: noteOn.channel
-        };
+        });
+        notes.sort((left, right) => left.note - right.note);
+        sequence[stepIndex] = createStep(notes, DEFAULT_STEP_DURATION, false, noteOn.channel);
       }
 
       const firstNoteChannel = parsedTrack.noteOns[0]?.channel ?? (index % 16);
       return {
         sequence,
-        rowLoops: Array.from({ length: sequenceLength / STEPS_PER_ROW }, () => createEmptyRowLoop()),
+        rowStepCounts,
+        rowLoops: Array.from({ length: rowStepCounts.length }, () => createEmptyRowLoop()),
         selectedIndex: 0,
         playIndex: 0,
+        playCountdownUnits: 0,
         soloRowIndex: null,
         outputChannel: firstNoteChannel,
         loopRuntime: new Map()
@@ -1571,13 +2252,17 @@
 
     recordBtn.addEventListener("click", () => {
       const nextState = !isRecording;
+      if (nextState && isPlaying) {
+        stopPlayback(true);
+      }
       setRecordingEnabled(nextState);
-      setStatus(nextState ? `Recording enabled on track ${selectedTrackIndex + 1}. Play/release notes, or press Space for a rest.` : "Recording disabled.");
+      setStatus(nextState ? `Recording enabled on track ${selectedTrackIndex + 1}. Play/release a note, or press Space for a rest.` : "Recording disabled.");
     });
 
     testBtn.addEventListener("click", () => {
       resetAllNotes(true);
       sendNote(60, 100, currentTrack().outputChannel, 500);
+      flashTrackButton(selectedTrackIndex);
       setStatus("Reset notes and sent test note C4.");
     });
 
@@ -1586,23 +2271,30 @@
       setStatus("Reset all currently playing notes.");
     });
 
-    refreshBtn.addEventListener("click", selectFixedPorts);
+    refreshBtn.addEventListener("click", () => {
+      showMidiReadyOverlayOnNextPortScan = true;
+      selectFixedPorts();
+    });
     saveMidiBtn.addEventListener("click", saveMidiFile);
     saveProjectBtn.addEventListener("click", saveProjectFile);
     loadFileBtn.addEventListener("click", () => loadFileInput.click());
     loadFileInput.addEventListener("change", () => handleLoadFile(loadFileInput.files?.[0]));
+    stepDurationSelect.addEventListener("change", () => updateSelectedStepDuration(stepDurationSelect.value));
+    stepDottedInput.addEventListener("change", () => updateSelectedStepDotted(stepDottedInput.checked));
     outChannelEl.addEventListener("change", () => {
       currentTrack().outputChannel = outputChannel();
       renderGrid();
       setStatus(`Set track ${selectedTrackIndex + 1} output channel to ${currentTrack().outputChannel + 1}.`);
     });
-    playSelectedModeBtn.addEventListener("click", () => {
+    playSelectedModeInput.addEventListener("change", () => {
+      if (!playSelectedModeInput.checked) return;
       playScope = "selected";
       updatePlayModeButtons();
       restartPlaybackForScope();
       setStatus(`Playback mode set to selected track ${selectedTrackIndex + 1}.`);
     });
-    playAllModeBtn.addEventListener("click", () => {
+    playAllModeInput.addEventListener("change", () => {
+      if (!playAllModeInput.checked) return;
       playScope = "all";
       updatePlayModeButtons();
       restartPlaybackForScope();
@@ -1611,14 +2303,16 @@
 
     clearCellBtn.addEventListener("click", () => {
       const track = currentTrack();
-      track.sequence[track.selectedIndex] = { rest: true };
+      const step = normalizeStep(track.sequence[track.selectedIndex], track.outputChannel);
+      track.sequence[track.selectedIndex] = createStep([], step.durationKey, step.dotted, track.outputChannel);
       renderGrid();
+      renderTrackBar();
       setStatus(`Cleared track ${selectedTrackIndex + 1} step ${track.selectedIndex + 1} to a rest.`);
     });
 
     clearAllBtn.addEventListener("click", () => {
       const track = currentTrack();
-      track.sequence = Array.from({ length: track.sequence.length }, () => ({ rest: true }));
+      track.sequence = createRestSteps(track.sequence.length);
       track.rowLoops = Array.from({ length: rowCount(track) }, () => createEmptyRowLoop());
       track.soloRowIndex = null;
       resetTrackLoopRuntime(track);
@@ -1632,19 +2326,22 @@
       if (event.code !== "Space" || !isRecording) return;
 
       const tag = document.activeElement?.tagName?.toLowerCase();
-      if (tag === "input" || tag === "textarea") return;
+      if (tag === "input" || tag === "textarea" || tag === "select") return;
 
       event.preventDefault();
 
       const track = currentTrack();
-      track.sequence[track.selectedIndex] = { rest: true };
+      const step = normalizeStep(track.sequence[track.selectedIndex], track.outputChannel);
+      track.sequence[track.selectedIndex] = createStep([], step.durationKey, step.dotted, track.outputChannel);
       clearPendingRecordedNotesForTrack(selectedTrackIndex);
 
       const previousStep = track.selectedIndex + 1;
       advanceSelectedCell(track);
+      renderTrackBar();
       setStatus(`Inserted rest on track ${selectedTrackIndex + 1} step ${previousStep}. Advanced to step ${track.selectedIndex + 1}.`);
     });
 
+    renderNoteValueOptions(stepDurationSelect, DEFAULT_STEP_DURATION);
     renderTrackBar();
     syncOutputChannelInput();
     updatePlayModeButtons();
