@@ -11,6 +11,11 @@
       color: #f2f2f2;
       margin: 0;
       padding: 24px;
+      box-sizing: border-box;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
     }
 
     h1 {
@@ -21,52 +26,34 @@
       text-transform: uppercase;
       font-family: Impact, Haettenschweiler, "Arial Black", "Segoe UI", sans-serif;
       color: transparent;
-      background-image:
-        linear-gradient(180deg, #6d6d6d 0%, #ffffff 100%),
-        linear-gradient(90deg, #0b3a17 0%, #ffffff 100%);
-      background-repeat: no-repeat, no-repeat;
-      background-size: 100% 0%, 220% 100%;
-      background-position: 0 0, 0 0;
+      background-image: linear-gradient(180deg, #6d6d6d 0%, #ffffff 100%);
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+      background-position: 0 0;
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
       text-shadow: none;
-      transform: translateX(-120vw);
+      transform: translateX(72vw) scale(0.32);
       opacity: 0;
-      animation:
-        title-slide-in 1.35s cubic-bezier(0.18, 0.9, 0.2, 1.15) 0.05s forwards,
-        title-flood-fill 1s ease-out 1.1s forwards;
+      transform-origin: center;
+      animation: title-slide-in 1.5s cubic-bezier(0.2, 0.82, 0.22, 1) 0.05s forwards;
+      flex: 0 0 auto;
     }
 
     @keyframes title-slide-in {
       0% {
-        transform: translateX(-120vw);
+        transform: translateX(72vw) scale(0.32);
         opacity: 0;
       }
 
-      58% {
-        transform: translateX(8vw);
-        opacity: 1;
-      }
-
-      78% {
-        transform: translateX(-2vw);
-        opacity: 1;
+      55% {
+        opacity: 0.58;
       }
 
       100% {
-        transform: translateX(0);
+        transform: translateX(0) scale(1);
         opacity: 1;
-      }
-    }
-
-    @keyframes title-flood-fill {
-      0% {
-        background-size: 100% 0%, 220% 100%;
-      }
-
-      100% {
-        background-size: 100% 100%, 220% 100%;
       }
     }
 
@@ -76,13 +63,19 @@
       gap: 12px;
       align-items: center;
       margin-bottom: 18px;
+      flex: 0 0 auto;
     }
 
-    button, input {
+    button, input, select {
       font-size: 15px;
       padding: 8px 10px;
       border-radius: 6px;
       border: 1px solid #5e5e5e;
+    }
+
+    input, select {
+      background: #242424;
+      color: #eee;
     }
 
     button {
@@ -175,6 +168,14 @@
       user-select: none;
     }
 
+    .grid-scroll {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding-right: 4px;
+    }
+
     .grid-row {
       display: flex;
       align-items: center;
@@ -194,13 +195,26 @@
     }
 
     .loop-count {
-      width: 68px;
-      background: #242424;
+      box-sizing: border-box;
+      width: 44px;
+      padding: 3px 5px;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      appearance: textfield;
+      -moz-appearance: textfield;
+      background: rgba(0, 0, 0, 0.22);
       color: #eee;
     }
 
+    .loop-count::-webkit-outer-spin-button,
+    .loop-count::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
     .row-note-count {
-      width: 56px;
+      box-sizing: border-box;
+      width: 52px;
       background: #242424;
       color: #eee;
     }
@@ -216,27 +230,170 @@
     .loop-toggle {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      font-size: 13px;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px solid #5e5e5e;
+      background: #242424;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+      font-size: 15px;
       color: #ddd;
       cursor: pointer;
     }
 
-    .loop-toggle input {
+    .loop-toggle input[type="radio"] {
       margin: 0;
       padding: 0;
-      accent-color: #d45c5c;
+      appearance: none;
+      -webkit-appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.35);
+      background: #1f4d1f;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        0 0 0 1px rgba(0, 0, 0, 0.28),
+        0 0 8px rgba(73, 182, 73, 0.35);
+    }
+
+    .loop-toggle.active input[type="radio"],
+    .loop-toggle input[type="radio"].active {
+      background: #79d979;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 0 0 1px rgba(0, 0, 0, 0.28),
+        0 0 12px rgba(73, 182, 73, 0.9);
+    }
+
+    .loop-toggle.loop-end input[type="radio"],
+    .loop-toggle input[type="radio"].loop-end-led {
+      background: #4d1f1f;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        0 0 0 1px rgba(0, 0, 0, 0.28),
+        0 0 8px rgba(207, 58, 58, 0.35);
+    }
+
+    .loop-toggle.loop-end.active input[type="radio"],
+    .loop-toggle input[type="radio"].loop-end-led.active {
+      border-color: rgba(90, 0, 0, 0.45);
+      background: #ff9a9a;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.3),
+        0 0 0 1px rgba(0, 0, 0, 0.28),
+        0 0 16px rgba(255, 90, 90, 0.95);
+    }
+
+    .loop-toggle-content {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
     .loop-toggle.active {
-      color: #ffb3b3;
+      background: #242424;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+        0 1px 2px rgba(0, 0, 0, 0.45);
+    }
+
+    .loop-toggle.playback-locked {
+      cursor: not-allowed;
+    }
+
+    .loop-toggle.active.playback-active input[type="radio"],
+    .loop-toggle.playback-active input[type="radio"].active {
+      animation: loop-start-playback-pulse 1s ease-in-out infinite;
+    }
+
+    .loop-toggle.loop-end.active.playback-active input[type="radio"],
+    .loop-toggle.playback-active input[type="radio"].loop-end-led.active {
+      animation: loop-end-playback-pulse 1s ease-in-out infinite;
+    }
+
+    .loop-toggle.disabled {
+      border-color: #444;
+      color: #7f7f7f;
+      cursor: not-allowed;
+      opacity: 0.65;
+    }
+
+    .loop-toggle.disabled input[type="radio"] {
+      border-color: #666;
+      background: #1f1f1f;
+      box-shadow: none;
+    }
+
+    .loop-toggle.loop-end.disabled input[type="radio"],
+    .loop-toggle input[type="radio"].loop-end-led:disabled {
+      border-color: rgba(0, 0, 0, 0.35);
+      background: #4d1f1f;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        0 0 0 1px rgba(0, 0, 0, 0.28),
+        0 0 8px rgba(207, 58, 58, 0.35);
+    }
+
+    @keyframes loop-start-playback-pulse {
+      0%,
+      100% {
+        background: #1f4d1f;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.18),
+          0 0 0 1px rgba(0, 0, 0, 0.28),
+          0 0 8px rgba(73, 182, 73, 0.35);
+      }
+
+      50% {
+        background: #79d979;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.22),
+          0 0 0 1px rgba(0, 0, 0, 0.28),
+          0 0 12px rgba(73, 182, 73, 0.9);
+      }
+    }
+
+    @keyframes loop-end-playback-pulse {
+      0%,
+      100% {
+        border-color: rgba(0, 0, 0, 0.35);
+        background: #4d1f1f;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.18),
+          0 0 0 1px rgba(0, 0, 0, 0.28),
+          0 0 8px rgba(207, 58, 58, 0.35);
+      }
+
+      50% {
+        border-color: rgba(90, 0, 0, 0.45);
+        background: #ff9a9a;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.3),
+          0 0 0 1px rgba(0, 0, 0, 0.28),
+          0 0 16px rgba(255, 90, 90, 0.95);
+      }
+    }
+
+    .track-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex: 0 0 auto;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding-bottom: 4px;
     }
 
     .track-bar {
       display: grid;
       grid-template-columns: repeat(16, 54px);
       gap: 4px;
-      margin-bottom: 16px;
       width: max-content;
     }
 
@@ -244,62 +401,69 @@
       min-width: 54px;
     }
 
-    .track-bar button.track-play-flash {
-      animation: track-button-play-flash 1.1s ease-out forwards;
+    .track-bar button.track-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
 
-    .track-bar button.track-play-flash.active {
-      animation-name: track-button-play-flash-selected;
+    .track-route-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #ddd;
+      white-space: nowrap;
     }
 
-    @keyframes track-button-play-flash {
-      0% {
-        background: linear-gradient(180deg, #8ee38e 0%, #49b649 48%, #207520 100%);
-        border-color: #9df09d;
-        color: #f6fff6;
-        text-shadow: 0 -1px 0 rgba(0, 40, 0, 0.45);
-        box-shadow:
-          inset 0 2px 4px rgba(0, 50, 0, 0.35),
-          inset 0 1px 0 rgba(255, 255, 255, 0.24),
-          0 1px 2px rgba(0, 0, 0, 0.45);
-      }
-
-      100% {
-        background: linear-gradient(180deg, #d9d9d9 0%, #b7b7b7 45%, #7d7d7d 100%);
-        border-color: #5e5e5e;
-        color: #111;
-        text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
-        box-shadow:
-          inset 0 1px 0 rgba(255, 255, 255, 0.9),
-          inset 0 -1px 0 rgba(0, 0, 0, 0.35),
-          0 2px 3px rgba(0, 0, 0, 0.4);
-      }
+    .track-route-control select.device-select {
+      width: 150px;
     }
 
-    @keyframes track-button-play-flash-selected {
-      0% {
-        background: linear-gradient(180deg, #8ee38e 0%, #49b649 48%, #207520 100%);
-        border-color: #9df09d;
-        color: #f6fff6;
-        text-shadow: 0 -1px 0 rgba(0, 40, 0, 0.45);
-        box-shadow:
-          inset 0 2px 4px rgba(0, 50, 0, 0.35),
-          inset 0 1px 0 rgba(255, 255, 255, 0.24),
-          0 1px 2px rgba(0, 0, 0, 0.45);
-        transform: translateY(0);
-      }
+    .track-route-control select.channel-select {
+      width: 72px;
+    }
 
-      100% {
-        background: linear-gradient(180deg, #8f8f8f 0%, #737373 45%, #575757 100%);
-        border-color: #a9a9a9;
-        color: #f2f2f2;
-        text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.35);
-        box-shadow:
-          inset 0 2px 4px rgba(0, 0, 0, 0.35),
-          inset 0 1px 0 rgba(255, 255, 255, 0.18),
-          0 1px 2px rgba(0, 0, 0, 0.45);
-        transform: translateY(1px);
-      }
+    .output-route-selects {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .program-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border: 1px solid #5e5e5e;
+      border-radius: 6px;
+      background: #242424;
+      color: #ddd;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+    }
+
+    .program-toggle-label {
+      font-size: 10px;
+    }
+
+    .program-control .program-select {
+      box-sizing: border-box;
+      height: 26px;
+      margin-left: 6px;
+      padding: 2px 5px;
+      width: 228px;
+    }
+
+    .track-route-control .track-name-input {
+      width: 128px;
+      box-sizing: border-box;
+    }
+
+    .controls .project-name-input {
+      width: 170px;
+      box-sizing: border-box;
     }
 
     .play-mode {
@@ -308,6 +472,7 @@
       margin-bottom: 16px;
       flex-wrap: wrap;
       align-items: center;
+      flex: 0 0 auto;
     }
 
     .cell {
@@ -325,8 +490,10 @@
     }
 
     .cell.selected {
-      outline: 2px solid #ffcc00;
       background: #3a331c;
+      box-shadow:
+        inset 0 0 0 2px #ffcc00,
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
     .cell.has-note { background: #244028; }
@@ -339,6 +506,14 @@
     .cell.playing {
       box-shadow: 0 0 0 2px #00e5ff inset;
       background: #1e5964;
+    }
+
+    .cell.sequence-last {
+      background: #7d2d2d;
+    }
+
+    .cell.sequence-last.playing {
+      background: #8f3737;
     }
 
     .cell small {
@@ -362,19 +537,160 @@
     }
 
     .row-note-control select,
-    .top-note-length select {
+    .top-note-length select,
+    .bpm-control input {
       background: #242424;
       color: #eee;
     }
 
-    .top-note-length {
+    .top-note-length,
+    .bpm-control {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       color: #ddd;
     }
 
-    .mode-radio {
+    .mode-toggle.top-note-length,
+    .mode-toggle.bpm-control,
+    .mode-toggle.solo-toggle {
+      padding: 4px 10px;
+    }
+
+    .mode-toggle.bpm-control {
+      position: relative;
+      padding-left: 18px;
+      --bpm-pulse-ms: 666ms;
+    }
+
+    .bpm-led,
+    .track-led {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #1f4d1f;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        0 0 0 1px rgba(0, 0, 0, 0.28);
+    }
+
+    .bpm-led {
+      left: 5px;
+      top: 5px;
+      animation: bpm-led-pulse var(--bpm-pulse-ms) linear infinite;
+    }
+
+    .track-led {
+      position: static;
+      flex: 0 0 auto;
+    }
+
+    .track-led.muted {
+      background: #cf3a3a;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 0 0 1px rgba(0, 0, 0, 0.28),
+        0 0 12px rgba(207, 58, 58, 0.9);
+    }
+
+    .track-led.track-play-flash {
+      animation: bpm-led-pulse var(--bpm-pulse-ms) linear 1;
+    }
+
+    .track-bar button.active .track-led:not(.muted) {
+      background: #2a612a;
+    }
+
+    .bpm-control input {
+      box-sizing: border-box;
+      width: 52px;
+      height: 26px;
+      padding: 2px 5px;
+      line-height: 1.2;
+    }
+
+    @keyframes bpm-led-pulse {
+      0% {
+        background: #79d979;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.22),
+          0 0 8px rgba(73, 182, 73, 0.7),
+          0 0 0 1px rgba(0, 0, 0, 0.28);
+      }
+
+      14% {
+        background: #49b649;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.22),
+          0 0 12px rgba(73, 182, 73, 0.9),
+          0 0 0 1px rgba(0, 0, 0, 0.28);
+      }
+
+      15%,
+      100% {
+        background: #1f4d1f;
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.18),
+          0 0 0 1px rgba(0, 0, 0, 0.28);
+      }
+    }
+
+    .top-note-length select {
+      box-sizing: border-box;
+      width: 72px;
+      height: 26px;
+      padding: 2px 5px;
+      line-height: 1.2;
+    }
+
+    .top-note-length .embedded-toggle,
+    .solo-toggle .embedded-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: 2px;
+      padding-left: 6px;
+      border-left: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .top-note-length .embedded-toggle-stack,
+    .solo-toggle .embedded-toggle-stack {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 0;
+      margin-left: 2px;
+      padding-left: 6px;
+      border-left: 1px solid rgba(255, 255, 255, 0.12);
+      line-height: 0.95;
+    }
+
+    .solo-toggle {
+      min-height: 26px;
+    }
+
+    .solo-toggle .embedded-toggle-stack {
+      margin-left: 0;
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .top-note-length .embedded-toggle.compact,
+    .solo-toggle .embedded-toggle.compact {
+      gap: 4px;
+      margin-left: 0;
+      padding-left: 0;
+      border-left: 0;
+      font-size: 10px;
+    }
+
+    .top-note-length .embedded-toggle.compact input[type="checkbox"],
+    .solo-toggle .embedded-toggle.compact input[type="checkbox"] {
+      width: 9px;
+      height: 9px;
+    }
+
+    .mode-toggle {
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -383,20 +699,52 @@
       border: 1px solid #5e5e5e;
       background: #242424;
       color: #ddd;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.25);
     }
 
-    .mode-radio input,
-    .top-note-length input {
+    .mode-toggle input,
+    .top-note-length input,
+    .program-control input {
       margin: 0;
       padding: 0;
     }
 
-    .mode-radio input {
-      accent-color: #49b649;
+    .mode-toggle input[type="checkbox"],
+    .program-control input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.35);
+      background: #cf3a3a;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 0 0 1px rgba(0, 0, 0, 0.28),
+        0 0 12px rgba(207, 58, 58, 0.9);
+      cursor: pointer;
     }
 
-    .top-note-length input {
-      accent-color: #ffcc00;
+    .mode-toggle input[type="checkbox"]:focus-visible,
+    .program-control input[type="checkbox"]:focus-visible {
+      outline: 2px solid rgba(255, 204, 0, 0.85);
+      outline-offset: 2px;
+    }
+
+    .mode-toggle input[type="checkbox"]:checked,
+    .program-control input[type="checkbox"]:checked {
+      background: #49b649;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 0 0 1px rgba(0, 0, 0, 0.28),
+        0 0 12px rgba(73, 182, 73, 0.9);
+    }
+
+    .program-control input[type="checkbox"] {
+      width: 9px;
+      height: 9px;
     }
 
     .status-overlay {
@@ -421,6 +769,325 @@
 
     .status-overlay.active {
       animation: status-overlay-pop 1.15s ease-out forwards;
+    }
+
+    .help-overlay {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 9000;
+    }
+
+    .help-overlay.open {
+      display: flex;
+    }
+
+    .midi-filter-dialog {
+      width: calc(100vw - 48px);
+      box-sizing: border-box;
+      max-height: min(82vh, 760px);
+      overflow: hidden;
+      padding: 22px 24px 24px;
+      border-radius: 14px;
+      border: 1px solid #8a8a8a;
+      background: linear-gradient(180deg, rgba(40, 40, 40, 0.98) 0%, rgba(22, 22, 22, 0.98) 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .midi-filter-intro {
+      margin: 0 0 16px;
+      color: #ddd;
+      line-height: 1.5;
+    }
+
+    .midi-filter-tracks {
+      display: grid;
+      grid-template-columns: repeat(16, minmax(0, 1fr));
+      gap: 4px;
+      padding: 2px;
+    }
+
+    .midi-filter-track {
+      display: grid;
+      gap: 4px;
+      min-width: 0;
+      padding: 5px 3px;
+      border: 1px solid #444;
+      border-radius: 8px;
+      background: #242424;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+    }
+
+    .midi-filter-track-title {
+      color: #111;
+      font-weight: 700;
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .midi-filter-bound {
+      display: grid;
+      grid-template-columns: 12px minmax(0, 1fr) 14px 14px;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .midi-filter-bound-label {
+      color: #ddd;
+      font-size: 10px;
+      text-align: center;
+    }
+
+    .midi-filter-note {
+      min-width: 0;
+      height: 30px;
+      font-size: 11px;
+    }
+
+    .midi-filter-note.learning {
+      background: #3a331c;
+      box-shadow:
+        inset 0 0 0 2px #ffcc00,
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .midi-filter-adjust {
+      min-width: 0;
+      width: 14px;
+      height: 30px;
+      padding: 0;
+      font-size: 10px;
+    }
+
+    .midi-filter-track-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-width: 0;
+      padding: 4px 2px;
+      font-size: 11px;
+      pointer-events: none;
+    }
+
+    .midi-filter-track-button .track-led {
+      background: #79d979;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 0 8px rgba(73, 182, 73, 0.7),
+        0 0 0 1px rgba(0, 0, 0, 0.28);
+    }
+
+    .help-dialog {
+      width: min(760px, calc(100vw - 48px));
+      max-height: min(82vh, 900px);
+      overflow-y: auto;
+      padding: 22px 24px 24px;
+      border-radius: 14px;
+      border: 1px solid #8a8a8a;
+      background: linear-gradient(180deg, rgba(40, 40, 40, 0.98) 0%, rgba(22, 22, 22, 0.98) 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .help-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: sticky;
+      top: -22px;
+      z-index: 2;
+      margin: -22px -24px 12px;
+      padding: 14px 24px 12px;
+      background: linear-gradient(180deg, rgba(40, 40, 40, 0.99) 0%, rgba(24, 24, 24, 0.94) 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .help-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      margin: 0 auto;
+    }
+
+    .help-meter-bank {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 28px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: linear-gradient(180deg, rgba(8, 8, 8, 0.72) 0%, rgba(28, 28, 28, 0.42) 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+    }
+
+    .help-meter {
+      width: 8px;
+      height: 100%;
+      border-radius: 999px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 28%),
+        linear-gradient(180deg,
+          #ff4a4a 0%,
+          #ff9740 18%,
+          #ffe760 36%,
+          #7dff7a 56%,
+          #43d5ff 78%,
+          #2f6dff 100%);
+      box-shadow:
+        0 0 8px rgba(67, 213, 255, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      transform-origin: bottom center;
+      animation: help-meter-bounce 760ms ease-in-out infinite alternate;
+    }
+
+    .help-meter:nth-child(1) { animation-delay: -0.12s; animation-duration: 0.92s; }
+    .help-meter:nth-child(2) { animation-delay: -0.34s; animation-duration: 0.78s; }
+    .help-meter:nth-child(3) { animation-delay: -0.28s; animation-duration: 0.86s; }
+    .help-meter:nth-child(4) { animation-delay: -0.48s; animation-duration: 0.74s; }
+    .help-meter:nth-child(5) { animation-delay: -0.17s; animation-duration: 0.89s; }
+    .help-meter:nth-child(6) { animation-delay: -0.41s; animation-duration: 0.69s; }
+    .help-meter:nth-child(7) { animation-delay: -0.24s; animation-duration: 0.83s; }
+    .help-meter:nth-child(8) { animation-delay: -0.53s; animation-duration: 0.72s; }
+
+    .help-close {
+      position: absolute;
+      right: 24px;
+      top: 50%;
+      transform: translateY(-50%);
+      min-width: 54px;
+      height: 24px;
+      padding: 0 8px;
+      border-radius: 4px;
+      border-color: rgba(255, 255, 255, 0.18);
+      background: linear-gradient(180deg, #4d4d4d 0%, #3f3f3f 50%, #343434 100%);
+      color: #dddddd;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1;
+      text-shadow: none;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.24),
+        0 1px 1px rgba(0, 0, 0, 0.25);
+    }
+
+    .help-close:hover {
+      filter: none;
+      border-color: rgba(255, 255, 255, 0.28);
+      background: linear-gradient(180deg, #5a5a5a 0%, #494949 50%, #3d3d3d 100%);
+      color: #f2f2f2;
+    }
+
+    .help-close:active:not(:disabled) {
+      transform: translateY(-50%);
+      background: linear-gradient(180deg, #5a5a5a 0%, #494949 50%, #3d3d3d 100%);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #f2f2f2;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.24),
+        0 1px 1px rgba(0, 0, 0, 0.25);
+    }
+
+    .help-logo {
+      margin: 0;
+      font-size: 22px;
+      text-align: center;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      font-family: Impact, Haettenschweiler, "Arial Black", "Segoe UI", sans-serif;
+      color: transparent;
+      background-image:
+        linear-gradient(180deg, #6d6d6d 0%, #ffffff 100%),
+        linear-gradient(90deg, #0b3a17 0%, #ffffff 100%);
+      background-repeat: no-repeat, no-repeat;
+      background-size: 100% 100%, 220% 100%;
+      background-position: 0 0, 0 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      white-space: nowrap;
+    }
+
+    .help-intro {
+      margin: 0 0 16px;
+      color: #ddd;
+      line-height: 1.5;
+    }
+
+    .help-sections {
+      display: grid;
+      gap: 14px;
+    }
+
+    .help-section {
+      --section-color: #9df09d;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid color-mix(in srgb, var(--section-color) 55%, #2e2e2e);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .help-section.transport { --section-color: #9df09d; }
+    .help-section.editing { --section-color: #7fd6ff; }
+    .help-section.looping { --section-color: #ffaaaa; }
+    .help-section.files { --section-color: #ffd887; }
+
+    .help-section h2 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      color: var(--section-color);
+    }
+
+    .help-section ul {
+      margin: 0;
+      padding-left: 20px;
+      color: #efefef;
+      line-height: 1.55;
+    }
+
+    .help-section li + li {
+      margin-top: 5px;
+    }
+
+    .help-section li::marker {
+      color: var(--section-color);
+    }
+
+    @keyframes help-meter-bounce {
+      0% {
+        transform: scaleY(0.22);
+        opacity: 0.45;
+      }
+
+      22% {
+        transform: scaleY(0.68);
+        opacity: 0.82;
+      }
+
+      55% {
+        transform: scaleY(0.96);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scaleY(0.34);
+        opacity: 0.58;
+      }
     }
 
     @keyframes status-overlay-pop {
@@ -449,59 +1116,168 @@
   <h1>MIDI-ASSEMBLER</h1>
 
   <div class="controls">
-    <label>
-      BPM
-      <input id="bpm" type="number" min="20" max="300" value="90" title="Set playback tempo in beats per minute" />
+    <label class="track-route-control" title="Set the project name used for saved filenames">
+      Project Name
+      <input id="projectName" class="project-name-input" type="text" maxlength="64" title="Set the project name used for saved filenames" />
     </label>
-
-    <label>
-      Track Output Channel
-      <input id="outChannel" type="number" min="1" max="16" value="1" title="Set the MIDI output channel for the selected track" />
-    </label>
-
-    <button id="testBtn" title="Send a short test note on the selected track output">Test Output C4</button>
-    <button id="resetBtn" title="Send note-off and reset messages on all MIDI channels">Reset Notes</button>
-    <button id="refreshBtn" title="Rescan MIDI input and output ports">Refresh MIDI Ports</button>
-    <button id="saveMidiBtn" title="Export the current sequence as a MIDI file">Save MIDI</button>
-    <button id="saveProjectBtn" title="Save the full sequencer project as JSON">Save Project</button>
     <button id="loadFileBtn" title="Load a MIDI file or saved project file">Load File</button>
+    <button id="saveMidiBtn" title="Export the current sequence as a MIDI file">Save MIDI</button>
+    <button id="saveProjectBtn" title="Save the full sequencer project as a .mas file">Save Project</button>
+    <button id="helpBtn" title="Show sequencer instructions">Help</button>
   </div>
 
   <div id="status" class="status">Waiting for MIDI access...</div>
   <div id="monitor" class="monitor">MIDI monitor: none yet.</div>
   <div id="statusOverlay" class="status-overlay" aria-hidden="true"></div>
-  <input id="loadFileInput" type="file" accept=".mid,.midi,.json,.midiseq.json,audio/midi,audio/x-midi,application/json" title="Choose a MIDI or project file to load" hidden />
+  <input id="loadFileInput" type="file" accept=".mid,.midi,.mas,.json,.midiseq.json,audio/midi,audio/x-midi,application/json" title="Choose a MIDI or project file to load" hidden />
+  <div id="helpOverlay" class="help-overlay" aria-hidden="true">
+    <div class="help-dialog" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <div class="help-header">
+        <div class="help-brand">
+          <div class="help-meter-bank left" aria-hidden="true">
+            <span class="help-meter"></span>
+            <span class="help-meter"></span>
+            <span class="help-meter"></span>
+            <span class="help-meter"></span>
+            <span class="help-meter"></span>
+            <span class="help-meter"></span>
+            <span class="help-meter"></span>
+            <span class="help-meter"></span>
+          </div>
+          <div id="helpTitle" class="help-logo">MIDI-ASSEMBLER</div>
+          <div class="help-meter-bank right" aria-hidden="true">
+            <span class="help-meter"></span>
+            <span class="help-meter"></span>
+            <span class="help-meter"></span>
+            <span class="help-meter"></span>
+            <span class="help-meter"></span>
+            <span class="help-meter"></span>
+            <span class="help-meter"></span>
+            <span class="help-meter"></span>
+          </div>
+        </div>
+        <button id="helpCloseBtn" class="help-close" title="Close help">Close</button>
+      </div>
+      <p class="help-intro"><b>MIDI-ASSEMBLER</b> is built for fast, hands-on pattern writing: sketch riffs, basslines, chord stabs, and loop structures in seconds, hear them immediately, and shape them into a playable arrangement without fighting a full DAW.</p>
+      <p class="help-intro">It gives you a direct step-sequencer workflow with row-based editing, quick loop control, per-step timing, and simple MIDI export, so you can move from idea to repeatable groove as quickly as inspiration hits.</p>
+      <div class="help-sections">
+        <section class="help-section transport">
+          <h2>Playback & Recording</h2>
+          <ul>
+            <li><b>Play</b> starts the current playback scope, while <b>Record</b> arms note entry on the selected track.</li>
+            <li>Turn <b>Solo</b> on to hear only the chosen track, or leave it off to hear all tracks together. Enable <b>Send Prog</b> to choose and send each playing track's GM program.</li>
+            <li><b>Freeze UI</b> stops playback-driven redraws so the sequencer can spend more time on timing than visuals.</li>
+            <li>Press <b>Space</b> while recording to insert a rest and move to the next step.</li>
+          </ul>
+        </section>
+        <section class="help-section editing">
+          <h2>Editing Steps & Rows</h2>
+          <ul>
+            <li>Click any step cell to inspect it, and use the tooltip for its stored duration. <b>Note Length</b>, <b>Dotted</b>, and <b>Triplet</b> stay where you set them as note-entry controls.</li>
+            <li>Use each row’s <b>Transpose</b>, <b>Solo</b>, <b>Copy</b>, <b>Paste</b>, <b>Add</b>, and <b>Remove</b> controls to build variations quickly.</li>
+            <li>Use the <b>arrow keys</b> to move the selected step; Up and Down keep the same column where possible.</li>
+            <li>With the grid focused, press <b>Insert</b> to add a step, <b>Delete</b> to remove one, or <b>Return</b> to toggle the selected step as the red final step. Loops take precedence over the final-step marker.</li>
+            <li>The <b>Notes</b> dropdown sets how many steps a row shows; reducing it moves any remainder into a following row.</li>
+          </ul>
+        </section>
+        <section class="help-section looping">
+          <h2>Loop Markers</h2>
+          <ul>
+            <li><b>Loop Start</b> marks where a repeat begins, and the count box sets 1-999 repeats or <b>0</b> for endless looping.</li>
+            <li><b>Loop End</b> closes the loop and turns red when active.</li>
+            <li>Loop End stays visible on every row, but only becomes available once a valid Loop Start exists.</li>
+          </ul>
+        </section>
+        <section class="help-section files">
+          <h2>MIDI, Tracks & Files</h2>
+          <ul>
+            <li><b>Track Input</b> and <b>Track Output</b> choose the MIDI device and channel used by the selected track, while <b>MIDI Filter</b> sets each track's keyboard note range outside recording. <b>Copy Track</b> and <b>Paste Track</b> duplicate a whole track.</li>
+            <li><b>Refresh MIDI Ports</b> rescans available devices, while <b>Reset MIDI Notes</b> sends note-off and reset messages.</li>
+            <li><b>Save MIDI</b> exports a standard MIDI file, <b>Save Project</b> saves a <b>.mas</b> project, and <b>Load File</b> opens either format.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+  <div id="midiFilterOverlay" class="help-overlay" aria-hidden="true">
+    <div class="midi-filter-dialog" role="dialog" aria-modal="true" aria-labelledby="midiFilterTitle">
+      <div class="help-header">
+        <h2 id="midiFilterTitle" class="help-logo">MIDI Filter</h2>
+        <button id="midiFilterCloseBtn" class="help-close" title="Close MIDI filter">Close</button>
+      </div>
+      <p class="midi-filter-intro">Set each track's accepted keyboard note range. This affects keyboard input only while recording is off; playback and recording ignore these bounds.</p>
+      <div id="midiFilterTracks" class="midi-filter-tracks"></div>
+    </div>
+  </div>
   <div class="play-mode">
+    <label class="mode-toggle bpm-control" title="Set playback tempo in beats per minute">
+      <span class="bpm-led" aria-hidden="true"></span>
+      <span>BPM</span>
+      <input id="bpm" type="number" min="20" max="300" value="90" title="Set playback tempo in beats per minute" />
+    </label>
+    <div class="mode-toggle solo-toggle" title="Solo the selected track, or freeze playback UI updates">
+      <span class="embedded-toggle-stack">
+        <label class="embedded-toggle compact" title="When enabled, play only the currently selected track">
+          <input id="playSelectedModeInput" type="checkbox" title="When enabled, play only the currently selected track" />
+          Solo
+        </label>
+        <label class="embedded-toggle compact" title="When enabled, stop playback-driven UI updates for performance">
+          <input id="freezeUiInput" type="checkbox" title="When enabled, stop playback-driven UI updates for performance" />
+          Freeze UI
+        </label>
+      </span>
+    </div>
     <button id="playBtn" title="Start or stop playback">Play</button>
     <button id="recordBtn" title="Arm or disarm recording on the selected track">Record</button>
-    <label class="mode-radio" title="Play only the currently selected track">
-      <input id="playSelectedModeInput" type="radio" name="playScope" checked title="Play only the currently selected track" />
-      Play Selected Track
-    </label>
-    <label class="mode-radio" title="Play all tracks together">
-      <input id="playAllModeInput" type="radio" name="playScope" title="Play all tracks together" />
-      Play All Tracks
-    </label>
-    <button id="clearCellBtn" title="Turn the selected step into a rest">Clear Cell</button>
+    <div class="mode-toggle top-note-length" title="Set the note-entry length plus dotted and triplet timing">
+      <span>Note Length</span>
+      <select id="stepDurationSelect" title="Set the note-entry length"></select>
+      <span class="embedded-toggle-stack">
+        <label class="embedded-toggle compact" title="Toggle dotted timing for note entry">
+          <input id="stepDottedInput" type="checkbox" title="Toggle dotted timing for note entry" />
+          Dotted
+        </label>
+        <label class="embedded-toggle compact" title="Toggle triplet timing for note entry">
+          <input id="stepTripletInput" type="checkbox" title="Toggle triplet timing for note entry" />
+          Triplet
+        </label>
+      </span>
+    </div>
+    <button id="copyTrackBtn" title="Copy the entire selected track">Copy Track</button>
+    <button id="pasteTrackBtn" title="Paste the copied track over the selected track">Paste Track</button>
     <button id="clearAllBtn" class="danger" title="Clear every step in the selected track">Clear Track</button>
-    <label class="top-note-length" title="Set the note length for the selected step">
-      Note Length
-      <select id="stepDurationSelect" title="Set the note length for the selected step"></select>
+    <button id="resetBtn" title="Send note-off and reset messages on all MIDI channels">Reset MIDI Notes</button>
+    <button id="refreshBtn" title="Rescan MIDI input and output ports">Refresh MIDI Ports</button>
+    <button id="midiFilterBtn" title="Set the keyboard note range accepted by each track">MIDI Filter</button>
+    <button id="testBtn" title="Send a short test note on the selected track output">♪ Test</button>
+  </div>
+  <div class="track-bar-row">
+    <div id="trackBar" class="track-bar"></div>
+    <label class="track-route-control" title="Set the MIDI input device and channel for the selected track">
+      In
+      <select id="inDevice" class="device-select" title="Set the MIDI input device for the selected track"></select>
+      <select id="inChannel" class="channel-select" title="Set the MIDI input channel for the selected track"></select>
     </label>
-    <label class="top-note-length" title="Toggle dotted timing for the selected step">
-      <input id="stepDottedInput" type="checkbox" title="Toggle dotted timing for the selected step" />
-      Dotted
+    <label class="track-route-control" title="Set the MIDI output device and channel for the selected track">
+      Out
+      <span class="output-route-selects">
+        <select id="outDevice" class="device-select" title="Set the MIDI output device for the selected track"></select>
+        <select id="outChannel" class="channel-select" title="Set the MIDI output channel for the selected track"></select>
+        <label class="program-control" title="Enable sending the selected GM program for each playing track before playback">
+          <input id="sendProgramChangesInput" type="checkbox" title="Enable sending the selected GM program for each playing track before playback" />
+          <span class="program-toggle-label">Send Prog</span>
+          <select id="programSelect" class="program-select" title="Set the GM program sent for the selected track"></select>
+        </label>
+      </span>
+    </label>
+    <label class="track-route-control" title="Set the name for the selected track">
+      Track Name
+      <input id="trackName" class="track-name-input" type="text" maxlength="32" title="Set the name for the selected track" />
     </label>
   </div>
-  <div id="trackBar" class="track-bar"></div>
 
-  <div id="grid" class="grid"></div>
-
-  <div class="panel">
-    Record mode writes into the selected track and advances on note release.
-    Press <b>Space</b> while recording to insert a rest and advance. Use the track buttons to switch
-    between 16 MIDI tracks, and the row buttons to transpose, duplicate, solo, add, remove, loop,
-    or resize rows. Use Note Length and Dotted to control the selected cell independently from the row grid.
+  <div class="grid-scroll">
+    <div id="grid" class="grid"></div>
   </div>
 
   <script>
@@ -512,13 +1288,18 @@
     const PPQN = 480;
     const STEP_TICKS = PPQN / 4;
     const PROJECT_TYPE = "midiseq-project";
-    const PROJECT_VERSION = 4;
+    const PROJECT_VERSION = 8;
     const MAX_LOOP_COUNT = 999;
     const FLASH_MS = 180;
+    const PLAYBACK_LOOKAHEAD_VISIBLE_MS = 1500;
+    const PLAYBACK_LOOKAHEAD_HIDDEN_MS = 1500;
+    const PLAYBACK_SCHEDULER_INTERVAL_MS = 60;
+    const PLAYBACK_START_DELAY_MS = 40;
     const textEncoder = new TextEncoder();
     const textDecoder = new TextDecoder();
     const NOTE_VALUE_OPTIONS = [
       { key: "whole", label: "Whole", ticks: PPQN * 4, baseUnits: 32 },
+      { key: "half", label: "Half", ticks: PPQN * 2, baseUnits: 16 },
       { key: "quarter", label: "Quarter", ticks: PPQN, baseUnits: 8 },
       { key: "eighth", label: "8th", ticks: PPQN / 2, baseUnits: 4 },
       { key: "sixteenth", label: "16th", ticks: PPQN / 4, baseUnits: 2 },
@@ -527,25 +1308,62 @@
     const NOTE_VALUE_BY_KEY = Object.fromEntries(NOTE_VALUE_OPTIONS.map(option => [option.key, option]));
     const BASE_STEP_TICKS = NOTE_VALUE_BY_KEY.thirtySecond.ticks;
     const DEFAULT_STEP_DURATION = "sixteenth";
+    const GM_PROGRAM_NAMES = [
+      "Acoustic Grand Piano", "Bright Acoustic Piano", "Electric Grand Piano", "Honky-tonk Piano",
+      "Electric Piano 1", "Electric Piano 2", "Harpsichord", "Clavinet",
+      "Celesta", "Glockenspiel", "Music Box", "Vibraphone", "Marimba", "Xylophone", "Tubular Bells", "Dulcimer",
+      "Drawbar Organ", "Percussive Organ", "Rock Organ", "Church Organ", "Reed Organ", "Accordion", "Harmonica", "Tango Accordion",
+      "Acoustic Guitar (nylon)", "Acoustic Guitar (steel)", "Electric Guitar (jazz)", "Electric Guitar (clean)",
+      "Electric Guitar (muted)", "Overdriven Guitar", "Distortion Guitar", "Guitar Harmonics",
+      "Acoustic Bass", "Electric Bass (finger)", "Electric Bass (pick)", "Fretless Bass", "Slap Bass 1", "Slap Bass 2", "Synth Bass 1", "Synth Bass 2",
+      "Violin", "Viola", "Cello", "Contrabass", "Tremolo Strings", "Pizzicato Strings", "Orchestral Harp", "Timpani",
+      "String Ensemble 1", "String Ensemble 2", "Synth Strings 1", "Synth Strings 2", "Choir Aahs", "Voice Oohs", "Synth Voice", "Orchestra Hit",
+      "Trumpet", "Trombone", "Tuba", "Muted Trumpet", "French Horn", "Brass Section", "Synth Brass 1", "Synth Brass 2",
+      "Soprano Sax", "Alto Sax", "Tenor Sax", "Baritone Sax", "Oboe", "English Horn", "Bassoon", "Clarinet",
+      "Piccolo", "Flute", "Recorder", "Pan Flute", "Blown Bottle", "Shakuhachi", "Whistle", "Ocarina",
+      "Lead 1 (square)", "Lead 2 (sawtooth)", "Lead 3 (calliope)", "Lead 4 (chiff)", "Lead 5 (charang)", "Lead 6 (voice)", "Lead 7 (fifths)", "Lead 8 (bass + lead)",
+      "Pad 1 (new age)", "Pad 2 (warm)", "Pad 3 (polysynth)", "Pad 4 (choir)", "Pad 5 (bowed)", "Pad 6 (metallic)", "Pad 7 (halo)", "Pad 8 (sweep)",
+      "FX 1 (rain)", "FX 2 (soundtrack)", "FX 3 (crystal)", "FX 4 (atmosphere)", "FX 5 (brightness)", "FX 6 (goblins)", "FX 7 (echoes)", "FX 8 (sci-fi)",
+      "Sitar", "Banjo", "Shamisen", "Koto", "Kalimba", "Bag Pipe", "Fiddle", "Shanai",
+      "Tinkle Bell", "Agogo", "Steel Drums", "Woodblock", "Taiko Drum", "Melodic Tom", "Synth Drum", "Reverse Cymbal",
+      "Guitar Fret Noise", "Breath Noise", "Seashore", "Bird Tweet", "Telephone Ring", "Helicopter", "Applause", "Gunshot"
+    ];
 
     const gridEl = document.getElementById("grid");
     const trackBarEl = document.getElementById("trackBar");
     const stepDurationSelect = document.getElementById("stepDurationSelect");
     const stepDottedInput = document.getElementById("stepDottedInput");
+    const stepTripletInput = document.getElementById("stepTripletInput");
     const bpmEl = document.getElementById("bpm");
+    const bpmControlEl = document.querySelector(".bpm-control");
+    const inDeviceEl = document.getElementById("inDevice");
+    const inChannelEl = document.getElementById("inChannel");
+    const outDeviceEl = document.getElementById("outDevice");
     const outChannelEl = document.getElementById("outChannel");
+    const programSelectEl = document.getElementById("programSelect");
+    const trackNameEl = document.getElementById("trackName");
     const playBtn = document.getElementById("playBtn");
     const recordBtn = document.getElementById("recordBtn");
     const testBtn = document.getElementById("testBtn");
+    const midiFilterBtn = document.getElementById("midiFilterBtn");
     const resetBtn = document.getElementById("resetBtn");
     const refreshBtn = document.getElementById("refreshBtn");
     const saveMidiBtn = document.getElementById("saveMidiBtn");
     const saveProjectBtn = document.getElementById("saveProjectBtn");
+    const projectNameEl = document.getElementById("projectName");
     const loadFileBtn = document.getElementById("loadFileBtn");
+    const helpBtn = document.getElementById("helpBtn");
     const loadFileInput = document.getElementById("loadFileInput");
+    const helpOverlayEl = document.getElementById("helpOverlay");
+    const helpCloseBtn = document.getElementById("helpCloseBtn");
+    const midiFilterOverlayEl = document.getElementById("midiFilterOverlay");
+    const midiFilterCloseBtn = document.getElementById("midiFilterCloseBtn");
+    const midiFilterTracksEl = document.getElementById("midiFilterTracks");
     const playSelectedModeInput = document.getElementById("playSelectedModeInput");
-    const playAllModeInput = document.getElementById("playAllModeInput");
-    const clearCellBtn = document.getElementById("clearCellBtn");
+    const freezeUiInput = document.getElementById("freezeUiInput");
+    const sendProgramChangesInput = document.getElementById("sendProgramChangesInput");
+    const copyTrackBtn = document.getElementById("copyTrackBtn");
+    const pasteTrackBtn = document.getElementById("pasteTrackBtn");
     const clearAllBtn = document.getElementById("clearAllBtn");
     const statusEl = document.getElementById("status");
     const monitorEl = document.getElementById("monitor");
@@ -555,22 +1373,38 @@
     let midiInput = null;
     let midiOutput = null;
     let selectedTrackIndex = 0;
-    let playScope = "selected";
     let isRecording = false;
     let isPlaying = false;
     let playTimer = null;
     let copiedRow = null;
+    let copiedTrack = null;
     let flashedCopyRowIndex = null;
     let flashedPasteRowIndex = null;
     let copyFlashTimer = null;
     let pasteFlashTimer = null;
     let statusOverlayTimer = null;
     let showMidiReadyOverlayOnNextPortScan = false;
-    const trackButtonFlashUntil = Array.from({ length: TRACK_COUNT }, () => 0);
+    let visibleRenderedPlayIndex = null;
+    let midiFilterLearning = null;
+    const trackLedPulseUntil = Array.from({ length: TRACK_COUNT }, () => 0);
+    const midiFilterLearnedNoteKeys = new Set();
+    const activeFilteredInputNotes = new Map();
 
     const noteNames = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
     const pendingRecordedNotes = new Map();
     const tracks = Array.from({ length: TRACK_COUNT }, (_, index) => createEmptyTrack(index));
+
+    function isPlaySelectedMode() {
+      return Boolean(playSelectedModeInput.checked);
+    }
+
+    function isFreezeUiEnabled() {
+      return Boolean(freezeUiInput.checked);
+    }
+
+    function isSendProgramChangesEnabled() {
+      return Boolean(sendProgramChangesInput.checked);
+    }
 
     function createEmptyRowLoop() {
       return {
@@ -580,22 +1414,62 @@
       };
     }
 
+    function defaultTrackName(index) {
+      return `Track ${index + 1}`;
+    }
+
+    function normalizeTrackName(value, index) {
+      const trimmed = typeof value === "string" ? value.trim() : "";
+      return trimmed || defaultTrackName(index);
+    }
+
+    function normalizeProjectName(value) {
+      return typeof value === "string" ? value.trim() : "";
+    }
+
+    function projectBaseName() {
+      return normalizeProjectName(projectNameEl.value);
+    }
+
+    function stripKnownFileSuffix(filename) {
+      return String(filename || "")
+        .replace(/\.midiseq\.json$/i, "")
+        .replace(/\.mas$/i, "")
+        .replace(/\.json$/i, "")
+        .replace(/\.midi$/i, "")
+        .replace(/\.mid$/i, "");
+    }
+
     function createEmptyTrack(index) {
       return {
         sequence: createRestSteps(STEPS_PER_ROW),
         rowStepCounts: [STEPS_PER_ROW],
         rowLoops: [createEmptyRowLoop()],
         selectedIndex: 0,
+        sequenceEndIndex: null,
         playIndex: 0,
         playCountdownUnits: 0,
+        playbackEnded: false,
         soloRowIndex: null,
+        inputDeviceId: "",
+        inputChannel: null,
+        outputDeviceId: "",
         outputChannel: index % 16,
+        program: 0,
+        midiFilterLower: 0,
+        midiFilterUpper: 127,
+        trackName: defaultTrackName(index),
+        muted: false,
         loopRuntime: new Map()
       };
     }
 
     function currentTrack() {
       return tracks[selectedTrackIndex];
+    }
+
+    function isTrackMuted(track = currentTrack()) {
+      return Boolean(track?.muted);
     }
 
     function totalSteps(track = currentTrack()) {
@@ -610,9 +1484,10 @@
       return NOTE_VALUE_BY_KEY[normalizeDurationKey(key)].label;
     }
 
-    function noteValueTicks(key, dotted = false) {
+    function noteValueTicks(key, dotted = false, triplet = false) {
       const ticks = NOTE_VALUE_BY_KEY[normalizeDurationKey(key)].ticks;
-      return dotted ? (ticks * 3) / 2 : ticks;
+      const dottedTicks = dotted ? (ticks * 3) / 2 : ticks;
+      return triplet ? (dottedTicks * 2) / 3 : dottedTicks;
     }
 
     function noteValueBaseUnits(key) {
@@ -627,26 +1502,27 @@
       };
     }
 
-    function createStep(notes = [], durationKey = DEFAULT_STEP_DURATION, dotted = false, fallbackChannel = 0) {
+    function createStep(notes = [], durationKey = DEFAULT_STEP_DURATION, dotted = false, triplet = false, fallbackChannel = 0) {
       const normalizedNotes = notes.slice(0, 1).map(note => normalizeStepNote(note, fallbackChannel));
       return {
         notes: normalizedNotes,
         durationKey: normalizeDurationKey(durationKey, DEFAULT_STEP_DURATION),
         dotted: Boolean(dotted),
+        triplet: Boolean(triplet),
         rest: normalizedNotes.length === 0
       };
     }
 
     function normalizeStep(item, fallbackChannel = 0) {
       if (!item || item.rest) {
-        return createStep([], item?.durationKey, item?.dotted, fallbackChannel);
+        return createStep([], item?.durationKey, item?.dotted, item?.triplet, fallbackChannel);
       }
 
       if (Array.isArray(item.notes)) {
-        return createStep(item.notes.slice(0, 1), item.durationKey, item.dotted, fallbackChannel);
+        return createStep(item.notes.slice(0, 1), item.durationKey, item.dotted, item.triplet, fallbackChannel);
       }
 
-      return createStep([item], item.durationKey, item.dotted, fallbackChannel);
+      return createStep([item], item.durationKey, item.dotted, item.triplet, fallbackChannel);
     }
 
     function createRestSteps(count) {
@@ -762,8 +1638,36 @@
       return normalizeStep(item).dotted;
     }
 
+    function stepIsTriplet(item) {
+      return normalizeStep(item).triplet;
+    }
+
     function normalizeSequenceLength(length) {
       return Math.max(STEPS_PER_ROW, Math.ceil(length / STEPS_PER_ROW) * STEPS_PER_ROW);
+    }
+
+    function normalizeSequenceEndIndex(value, track = currentTrack()) {
+      return Number.isInteger(value) && value >= 0
+        ? Math.min(value, totalSteps(track) - 1)
+        : null;
+    }
+
+    function sequenceEndStepCount(track = currentTrack()) {
+      return track.sequenceEndIndex === null ? totalSteps(track) : track.sequenceEndIndex + 1;
+    }
+
+    function playbackSequenceEndStepCount(track = currentTrack()) {
+      if (track.sequenceEndIndex === null) {
+        return totalSteps(track);
+      }
+
+      const endRowIndex = rowIndexForStep(track, track.sequenceEndIndex);
+      const loopSegment = loopSegmentRangeForRow(endRowIndex, track);
+      if (!loopSegment) {
+        return sequenceEndStepCount(track);
+      }
+
+      return rowBounds(findLoopSegmentEndRow(loopSegment.startRowIndex, track), track).end;
     }
 
     function clampNumber(value, fallback, min, max) {
@@ -775,7 +1679,9 @@
     function clampTrackIndices(track) {
       syncTrackRowStepCounts(track);
       syncTrackRowLoops(track);
+      sanitizeRowLoopMarkers(track);
       track.selectedIndex = Math.max(0, Math.min(track.selectedIndex, totalSteps(track) - 1));
+      track.sequenceEndIndex = normalizeSequenceEndIndex(track.sequenceEndIndex, track);
       track.playIndex = Math.max(0, Math.min(track.playIndex, totalSteps(track) - 1));
       track.playCountdownUnits = Math.max(0, track.playCountdownUnits || 0);
       if (track.soloRowIndex !== null) {
@@ -804,18 +1710,28 @@
       track.loopRuntime = new Map();
     }
 
+    function resetTrackPlaybackScheduler(track, startTimeMs = performance.now() + PLAYBACK_START_DELAY_MS) {
+      resetTrackLoopRuntime(track);
+      track.playIndex = playbackBounds(track).start;
+      track.playCountdownUnits = 0;
+      track.playbackQueue = [];
+      track.scheduledPlayIndex = track.playIndex;
+      track.playbackEnded = false;
+      track.scheduledPlaybackEnded = false;
+      track.scheduledLoopRuntime = new Map();
+      track.nextPlaybackTimeMs = startTimeMs;
+    }
+
     function playbackBounds(track) {
       if (track.soloRowIndex === null) {
-        return { start: 0, end: totalSteps(track) };
+        return { start: 0, end: playbackSequenceEndStepCount(track) };
       }
 
       return rowBounds(track.soloRowIndex, track);
     }
 
     function resetTrackPlaybackCursor(track) {
-      resetTrackLoopRuntime(track);
-      track.playIndex = playbackBounds(track).start;
-      track.playCountdownUnits = 0;
+      resetTrackPlaybackScheduler(track);
     }
 
     function noteName(noteNumber) {
@@ -823,8 +1739,25 @@
       return noteNames[noteNumber % 12] + octave;
     }
 
+    function normalizeMidiFilter(lower, upper) {
+      const normalizedLower = clampNumber(lower, 0, 0, 127);
+      const normalizedUpper = clampNumber(upper, 127, 0, 127);
+      return {
+        lower: Math.min(normalizedLower, normalizedUpper),
+        upper: Math.max(normalizedLower, normalizedUpper)
+      };
+    }
+
+    function midiFilterAllowsNote(note, track = currentTrack()) {
+      const filter = normalizeMidiFilter(track.midiFilterLower, track.midiFilterUpper);
+      return note >= filter.lower && note <= filter.upper;
+    }
+
     function describeStepDuration(item) {
-      return `${noteValueLabel(stepDurationKey(item))}${stepIsDotted(item) ? " dotted" : ""}`;
+      const suffixes = [];
+      if (stepIsDotted(item)) suffixes.push("dotted");
+      if (stepIsTriplet(item)) suffixes.push("triplet");
+      return `${noteValueLabel(stepDurationKey(item))}${suffixes.length ? ` ${suffixes.join(" ")}` : ""}`;
     }
 
     function describeStepNotes(item, fallbackChannel = 0) {
@@ -841,14 +1774,15 @@
 
     function cloneStep(item, fallbackChannel = 0) {
       if (!item) return null;
-      return createStep(stepNotes(item, fallbackChannel), stepDurationKey(item), stepIsDotted(item), fallbackChannel);
+      return createStep(stepNotes(item, fallbackChannel), stepDurationKey(item), stepIsDotted(item), stepIsTriplet(item), fallbackChannel);
     }
 
-    function syncSelectedStepControls() {
-      const track = currentTrack();
-      const step = normalizeStep(track.sequence[track.selectedIndex], track.outputChannel);
-      renderNoteValueOptions(stepDurationSelect, step.durationKey);
-      stepDottedInput.checked = step.dotted;
+    function currentNoteEntrySettings() {
+      return {
+        durationKey: normalizeDurationKey(stepDurationSelect.value, DEFAULT_STEP_DURATION),
+        dotted: Boolean(stepDottedInput.checked),
+        triplet: Boolean(stepTripletInput.checked)
+      };
     }
 
     function normalizeLoopCount(value, fallback = 0) {
@@ -888,8 +1822,121 @@
       return parts.length ? parts.join(", ") : "cleared";
     }
 
+    function hasAvailableLoopStart(rowIndex, track = currentTrack()) {
+      return findLoopSegmentStart(rowIndex, track) !== null;
+    }
+
+    function findNextLoopStart(rowIndex, track = currentTrack()) {
+      const markers = syncTrackRowLoops(track);
+      for (let index = rowIndex + 1; index < markers.length; index += 1) {
+        if (markers[index].start) {
+          return index;
+        }
+      }
+      return null;
+    }
+
+    function findLoopSegmentStart(rowIndex, track = currentTrack()) {
+      const markers = syncTrackRowLoops(track);
+      for (let index = rowIndex; index >= 0; index -= 1) {
+        if (markers[index].start) {
+          return index;
+        }
+      }
+      return null;
+    }
+
+    function loopSegmentEndLimit(startRowIndex, track = currentTrack()) {
+      const nextStartRowIndex = findNextLoopStart(startRowIndex, track);
+      return nextStartRowIndex === null
+        ? rowCount(track) - 1
+        : Math.max(startRowIndex, nextStartRowIndex - 1);
+    }
+
+    function loopSegmentRangeForRow(rowIndex, track = currentTrack()) {
+      const startRowIndex = findLoopSegmentStart(rowIndex, track);
+      if (startRowIndex === null) {
+        return null;
+      }
+      return {
+        startRowIndex,
+        endRowIndex: loopSegmentEndLimit(startRowIndex, track)
+      };
+    }
+
+    function findLoopSegmentEndRow(startRowIndex, track = currentTrack()) {
+      const markers = syncTrackRowLoops(track);
+      const limitRowIndex = loopSegmentEndLimit(startRowIndex, track);
+      for (let index = limitRowIndex; index >= startRowIndex; index -= 1) {
+        if (markers[index].end) {
+          return index;
+        }
+      }
+      return limitRowIndex;
+    }
+
+    function wouldOrphanLoopStartWithoutEnd(rowIndex, track = currentTrack()) {
+      const segment = loopSegmentRangeForRow(rowIndex, track);
+      if (!segment) {
+        return false;
+      }
+
+      const markers = syncTrackRowLoops(track);
+      for (let index = segment.startRowIndex; index <= segment.endRowIndex; index += 1) {
+        if (index !== rowIndex && markers[index].end) {
+          return false;
+        }
+      }
+
+      return true;
+    }
+
+    function sanitizeRowLoopMarkers(track) {
+      const markers = syncTrackRowLoops(track);
+      const priorEnds = markers.map(marker => marker.end);
+      const startRows = [];
+
+      markers.forEach((marker, rowIndex) => {
+        marker.end = false;
+        if (marker.start) {
+          startRows.push(rowIndex);
+        }
+      });
+      startRows.forEach(startRowIndex => {
+        const limitRowIndex = loopSegmentEndLimit(startRowIndex, track);
+        let chosenEndRowIndex = null;
+        for (let index = limitRowIndex; index >= startRowIndex; index -= 1) {
+          if (priorEnds[index]) {
+            chosenEndRowIndex = index;
+            break;
+          }
+        }
+
+        markers[chosenEndRowIndex ?? limitRowIndex].end = true;
+      });
+    }
+
+    function suggestedLoopEndRowIndex(rowIndex, track = currentTrack()) {
+      const markers = syncTrackRowLoops(track);
+      for (let index = rowIndex + 1; index < markers.length; index++) {
+        if (markers[index].start) {
+          return Math.max(rowIndex, index - 1);
+        }
+      }
+
+      return Math.max(rowIndex, markers.length - 1);
+    }
+
+    function ensureVisibleLoopEndForStart(rowIndex, track = currentTrack()) {
+      const markers = syncTrackRowLoops(track);
+      const endRowIndex = suggestedLoopEndRowIndex(rowIndex, track);
+      markers[endRowIndex].end = true;
+      return endRowIndex;
+    }
+
     function applyLoopMarkerChange(rowIndex, message) {
       const track = currentTrack();
+      sanitizeRowLoopMarkers(track);
       resetTrackLoopRuntime(track);
       renderGrid();
       if (isPlaying) {
@@ -898,21 +1945,61 @@
       setStatus(`${message} Row ${rowIndex + 1} loop markers on track ${selectedTrackIndex + 1}: ${loopStatusText(track, rowIndex)}.`);
     }
 
+    function loopMarkersAreLocked() {
+      return isPlaying;
+    }
+
+    function reportLoopMarkerLocked() {
+      setStatus("Loop markers cannot be changed while playback is running.");
+    }
+
     function toggleLoopStart(rowIndex) {
+      if (loopMarkersAreLocked()) {
+        reportLoopMarkerLocked();
+        return;
+      }
       const track = currentTrack();
       const marker = syncTrackRowLoops(track)[rowIndex];
       marker.start = !marker.start;
+      if (marker.start) {
+        ensureVisibleLoopEndForStart(rowIndex, track);
+      }
       applyLoopMarkerChange(rowIndex, marker.start ? "Enabled" : "Disabled");
     }
 
     function toggleLoopEnd(rowIndex) {
+      if (loopMarkersAreLocked()) {
+        reportLoopMarkerLocked();
+        return;
+      }
       const track = currentTrack();
+      const segment = loopSegmentRangeForRow(rowIndex, track);
+      if (!segment) {
+        return;
+      }
       const marker = syncTrackRowLoops(track)[rowIndex];
-      marker.end = !marker.end;
+      if (marker.end && wouldOrphanLoopStartWithoutEnd(rowIndex, track)) {
+        setStatus(`Loop End on row ${rowIndex + 1} cannot be disabled because it is paired with an earlier Loop Start on track ${selectedTrackIndex + 1}.`);
+        return;
+      }
+
+      for (let index = segment.startRowIndex; index <= segment.endRowIndex; index += 1) {
+        syncTrackRowLoops(track)[index].end = false;
+      }
+
+      if (!marker.end) {
+        marker.end = true;
+      }
+
       applyLoopMarkerChange(rowIndex, marker.end ? "Enabled" : "Disabled");
     }
 
     function setLoopCount(rowIndex, value) {
+      if (loopMarkersAreLocked()) {
+        reportLoopMarkerLocked();
+        renderGrid();
+        return;
+      }
       const track = currentTrack();
       const marker = syncTrackRowLoops(track)[rowIndex];
       marker.count = normalizeLoopCount(value, marker.count);
@@ -921,37 +2008,44 @@
 
     function buildRowLoopsByEnd(track) {
       const loopsByEnd = Array.from({ length: rowCount(track) }, () => []);
-      const openLoops = [];
-
       syncTrackRowLoops(track).forEach((marker, rowIndex) => {
-        if (marker.start) {
-          openLoops.push({
-            startRowIndex: rowIndex,
-            count: normalizeLoopCount(marker.count, 0)
-          });
+        if (!marker.start) {
+          return;
         }
 
-        if (marker.end && openLoops.length) {
-          const loop = openLoops.pop();
-          loopsByEnd[rowIndex].push({
-            startRowIndex: loop.startRowIndex,
-            endRowIndex: rowIndex,
-            count: loop.count
-          });
-        }
+        const endRowIndex = findLoopSegmentEndRow(rowIndex, track);
+        loopsByEnd[endRowIndex].push({
+          startRowIndex: rowIndex,
+          endRowIndex,
+          count: normalizeLoopCount(marker.count, 0)
+        });
       });
 
-      const lastRowIndex = loopsByEnd.length - 1;
-      while (openLoops.length) {
-        const loop = openLoops.pop();
-        loopsByEnd[lastRowIndex].push({
-          startRowIndex: loop.startRowIndex,
-          endRowIndex: lastRowIndex,
-          count: loop.count
-        });
+      return loopsByEnd;
+    }
+
+    function activePlaybackLoopRange(track = currentTrack()) {
+      if (!isPlaying || isTrackMuted(track) || track.soloRowIndex !== null) {
+        return null;
       }
 
-      return loopsByEnd;
+      const currentRowIndex = rowIndexForStep(track, track.playIndex);
+      const startRowIndex = findLoopSegmentStart(currentRowIndex, track);
+      if (startRowIndex === null) {
+        return null;
+      }
+
+      const markers = syncTrackRowLoops(track);
+      if (!markers[startRowIndex]?.start) {
+        return null;
+      }
+
+      const endRowIndex = findLoopSegmentEndRow(startRowIndex, track);
+      if (currentRowIndex < startRowIndex || currentRowIndex > endRowIndex) {
+        return null;
+      }
+
+      return { startRowIndex, endRowIndex };
     }
 
     function loopRuntimeKey(loop) {
@@ -974,6 +2068,25 @@
       }
 
       track.loopRuntime.delete(key);
+      return false;
+    }
+
+    function shouldJumpForLoopRuntime(loopRuntime, loop) {
+      if (loop.count === 0) {
+        return true;
+      }
+
+      const key = loopRuntimeKey(loop);
+      const remainingRepeats = loopRuntime.has(key)
+        ? loopRuntime.get(key)
+        : Math.max(0, loop.count - 1);
+
+      if (remainingRepeats > 0) {
+        loopRuntime.set(key, remainingRepeats - 1);
+        return true;
+      }
+
+      loopRuntime.delete(key);
       return false;
     }
 
@@ -1006,21 +2119,289 @@
       }
     }
 
-    function outputChannel() {
-      return Math.max(0, Math.min(15, Number(outChannelEl.value || 1) - 1));
+    function inputChannelValue() {
+      return inChannelEl.value === "omni" ? null : clampNumber(inChannelEl.value, 1, 1, 16) - 1;
     }
 
-    function syncOutputChannelInput() {
-      outChannelEl.value = currentTrack().outputChannel + 1;
+    function outputChannel() {
+      return clampNumber(outChannelEl.value, 1, 1, 16) - 1;
+    }
+
+    function allMidiInputs() {
+      return midiAccess ? Array.from(midiAccess.inputs.values()) : [];
+    }
+
+    function allMidiOutputs() {
+      return midiAccess ? Array.from(midiAccess.outputs.values()) : [];
+    }
+
+    function preferredInputPort() {
+      return allMidiInputs().find(port => matchesAny(port.name, PREFERRED_INPUT_NAMES)) || allMidiInputs()[0] || null;
+    }
+
+    function preferredOutputPort() {
+      return allMidiOutputs().find(port => matchesAny(port.name, PREFERRED_OUTPUT_NAMES)) || allMidiOutputs()[0] || null;
+    }
+
+    function getInputPortById(portId) {
+      return allMidiInputs().find(port => port.id === portId) || null;
+    }
+
+    function getOutputPortById(portId) {
+      return allMidiOutputs().find(port => port.id === portId) || null;
+    }
+
+    function getTrackInputPort(track = currentTrack()) {
+      return getInputPortById(track.inputDeviceId) || preferredInputPort();
+    }
+
+    function getTrackOutputPort(track = currentTrack()) {
+      return getOutputPortById(track.outputDeviceId) || preferredOutputPort();
+    }
+
+    function populateChannelOptions(selectEl, includeOmni = false) {
+      selectEl.innerHTML = "";
+      if (includeOmni) {
+        const omniOption = document.createElement("option");
+        omniOption.value = "omni";
+        omniOption.textContent = "Omni";
+        selectEl.appendChild(omniOption);
+      }
+      for (let channel = 1; channel <= 16; channel += 1) {
+        const optionEl = document.createElement("option");
+        optionEl.value = String(channel);
+        optionEl.textContent = String(channel);
+        selectEl.appendChild(optionEl);
+      }
+    }
+
+    function populateProgramOptions() {
+      programSelectEl.innerHTML = "";
+      GM_PROGRAM_NAMES.forEach((name, program) => {
+        const optionEl = document.createElement("option");
+        optionEl.value = String(program);
+        optionEl.textContent = `${program + 1}: ${name}`;
+        programSelectEl.appendChild(optionEl);
+      });
+    }
+
+    function populateDeviceOptions(selectEl, ports, selectedId, emptyLabel) {
+      selectEl.innerHTML = "";
+      if (!ports.length) {
+        const optionEl = document.createElement("option");
+        optionEl.value = "";
+        optionEl.textContent = emptyLabel;
+        selectEl.appendChild(optionEl);
+        selectEl.disabled = true;
+        return;
+      }
+
+      selectEl.disabled = false;
+      ports.forEach(port => {
+        const optionEl = document.createElement("option");
+        optionEl.value = port.id;
+        optionEl.textContent = port.name || port.manufacturer || "Unnamed MIDI device";
+        optionEl.selected = port.id === selectedId;
+        selectEl.appendChild(optionEl);
+      });
+
+      if (!ports.some(port => port.id === selectedId)) {
+        selectEl.value = ports[0].id;
+      }
+    }
+
+    function syncTrackRoutingDefaults(track) {
+      const preferredIn = preferredInputPort();
+      const preferredOut = preferredOutputPort();
+      const trackIndex = tracks.indexOf(track);
+      const fallbackTrackIndex = trackIndex >= 0 ? trackIndex : selectedTrackIndex;
+
+      if (!track.inputDeviceId || !getInputPortById(track.inputDeviceId)) {
+        track.inputDeviceId = preferredIn?.id || "";
+      }
+
+      if (!track.outputDeviceId || !getOutputPortById(track.outputDeviceId)) {
+        track.outputDeviceId = preferredOut?.id || "";
+      }
+
+      if (track.inputChannel !== null) {
+        track.inputChannel = clampNumber(track.inputChannel, 0, 0, 15);
+      }
+      track.outputChannel = clampNumber(track.outputChannel, 0, 0, 15);
+      track.program = clampNumber(track.program, 0, 0, 127);
+      track.trackName = normalizeTrackName(track.trackName, fallbackTrackIndex);
+    }
+
+    function syncTrackRoutingControls() {
+      const track = currentTrack();
+      syncTrackRoutingDefaults(track);
+      populateDeviceOptions(inDeviceEl, allMidiInputs(), track.inputDeviceId, "No MIDI inputs");
+      populateDeviceOptions(outDeviceEl, allMidiOutputs(), track.outputDeviceId, "No MIDI outputs");
+      inChannelEl.value = track.inputChannel === null ? "omni" : String(track.inputChannel + 1);
+      outChannelEl.value = String(track.outputChannel + 1);
+      programSelectEl.value = String(track.program);
+      trackNameEl.value = track.trackName;
+    }
+
+    function setHelpOpen(open) {
+      helpOverlayEl.classList.toggle("open", open);
+      helpOverlayEl.setAttribute("aria-hidden", open ? "false" : "true");
+    }
+
+    function setMidiFilterBound(track, bound, note) {
+      const clampedNote = clampNumber(note, 0, 0, 127);
+      if (bound === "lower") {
+        track.midiFilterLower = clampedNote;
+        track.midiFilterUpper = Math.max(track.midiFilterUpper, clampedNote);
+      } else {
+        track.midiFilterUpper = clampedNote;
+        track.midiFilterLower = Math.min(track.midiFilterLower, clampedNote);
+      }
+      releaseFilteredNotesOutsideRange(track);
+    }
+
+    function filteredInputNoteKey(trackIndex, channel, note) {
+      return `${trackIndex}:${channel}:${note}`;
+    }
+
+    function releaseFilteredNotesOutsideRange(track) {
+      const trackIndex = tracks.indexOf(track);
+      if (trackIndex < 0) return;
+
+      for (const [key, activeNote] of activeFilteredInputNotes.entries()) {
+        if (activeNote.trackIndex !== trackIndex || midiFilterAllowsNote(activeNote.note, track)) continue;
+
+        sendRaw(
+          [0x80 | track.outputChannel, activeNote.note, 0],
+          "OUT filter note-off",
+          undefined,
+          true,
+          getTrackOutputPort(track)
+        );
+        activeFilteredInputNotes.delete(key);
+      }
+    }
+
+    function renderMidiFilterTracks() {
+      midiFilterTracksEl.innerHTML = "";
+
+      tracks.forEach((track, index) => {
+        const filter = normalizeMidiFilter(track.midiFilterLower, track.midiFilterUpper);
+        track.midiFilterLower = filter.lower;
+        track.midiFilterUpper = filter.upper;
+
+        const trackEl = document.createElement("div");
+        trackEl.className = "midi-filter-track";
+        const title = document.createElement("button");
+        title.type = "button";
+        title.tabIndex = -1;
+        title.setAttribute("aria-disabled", "true");
+        title.className = "track-button midi-filter-track-button";
+        title.title = `Track ${index + 1} MIDI filter`;
+        const led = document.createElement("span");
+        led.className = "track-led";
+        led.setAttribute("aria-hidden", "true");
+        const label = document.createElement("span");
+        label.className = "midi-filter-track-title";
+        label.textContent = index + 1;
+        title.append(led, label);
+
+        const createBoundControl = (label, bound, value) => {
+          const boundEl = document.createElement("div");
+          boundEl.className = "midi-filter-bound";
+          const labelEl = document.createElement("span");
+          labelEl.className = "midi-filter-bound-label";
+          labelEl.textContent = label;
+
+          const downBtn = document.createElement("button");
+          downBtn.className = "midi-filter-adjust";
+          downBtn.textContent = "♪↓";
+          downBtn.title = `Lower ${label.toLowerCase()} note`;
+          downBtn.disabled = value === 0;
+          downBtn.addEventListener("click", () => {
+            midiFilterLearning = null;
+            setMidiFilterBound(track, bound, value - 1);
+            renderMidiFilterTracks();
+          });
+
+          const noteEl = document.createElement("div");
+          noteEl.className = "cell midi-filter-note";
+          noteEl.classList.toggle("learning", midiFilterLearning?.trackIndex === index && midiFilterLearning.bound === bound);
+          noteEl.textContent = noteName(value);
+          noteEl.title = midiFilterLearning?.trackIndex === index && midiFilterLearning.bound === bound
+            ? `Play a MIDI note to set ${label.toLowerCase()} for track ${index + 1}.`
+            : `Set ${label.toLowerCase()} for track ${index + 1} from incoming MIDI.`;
+          const noteNumber = document.createElement("small");
+          noteNumber.textContent = String(value);
+          noteEl.appendChild(noteNumber);
+          noteEl.addEventListener("click", () => {
+            midiFilterLearning = { trackIndex: index, bound };
+            renderMidiFilterTracks();
+          });
+
+          const upBtn = document.createElement("button");
+          upBtn.className = "midi-filter-adjust";
+          upBtn.textContent = "♪↑";
+          upBtn.title = `Raise ${label.toLowerCase()} note`;
+          upBtn.disabled = value === 127;
+          upBtn.addEventListener("click", () => {
+            midiFilterLearning = null;
+            setMidiFilterBound(track, bound, value + 1);
+            renderMidiFilterTracks();
+          });
+
+          boundEl.append(labelEl, noteEl, downBtn, upBtn);
+          return boundEl;
+        };
+
+        trackEl.append(
+          title,
+          createBoundControl("U", "upper", filter.upper),
+          createBoundControl("L", "lower", filter.lower)
+        );
+        midiFilterTracksEl.appendChild(trackEl);
+      });
+    }
+
+    function setMidiFilterOpen(open) {
+      midiFilterOverlayEl.classList.toggle("open", open);
+      midiFilterOverlayEl.setAttribute("aria-hidden", open ? "false" : "true");
+      if (open) {
+        renderMidiFilterTracks();
+      } else {
+        midiFilterLearning = null;
+      }
     }
 
     function activePlaybackTracks() {
-      return playScope === "all" ? tracks : [currentTrack()];
+      return (isPlaySelectedMode() ? [currentTrack()] : tracks).filter(track => !isTrackMuted(track));
     }
 
-    function updatePlayModeButtons() {
-      playSelectedModeInput.checked = playScope === "selected";
-      playAllModeInput.checked = playScope === "all";
+    function updatePlayModeButtons(selectedOnly = isPlaySelectedMode()) {
+      playSelectedModeInput.checked = selectedOnly;
+    }
+
+    function syncProgramSendingControl(enabled = isSendProgramChangesEnabled()) {
+      sendProgramChangesInput.checked = enabled;
+    }
+
+    function applySoloTrackMuting(unmuteAllWhenOff = false) {
+      if (isPlaySelectedMode()) {
+        tracks.forEach((track, index) => {
+          track.muted = index !== selectedTrackIndex;
+        });
+        return;
+      }
+
+      if (unmuteAllWhenOff) {
+        tracks.forEach(track => {
+          track.muted = false;
+        });
+      }
+    }
+
+    function playbackLookaheadMs() {
+      return document.hidden ? PLAYBACK_LOOKAHEAD_HIDDEN_MS : PLAYBACK_LOOKAHEAD_VISIBLE_MS;
     }
 
     function restartPlaybackForScope() {
@@ -1028,6 +2409,14 @@
 
       clearTimeout(playTimer);
       playTimer = null;
+      allMidiOutputs().forEach(port => {
+        if (typeof port.clear === "function") {
+          port.clear();
+        }
+      });
+      if (allMidiOutputs().length) {
+        resetAllNotes(true, false, allMidiOutputs());
+      }
       activePlaybackTracks().forEach(resetTrackPlaybackCursor);
       tick();
     }
@@ -1041,6 +2430,33 @@
 
     function advanceSelectedCell(track = currentTrack()) {
       track.selectedIndex = (track.selectedIndex + 1) % totalSteps(track);
+      renderGrid();
+    }
+
+    function moveSelectedStep(direction) {
+      const track = currentTrack();
+      const currentIndex = track.selectedIndex;
+      const currentRowIndex = rowIndexForStep(track, currentIndex);
+      const { start: currentRowStart } = rowBounds(currentRowIndex, track);
+      const columnIndex = currentIndex - currentRowStart;
+      let nextIndex = currentIndex;
+
+      if (direction === "left") {
+        nextIndex = Math.max(0, currentIndex - 1);
+      } else if (direction === "right") {
+        nextIndex = Math.min(totalSteps(track) - 1, currentIndex + 1);
+      } else if (direction === "up" && currentRowIndex > 0) {
+        const previousRowIndex = currentRowIndex - 1;
+        const previousRow = rowBounds(previousRowIndex, track);
+        nextIndex = previousRow.start + Math.min(columnIndex, rowStepCount(previousRowIndex, track) - 1);
+      } else if (direction === "down" && currentRowIndex < rowCount(track) - 1) {
+        const nextRowIndex = currentRowIndex + 1;
+        const nextRow = rowBounds(nextRowIndex, track);
+        nextIndex = nextRow.start + Math.min(columnIndex, rowStepCount(nextRowIndex, track) - 1);
+      }
+
+      if (nextIndex === currentIndex) return;
+      track.selectedIndex = nextIndex;
       renderGrid();
     }
 
@@ -1140,6 +2556,7 @@
           item.notes.map(note => ({ ...note, note: note.note + delta })),
           item.durationKey,
           item.dotted,
+          item.triplet,
           track.outputChannel
         );
       }
@@ -1177,13 +2594,59 @@
       setStatus(`Pasted into row ${rowIndex + 1} on track ${selectedTrackIndex + 1}.`);
     }
 
+    function copyTrack() {
+      copiedTrack = serializeTrack(currentTrack());
+      pasteTrackBtn.disabled = false;
+      setStatus(`Copied track ${selectedTrackIndex + 1}.`);
+    }
+
+    function toggleSelectedTrackMute() {
+      if (isPlaySelectedMode()) {
+        setStatus(`${currentTrack().trackName} stays unmuted while Solo is enabled.`);
+        return;
+      }
+
+      const track = currentTrack();
+      track.muted = !isTrackMuted(track);
+      renderTrackBar();
+
+      if (isPlaying) {
+        restartPlaybackForScope();
+      }
+
+      setStatus(`${track.trackName} ${track.muted ? "muted" : "unmuted"}.`);
+    }
+
+    function pasteTrack() {
+      if (!copiedTrack) return;
+
+      const targetTrackIndex = selectedTrackIndex;
+      tracks[targetTrackIndex] = normalizeTrack(copiedTrack, targetTrackIndex);
+      syncTrackRoutingDefaults(tracks[targetTrackIndex]);
+      clampTrackIndices(tracks[targetTrackIndex]);
+      resetTrackPlaybackCursor(tracks[targetTrackIndex]);
+      clearPendingRecordedNotesForTrack(targetTrackIndex);
+
+      if (isPlaying) {
+        restartPlaybackForScope();
+      }
+
+      syncTrackRoutingControls();
+      renderGrid();
+      renderTrackBar();
+      setStatus(`Pasted copied track into track ${targetTrackIndex + 1}.`);
+    }
+
     function addRow(afterRowIndex) {
       const track = currentTrack();
       const insertAt = rowBounds(afterRowIndex, track).end;
-      track.sequence.splice(insertAt, 0, ...createRestSteps(STEPS_PER_ROW));
       insertRowMetadata(track, afterRowIndex + 1, STEPS_PER_ROW, createEmptyRowLoop());
+      track.sequence.splice(insertAt, 0, ...createRestSteps(STEPS_PER_ROW));
 
       if (track.selectedIndex >= insertAt) track.selectedIndex += STEPS_PER_ROW;
+      if (track.sequenceEndIndex !== null && track.sequenceEndIndex >= insertAt) {
+        track.sequenceEndIndex += STEPS_PER_ROW;
+      }
       if (track.playIndex >= insertAt) track.playIndex += STEPS_PER_ROW;
       shiftPendingRecordedNotes(insertAt, STEPS_PER_ROW, selectedTrackIndex);
       resetTrackLoopRuntime(track);
@@ -1192,14 +2655,94 @@
       setStatus(`Added row ${afterRowIndex + 2} on track ${selectedTrackIndex + 1}.`);
     }
 
+    function insertSelectedStep() {
+      const track = currentTrack();
+      const trackIndex = selectedTrackIndex;
+      const stepIndex = track.selectedIndex;
+      const rowIndex = rowIndexForStep(track, stepIndex);
+      const currentRowStepCount = rowStepCount(rowIndex, track);
+
+      if (currentRowStepCount === STEPS_PER_ROW) {
+        insertRowMetadata(track, rowIndex + 1, 1, moveLoopEndToNextRow(track, rowIndex));
+      } else {
+        track.rowStepCounts[rowIndex] = currentRowStepCount + 1;
+      }
+      track.sequence.splice(stepIndex, 0, createStep());
+
+      if (track.sequenceEndIndex !== null && track.sequenceEndIndex >= stepIndex) {
+        track.sequenceEndIndex += 1;
+      }
+      if (track.playIndex >= stepIndex) track.playIndex += 1;
+      shiftPendingRecordedNotes(stepIndex, 1, trackIndex);
+      resetTrackLoopRuntime(track);
+      clampTrackIndices(track);
+      renderGrid();
+      renderTrackBar();
+      restartPlaybackForScope();
+      setStatus(`Inserted step ${stepIndex + 1} on track ${trackIndex + 1}.`);
+    }
+
+    function deleteSelectedStep() {
+      const track = currentTrack();
+      const trackIndex = selectedTrackIndex;
+      const stepIndex = track.selectedIndex;
+      const rowIndex = rowIndexForStep(track, stepIndex);
+      const currentRowStepCount = rowStepCount(rowIndex, track);
+
+      if (totalSteps(track) === 1) {
+        track.sequence[0] = createStep();
+        track.sequenceEndIndex = null;
+        clearPendingRecordedNotesForRange(0, 1, trackIndex);
+        renderGrid();
+        renderTrackBar();
+        restartPlaybackForScope();
+        setStatus(`Cleared the only step on track ${trackIndex + 1}.`);
+        return;
+      }
+
+      if (currentRowStepCount === 1) {
+        removeRowMetadata(track, rowIndex);
+      } else {
+        track.rowStepCounts[rowIndex] = currentRowStepCount - 1;
+      }
+      track.sequence.splice(stepIndex, 1);
+
+      if (track.sequenceEndIndex === stepIndex) {
+        track.sequenceEndIndex = null;
+      } else if (track.sequenceEndIndex !== null && track.sequenceEndIndex > stepIndex) {
+        track.sequenceEndIndex -= 1;
+      }
+      if (track.selectedIndex >= totalSteps(track)) track.selectedIndex = totalSteps(track) - 1;
+      if (track.playIndex >= stepIndex) track.playIndex = Math.max(0, track.playIndex - 1);
+      removePendingRecordedNotesInRange(stepIndex, stepIndex + 1, trackIndex);
+      resetTrackLoopRuntime(track);
+      clampTrackIndices(track);
+      renderGrid();
+      renderTrackBar();
+      restartPlaybackForScope();
+      setStatus(`Deleted step ${stepIndex + 1} from track ${trackIndex + 1}.`);
+    }
+
+    function toggleSelectedSequenceEnd() {
+      const track = currentTrack();
+      const stepIndex = track.selectedIndex;
+      track.sequenceEndIndex = track.sequenceEndIndex === stepIndex ? null : stepIndex;
+      resetTrackLoopRuntime(track);
+      renderGrid();
+      restartPlaybackForScope();
+      setStatus(track.sequenceEndIndex === null
+        ? `Cleared the final step on track ${selectedTrackIndex + 1}.`
+        : `Set step ${stepIndex + 1} as the final step on track ${selectedTrackIndex + 1}.`);
+    }
+
     function removeRow(rowIndex) {
       const track = currentTrack();
       if (rowCount(track) === 1) return;
 
       const { start, end } = rowBounds(rowIndex);
       const removedCount = end - start;
-      track.sequence.splice(start, removedCount);
       removeRowMetadata(track, rowIndex);
+      track.sequence.splice(start, removedCount);
 
       if (track.selectedIndex >= end) {
         track.selectedIndex -= removedCount;
@@ -1211,6 +2754,14 @@
         track.playIndex -= removedCount;
       } else if (track.playIndex >= start) {
         track.playIndex = Math.min(start, totalSteps(track) - 1);
+      }
+
+      if (track.sequenceEndIndex !== null) {
+        if (track.sequenceEndIndex >= end) {
+          track.sequenceEndIndex -= removedCount;
+        } else if (track.sequenceEndIndex >= start) {
+          track.sequenceEndIndex = null;
+        }
       }
 
       removePendingRecordedNotesInRange(start, end, selectedTrackIndex, removedCount);
@@ -1310,6 +2861,7 @@
         })),
         durationKey: normalizeDurationKey(step.durationKey, DEFAULT_STEP_DURATION),
         dotted: Boolean(step.dotted),
+        triplet: Boolean(step.triplet),
         rest: step.notes.length === 0
       };
     }
@@ -1319,18 +2871,33 @@
     }
 
     function serializeTrack(track) {
+      const trackIndex = tracks.indexOf(track);
       return {
         sequence: track.sequence.map(serializeStep),
         rowStepCounts: syncTrackRowStepCounts(track),
         rowLoops: syncTrackRowLoops(track).map(serializeRowLoop),
         selectedIndex: track.selectedIndex,
+        sequenceEndIndex: normalizeSequenceEndIndex(track.sequenceEndIndex, track),
         soloRowIndex: track.soloRowIndex,
-        outputChannel: track.outputChannel
+        inputDeviceId: track.inputDeviceId || "",
+        inputChannel: track.inputChannel === null ? "omni" : track.inputChannel,
+        outputDeviceId: track.outputDeviceId || "",
+        outputChannel: track.outputChannel,
+        program: clampNumber(track.program, 0, 0, 127),
+        midiFilterLower: normalizeMidiFilter(track.midiFilterLower, track.midiFilterUpper).lower,
+        midiFilterUpper: normalizeMidiFilter(track.midiFilterLower, track.midiFilterUpper).upper,
+        trackName: normalizeTrackName(track.trackName, trackIndex >= 0 ? trackIndex : 0),
+        muted: Boolean(track.muted)
       };
     }
 
     function normalizeTrack(rawTrack, index, projectVersion = PROJECT_VERSION) {
       const outputChannel = clampNumber(rawTrack?.outputChannel ?? rawTrack?.midiChannel, index % 16, 0, 15);
+      const inputChannelRaw = rawTrack?.inputChannel;
+      const inputChannel = inputChannelRaw === "omni" || inputChannelRaw === null || typeof inputChannelRaw === "undefined"
+        ? null
+        : clampNumber(inputChannelRaw, 0, 0, 15);
+      const midiFilter = normalizeMidiFilter(rawTrack?.midiFilterLower, rawTrack?.midiFilterUpper);
       const rawSequence = Array.isArray(rawTrack?.sequence) ? rawTrack.sequence.map(item => deserializeStep(item, outputChannel)) : [];
       const rawRowStepCounts = projectVersion >= 3 && Array.isArray(rawTrack?.rowStepCounts) ? rawTrack.rowStepCounts : [];
       const fallbackSequenceLength = projectVersion >= 3
@@ -1348,10 +2915,19 @@
         rowStepCounts: rawRowStepCounts.length ? rawRowStepCounts.map(count => normalizeRowStepCount(count, STEPS_PER_ROW)) : buildDefaultRowStepCounts(sequenceLength),
         rowLoops: [],
         selectedIndex: clampNumber(rawTrack?.selectedIndex, 0, 0, sequence.length - 1),
+        sequenceEndIndex: normalizeSequenceEndIndex(rawTrack?.sequenceEndIndex, { sequence }),
         playIndex: 0,
         playCountdownUnits: 0,
         soloRowIndex: null,
+        inputDeviceId: typeof rawTrack?.inputDeviceId === "string" ? rawTrack.inputDeviceId : "",
+        inputChannel,
+        outputDeviceId: typeof rawTrack?.outputDeviceId === "string" ? rawTrack.outputDeviceId : "",
         outputChannel,
+        program: clampNumber(rawTrack?.program, 0, 0, 127),
+        midiFilterLower: midiFilter.lower,
+        midiFilterUpper: midiFilter.upper,
+        trackName: normalizeTrackName(rawTrack?.trackName, index),
+        muted: Boolean(rawTrack?.muted),
         loopRuntime: new Map()
       };
       syncTrackRowStepCounts(track);
@@ -1371,12 +2947,14 @@
     function replaceTracks(nextTracks, nextSelectedTrackIndex = 0) {
       for (let index = 0; index < TRACK_COUNT; index++) {
         tracks[index] = nextTracks[index] ?? createEmptyTrack(index);
+        syncTrackRoutingDefaults(tracks[index]);
         clampTrackIndices(tracks[index]);
         resetTrackPlaybackCursor(tracks[index]);
       }
 
       selectedTrackIndex = clampNumber(nextSelectedTrackIndex, 0, 0, TRACK_COUNT - 1);
       copiedRow = null;
+      copiedTrack = null;
       flashedCopyRowIndex = null;
       flashedPasteRowIndex = null;
       clearTimeout(copyFlashTimer);
@@ -1384,8 +2962,10 @@
       copyFlashTimer = null;
       pasteFlashTimer = null;
       pendingRecordedNotes.clear();
-      syncOutputChannelInput();
+      pasteTrackBtn.disabled = true;
+      syncTrackRoutingControls();
       updatePlayModeButtons();
+      applySoloTrackMuting();
       renderTrackBar();
       renderGrid();
     }
@@ -1394,9 +2974,17 @@
       isPlaying = false;
       clearTimeout(playTimer);
       playTimer = null;
-      if (midiOutput) {
-        resetAllNotes(true);
+      allMidiOutputs().forEach(port => {
+        if (typeof port.clear === "function") {
+          port.clear();
+        }
+      });
+      if (allMidiOutputs().length) {
+        resetAllNotes(true, false, allMidiOutputs());
       }
+      activePlaybackTracks().forEach(track => {
+        track.playbackQueue = [];
+      });
       playBtn.classList.remove("active");
       playBtn.textContent = "Play";
       renderGrid();
@@ -1408,8 +2996,8 @@
     function prepareForLoad() {
       if (isPlaying) {
         stopPlayback(true);
-      } else if (midiOutput) {
-        resetAllNotes(true);
+      } else if (allMidiOutputs().length) {
+        resetAllNotes(true, false, allMidiOutputs());
       }
 
       setRecordingEnabled(false);
@@ -1437,14 +3025,52 @@
       monitorEl.textContent = `${direction}: [${bytes.join(", ")}] ${hex} via ${portName || "unknown port"}`;
     }
 
-    function flashTrackButton(trackIndex) {
-      trackButtonFlashUntil[trackIndex] = Date.now() + 1150;
+    function updateVisiblePlaybackCell(nextIndex) {
+      if (visibleRenderedPlayIndex === nextIndex) return;
+
+      if (visibleRenderedPlayIndex !== null) {
+        gridEl.querySelector(`.cell[data-step-index="${visibleRenderedPlayIndex}"]`)?.classList.remove("playing");
+      }
+
+      if (nextIndex !== null && isPlaying) {
+        gridEl.querySelector(`.cell[data-step-index="${nextIndex}"]`)?.classList.add("playing");
+      }
+
+      visibleRenderedPlayIndex = nextIndex;
+    }
+
+    function clearPlaybackUiIndicators() {
+      gridEl.querySelectorAll(".cell.playing").forEach(el => el.classList.remove("playing"));
+      gridEl.querySelectorAll(".loop-toggle.playback-active").forEach(el => el.classList.remove("playback-active"));
+      trackBarEl.querySelectorAll(".track-led.track-play-flash").forEach(el => el.classList.remove("track-play-flash"));
+      visibleRenderedPlayIndex = null;
+    }
+
+    function updateVisiblePlaybackLoopMarkers() {
+      gridEl.querySelectorAll(".loop-toggle.playback-active").forEach(el => {
+        el.classList.remove("playback-active");
+      });
+
+      const activePlaybackLoop = activePlaybackLoopRange(currentTrack());
+      if (!activePlaybackLoop) return;
+
+      gridEl.querySelector(`.loop-toggle[data-loop-role="start"][data-row-index="${activePlaybackLoop.startRowIndex}"]`)?.classList.add("playback-active");
+      gridEl.querySelector(`.loop-toggle[data-loop-role="end"][data-row-index="${activePlaybackLoop.endRowIndex}"]`)?.classList.add("playback-active");
+    }
+
+    function pulseTrackLed(trackIndex) {
+      if (isPlaying && isFreezeUiEnabled()) return;
+
+      trackLedPulseUntil[trackIndex] = Date.now() + quarterNoteDurationMs();
       const button = document.getElementById(`trackBtn-${trackIndex}`);
       if (!button) return;
 
-      button.classList.remove("track-play-flash");
-      void button.offsetWidth;
-      button.classList.add("track-play-flash");
+      const led = button.querySelector(".track-led");
+      if (!led) return;
+
+      led.classList.remove("track-play-flash");
+      void led.offsetWidth;
+      led.classList.add("track-play-flash");
     }
 
     function renderTrackBar() {
@@ -1454,21 +3080,36 @@
         const button = document.createElement("button");
         button.id = `trackBtn-${index}`;
         button.classList.add("track-button");
-        button.textContent = index + 1;
+        const track = tracks[index];
+        const led = document.createElement("span");
+        led.className = "track-led";
+        led.setAttribute("aria-hidden", "true");
+        led.classList.toggle("muted", isTrackMuted(track));
+        led.classList.toggle("track-play-flash", Date.now() < trackLedPulseUntil[index]);
+        const label = document.createElement("span");
+        label.className = "track-button-label";
+        label.textContent = index + 1;
+        button.append(led, label);
         button.classList.toggle("active", index === selectedTrackIndex);
-        button.classList.toggle("track-play-flash", Date.now() < trackButtonFlashUntil[index]);
-        button.title = trackHasContent(tracks[index])
-          ? `Select track ${index + 1}. This track contains data.`
-          : `Select track ${index + 1}. This track is empty.`;
+        const trackName = normalizeTrackName(track.trackName, index);
+        button.title = trackHasContent(track)
+          ? `Select ${trackName}. This track contains data.${isTrackMuted(track) ? " It is muted." : ""}`
+          : `Select ${trackName}. This track is empty.${isTrackMuted(track) ? " It is muted." : ""}`;
         button.addEventListener("click", () => {
+          if (index === selectedTrackIndex) {
+            toggleSelectedTrackMute();
+            return;
+          }
+
           selectedTrackIndex = index;
-          syncOutputChannelInput();
+          applySoloTrackMuting();
+          syncTrackRoutingControls();
           renderTrackBar();
           renderGrid();
-          if (playScope === "selected") {
+          if (isPlaySelectedMode()) {
             restartPlaybackForScope();
           }
-          setStatus(`Selected track ${index + 1}.`);
+          setStatus(`Selected ${normalizeTrackName(tracks[index].trackName, index)}.`);
         });
         trackBarEl.appendChild(button);
       }
@@ -1480,6 +3121,7 @@
       gridEl.innerHTML = "";
       const widestRow = maxRowStepCount(track);
       const rowCellsWidth = (widestRow * 54) + (Math.max(0, widestRow - 1) * 4);
+      const activePlaybackLoop = isFreezeUiEnabled() ? null : activePlaybackLoopRange(track);
 
       for (let rowIndex = 0; rowIndex < rowCount(track); rowIndex++) {
         const rowEl = document.createElement("div");
@@ -1494,12 +3136,14 @@
         for (let index = start; index < end; index++) {
           const cell = document.createElement("div");
           cell.className = "cell";
+          cell.dataset.stepIndex = String(index);
 
           const item = track.sequence[index];
           if (index === track.selectedIndex) cell.classList.add("selected");
+          if (index === track.sequenceEndIndex) cell.classList.add("sequence-last");
           if (stepHasNotes(item)) cell.classList.add("has-note");
           if (!stepHasNotes(item)) cell.classList.add("rest");
-          if (index === track.playIndex && isPlaying) cell.classList.add("playing");
+          if (index === track.playIndex && isPlaying && !track.playbackEnded && !isFreezeUiEnabled()) cell.classList.add("playing");
 
           cell.textContent = stepCellText(item, track.outputChannel);
           cell.title =
@@ -1523,6 +3167,8 @@
         const controlsEl = document.createElement("div");
         controlsEl.className = "row-controls";
         const loopMarker = syncTrackRowLoops(track)[rowIndex];
+        const loopEndEnabled = hasAvailableLoopStart(rowIndex, track);
+        const loopMarkersLocked = loopMarkersAreLocked();
 
         const downBtn = document.createElement("button");
         downBtn.textContent = "♪↓";
@@ -1572,21 +3218,33 @@
         loopCountInput.max = String(MAX_LOOP_COUNT);
         loopCountInput.value = String(loopMarker.count);
         loopCountInput.className = "loop-count";
-        loopCountInput.hidden = !loopMarker.start;
-        loopCountInput.title = "Loop count. Use 0 to loop endlessly.";
+        loopCountInput.disabled = !loopMarker.start || loopMarkersLocked;
+        loopCountInput.title = loopMarkersLocked
+          ? "Loop markers cannot be changed while playback is running."
+          : "Loop count. Use 0 to loop endlessly.";
+        loopCountInput.addEventListener("pointerdown", event => event.stopPropagation());
+        loopCountInput.addEventListener("mousedown", event => event.stopPropagation());
         loopCountInput.addEventListener("click", event => event.stopPropagation());
         loopCountInput.addEventListener("change", () => {
           loopCountInput.value = String(normalizeLoopCount(loopCountInput.value, loopMarker.count));
           setLoopCount(rowIndex, loopCountInput.value);
         });
 
-        const loopStartLabel = document.createElement("label");
+        const loopStartLabel = document.createElement("div");
         loopStartLabel.className = "loop-toggle";
+        loopStartLabel.dataset.loopRole = "start";
+        loopStartLabel.dataset.rowIndex = String(rowIndex);
         loopStartLabel.classList.toggle("active", loopMarker.start);
-        loopStartLabel.title = "Marks the first row in a loop. Use 0 for an endless loop.";
+        loopStartLabel.classList.toggle("playback-locked", loopMarkersLocked);
+        loopStartLabel.classList.toggle("playback-active", Boolean(loopMarkersLocked && loopMarker.start && activePlaybackLoop?.startRowIndex === rowIndex));
+        loopStartLabel.title = loopMarkersLocked
+          ? "Loop markers cannot be changed while playback is running."
+          : "Marks the first row in a loop. Use 0 for an endless loop.";
         const loopStartRadio = document.createElement("input");
         loopStartRadio.type = "radio";
+        loopStartRadio.className = loopMarker.start ? "active" : "";
         loopStartRadio.checked = loopMarker.start;
+        loopStartRadio.style.accentColor = "#49b649";
         loopStartRadio.name = `loop-start-${selectedTrackIndex}-${rowIndex}`;
         loopStartRadio.addEventListener("click", event => {
           event.preventDefault();
@@ -1594,15 +3252,34 @@
         });
         const loopStartText = document.createElement("span");
         loopStartText.textContent = "Loop Start";
-        loopStartLabel.append(loopStartRadio, loopStartText);
+        const loopStartContent = document.createElement("span");
+        loopStartContent.className = "loop-toggle-content";
+        loopStartContent.append(loopStartRadio, loopStartText);
+        loopStartLabel.append(loopStartContent, loopCountInput);
+        loopStartContent.addEventListener("click", event => {
+          if (event.target === loopStartRadio) return;
+          toggleLoopStart(rowIndex);
+        });
 
-        const loopEndLabel = document.createElement("label");
-        loopEndLabel.className = "loop-toggle";
+        const loopEndLabel = document.createElement("div");
+        loopEndLabel.className = "loop-toggle loop-end";
+        loopEndLabel.dataset.loopRole = "end";
+        loopEndLabel.dataset.rowIndex = String(rowIndex);
         loopEndLabel.classList.toggle("active", loopMarker.end);
-        loopEndLabel.title = "Marks the last row in a loop.";
+        loopEndLabel.classList.toggle("disabled", !loopEndEnabled);
+        loopEndLabel.classList.toggle("playback-locked", loopMarkersLocked);
+        loopEndLabel.classList.toggle("playback-active", Boolean(loopMarkersLocked && loopMarker.end && activePlaybackLoop?.endRowIndex === rowIndex));
+        loopEndLabel.title = loopMarkersLocked
+          ? "Loop markers cannot be changed while playback is running."
+          : loopEndEnabled
+          ? "Marks the last row in a loop."
+          : "Set a Loop Start on an earlier row to enable Loop End.";
         const loopEndRadio = document.createElement("input");
         loopEndRadio.type = "radio";
+        loopEndRadio.className = `loop-end-led${loopMarker.end ? " active" : ""}`;
         loopEndRadio.checked = loopMarker.end;
+        loopEndRadio.disabled = !loopEndEnabled;
+        loopEndRadio.style.accentColor = "#cf4b4b";
         loopEndRadio.name = `loop-end-${selectedTrackIndex}-${rowIndex}`;
         loopEndRadio.addEventListener("click", event => {
           event.preventDefault();
@@ -1611,32 +3288,42 @@
         const loopEndText = document.createElement("span");
         loopEndText.textContent = "Loop End";
         loopEndLabel.append(loopEndRadio, loopEndText);
+        loopEndLabel.addEventListener("click", event => {
+          if (!loopEndEnabled || event.target === loopEndRadio) return;
+          toggleLoopEnd(rowIndex);
+        });
 
         const notesLabel = document.createElement("label");
         notesLabel.className = "row-note-control";
-        notesLabel.title = "Number of notes shown in this row.";
+        notesLabel.title = "Number of steps shown in this row.";
         const notesText = document.createElement("span");
-        notesText.textContent = "Notes";
-        const notesInput = document.createElement("input");
-        notesInput.type = "number";
-        notesInput.min = "1";
-        notesInput.max = String(STEPS_PER_ROW);
-        notesInput.value = String(rowStepCount(rowIndex, track));
+        notesText.textContent = "Steps";
+        const notesInput = document.createElement("select");
         notesInput.className = "row-note-count";
         notesInput.title = "Set how many steps this row contains";
         notesInput.addEventListener("click", event => event.stopPropagation());
+        for (let stepCount = 1; stepCount <= STEPS_PER_ROW; stepCount += 1) {
+          const optionEl = document.createElement("option");
+          optionEl.value = String(stepCount);
+          optionEl.textContent = String(stepCount);
+          optionEl.selected = stepCount === rowStepCount(rowIndex, track);
+          notesInput.appendChild(optionEl);
+        }
         notesInput.addEventListener("change", () => {
           notesInput.value = String(normalizeRowStepCount(notesInput.value, rowStepCount(rowIndex, track)));
           setRowStepCount(rowIndex, notesInput.value);
         });
         notesLabel.append(notesText, notesInput);
 
-        controlsEl.append(downBtn, upBtn, addBtn, removeBtn, soloBtn, copyBtn, pasteBtn, loopStartLabel, loopCountInput, loopEndLabel, notesLabel);
+        controlsEl.append(downBtn, upBtn, addBtn, removeBtn, soloBtn, copyBtn, pasteBtn, loopStartLabel, loopEndLabel, notesLabel);
         rowEl.append(rowCellsEl, controlsEl);
         gridEl.appendChild(rowEl);
       }
 
-      syncSelectedStepControls();
+      visibleRenderedPlayIndex = isPlaying && !track.playbackEnded && !isFreezeUiEnabled() ? track.playIndex : null;
+      if (!isFreezeUiEnabled()) {
+        updateVisiblePlaybackLoopMarkers();
+      }
     }
 
     function renderNoteValueOptions(selectEl, selectedKey) {
@@ -1654,7 +3341,8 @@
       const track = currentTrack();
       const stepIndex = track.selectedIndex;
       const step = normalizeStep(track.sequence[stepIndex], track.outputChannel);
-      track.sequence[stepIndex] = createStep(step.notes.slice(0, 1), durationKey, step.dotted, track.outputChannel);
+      const entry = currentNoteEntrySettings();
+      track.sequence[stepIndex] = createStep(step.notes.slice(0, 1), durationKey, entry.dotted, entry.triplet, track.outputChannel);
       renderGrid();
       setStatus(`Set track ${selectedTrackIndex + 1} step ${stepIndex + 1} duration to ${describeStepDuration(track.sequence[stepIndex])}.`);
     }
@@ -1663,31 +3351,50 @@
       const track = currentTrack();
       const stepIndex = track.selectedIndex;
       const step = normalizeStep(track.sequence[stepIndex], track.outputChannel);
-      track.sequence[stepIndex] = createStep(step.notes.slice(0, 1), step.durationKey, dotted, track.outputChannel);
+      const entry = currentNoteEntrySettings();
+      track.sequence[stepIndex] = createStep(step.notes.slice(0, 1), entry.durationKey, dotted, entry.triplet, track.outputChannel);
       renderGrid();
       setStatus(`Set track ${selectedTrackIndex + 1} step ${stepIndex + 1} duration to ${describeStepDuration(track.sequence[stepIndex])}.`);
     }
 
-    async function initMidi() {
+    function updateSelectedStepTriplet(triplet) {
+      const track = currentTrack();
+      const stepIndex = track.selectedIndex;
+      const step = normalizeStep(track.sequence[stepIndex], track.outputChannel);
+      const entry = currentNoteEntrySettings();
+      track.sequence[stepIndex] = createStep(step.notes.slice(0, 1), entry.durationKey, entry.dotted, triplet, track.outputChannel);
+      renderGrid();
+      setStatus(`Set track ${selectedTrackIndex + 1} step ${stepIndex + 1} duration to ${describeStepDuration(track.sequence[stepIndex])}.`);
+    }
+
+    async function ensureMidiAccess(showReadyOverlay = false) {
       if (!navigator.requestMIDIAccess) {
         setStatus("Web MIDI is not supported here. Use Chrome or Edge.");
-        return;
+        return false;
+      }
+
+      if (midiAccess) {
+        if (showReadyOverlay) {
+          showMidiReadyOverlayOnNextPortScan = true;
+        }
+        selectFixedPorts();
+        return true;
       }
 
       try {
         midiAccess = await navigator.requestMIDIAccess({ sysex: false });
         midiAccess.onstatechange = selectFixedPorts;
-        showMidiReadyOverlayOnNextPortScan = true;
+        showMidiReadyOverlayOnNextPortScan = showReadyOverlay;
         selectFixedPorts();
+        return true;
       } catch (err) {
         setStatus("Could not access MIDI devices: " + err.message);
+        return false;
       }
     }
 
     function selectFixedPorts() {
       if (!midiAccess) return;
-
-      if (midiInput) midiInput.onmidimessage = null;
 
       const inputs = Array.from(midiAccess.inputs.values());
       const outputs = Array.from(midiAccess.outputs.values());
@@ -1695,41 +3402,116 @@
       midiInput = inputs.find(port => matchesAny(port.name, PREFERRED_INPUT_NAMES)) || null;
       midiOutput = outputs.find(port => matchesAny(port.name, PREFERRED_OUTPUT_NAMES)) || null;
 
-      if (midiInput) {
-        midiInput.onmidimessage = handleMidiMessage;
-      }
+      inputs.forEach(port => {
+        port.onmidimessage = handleMidiMessage;
+      });
+      tracks.forEach(syncTrackRoutingDefaults);
+      syncTrackRoutingControls();
 
-      if (midiInput && midiOutput) {
+      if (inputs.length && outputs.length) {
         if (showMidiReadyOverlayOnNextPortScan) {
           setStatus("");
           showStatusOverlay("MIDI Ports Ready");
         }
       } else {
-        setStatus("Could not find one or both MIDI ports.");
+        setStatus("Could not find one or more MIDI ports.");
       }
 
       showMidiReadyOverlayOnNextPortScan = false;
     }
 
+    function remapIncomingMidiForSelectedTrack(data) {
+      if (!Array.isArray(data) || !data.length) return null;
+
+      const [status, ...rest] = data;
+      if (typeof status !== "number") return null;
+
+      // Remap channel voice messages to the selected track's output channel.
+      if (status >= 0x80 && status <= 0xEF) {
+        return [(status & 0xF0) | currentTrack().outputChannel, ...rest];
+      }
+
+      // System/common/realtime messages have no channel nibble, so pass them through unchanged.
+      return data.slice();
+    }
+
+    function shouldUseSelectedTrackInput(portId, statusByte) {
+      const track = currentTrack();
+      if (track.inputDeviceId && portId !== track.inputDeviceId) {
+        return false;
+      }
+
+      if (track.inputChannel === null) {
+        return true;
+      }
+
+      if (statusByte < 0x80 || statusByte > 0xEF) {
+        return true;
+      }
+
+      return (statusByte & 0x0f) === track.inputChannel;
+    }
+
     function handleMidiMessage(event) {
+      const inputPort = event.currentTarget;
       const data = Array.from(event.data);
       const [status, note, velocity] = data;
       const command = status & 0xf0;
       const channel = status & 0x0f;
-
-      logMidi("IN", data, midiInput?.name);
-
       const isNoteOn = command === 0x90 && velocity > 0;
       const isNoteOff = command === 0x80 || (command === 0x90 && velocity === 0);
+      const isNoteMessage = command === 0x80 || command === 0x90;
+      const noteKey = `${channel}:${note}`;
+
+      logMidi("IN", data, inputPort?.name);
+
+      if (isNoteMessage && midiFilterLearnedNoteKeys.has(noteKey)) {
+        if (isNoteOff) {
+          midiFilterLearnedNoteKeys.delete(noteKey);
+        }
+        return;
+      }
+
+      if (midiFilterLearning && isNoteOn) {
+        const { trackIndex, bound } = midiFilterLearning;
+        setMidiFilterBound(tracks[trackIndex], bound, note);
+        midiFilterLearnedNoteKeys.add(noteKey);
+        midiFilterLearning = null;
+        renderMidiFilterTracks();
+        setStatus(`Set track ${trackIndex + 1} ${bound} filter note to ${noteName(note)}.`);
+        return;
+      }
+
+      if (!shouldUseSelectedTrackInput(inputPort?.id || "", status)) {
+        return;
+      }
+
+      if (!isRecording && isNoteMessage && !midiFilterAllowsNote(note)) {
+        return;
+      }
+
+      const selectedTrack = currentTrack();
+      const selectedTrackOutput = getTrackOutputPort(selectedTrack);
+      if (!isTrackMuted(selectedTrack) && selectedTrackOutput) {
+        const echoData = remapIncomingMidiForSelectedTrack(data);
+        if (echoData && sendRaw(echoData, "OUT thru", undefined, true, selectedTrackOutput) && !isRecording && isNoteMessage) {
+          const activeKey = filteredInputNoteKey(selectedTrackIndex, channel, note);
+          if (isNoteOn) {
+            activeFilteredInputNotes.set(activeKey, { trackIndex: selectedTrackIndex, note });
+          } else if (isNoteOff) {
+            activeFilteredInputNotes.delete(activeKey);
+          }
+        }
+      }
+
       if (!isRecording) return;
 
-      const noteKey = `${channel}:${note}`;
       const track = currentTrack();
 
       if (isNoteOn) {
-        const step = normalizeStep(track.sequence[track.selectedIndex], track.outputChannel);
+        const entry = currentNoteEntrySettings();
         const nextNotes = [{ note, velocity, channel: track.outputChannel }];
-        track.sequence[track.selectedIndex] = createStep(nextNotes, step.durationKey, step.dotted, track.outputChannel);
+        track.sequence[track.selectedIndex] = createStep(nextNotes, entry.durationKey, entry.dotted, entry.triplet, track.outputChannel);
         pendingRecordedNotes.set(noteKey, { trackIndex: selectedTrackIndex, stepIndex: track.selectedIndex });
         setStatus(`Recorded ${noteName(note)} on track ${selectedTrackIndex + 1} step ${track.selectedIndex + 1}. Release note to advance.`);
         renderGrid();
@@ -1752,45 +3534,59 @@
       }
     }
 
-    function sendRaw(bytes, label) {
-      if (!midiOutput) {
-        setStatus("No fixed MIDI output found.");
+    function sendRaw(bytes, label, timestamp, shouldLog = true, port = getTrackOutputPort()) {
+      if (!port) {
+        setStatus("No MIDI output device found for the selected track.");
         return false;
       }
 
-      midiOutput.send(bytes);
-      logMidi(label, bytes, midiOutput.name);
+      if (typeof timestamp === "number") {
+        port.send(bytes, timestamp);
+      } else {
+        port.send(bytes);
+      }
+      if (shouldLog) {
+        logMidi(label, bytes, port.name);
+      }
       return true;
     }
 
-    function resetAllNotes(silent = false) {
-      if (!midiOutput) {
+    function resetAllNotes(silent = false, exhaustive = false, ports = allMidiOutputs()) {
+      if (!ports.length) {
         if (!silent) {
-          setStatus("No fixed MIDI output found.");
+          setStatus("No MIDI output devices found.");
         }
         return;
       }
 
-      for (let channel = 0; channel < 16; channel++) {
-        midiOutput.send([0xB0 | channel, 123, 0]);
-        midiOutput.send([0xB0 | channel, 120, 0]);
-
-        for (let note = 0; note < 128; note++) {
-          midiOutput.send([0x90 | channel, note, 0]);
+      for (const port of ports) {
+        for (let channel = 0; channel < 16; channel++) {
+          port.send([0xB0 | channel, 123, 0]);
+          port.send([0xB0 | channel, 120, 0]);
+          if (exhaustive) {
+            for (let note = 0; note < 128; note++) {
+              port.send([0x90 | channel, note, 0]);
+            }
+          }
         }
       }
 
-      logMidi("OUT reset", [0xB0 | outputChannel(), 123, 0], midiOutput.name);
+      logMidi(exhaustive ? "OUT hard reset" : "OUT reset", [0xB0 | outputChannel(), 123, 0], ports[0]?.name);
     }
 
-    function sendNote(note, velocity, channel, lengthMs = 250) {
+    function sendNote(note, velocity, channel, lengthMs = 250, startTimeMs, shouldLog = true, port = getTrackOutputPort()) {
       const noteOn = [0x90 | channel, note, velocity];
       const noteOff = [0x90 | channel, note, 0];
 
-      if (!sendRaw(noteOn, "OUT note-on")) return;
+      if (!sendRaw(noteOn, "OUT note-on", startTimeMs, shouldLog, port)) return;
+
+      if (typeof startTimeMs === "number") {
+        sendRaw(noteOff, "OUT note-off", startTimeMs + lengthMs, shouldLog, port);
+        return;
+      }
 
       setTimeout(() => {
-        sendRaw(noteOff, "OUT note-off");
+        sendRaw(noteOff, "OUT note-off", undefined, shouldLog, port);
       }, lengthMs);
     }
 
@@ -1799,65 +3595,144 @@
       return 60000 / bpm;
     }
 
+    function syncBpmLed() {
+      const pulseMs = `${quarterNoteDurationMs()}ms`;
+      document.documentElement.style.setProperty("--bpm-pulse-ms", pulseMs);
+      bpmControlEl?.style.setProperty("--bpm-pulse-ms", pulseMs);
+    }
+
     function baseStepDurationMs() {
       return quarterNoteDurationMs() / 8;
     }
 
     function stepPlaybackDurationMs(item) {
-      return (quarterNoteDurationMs() * noteValueTicks(stepDurationKey(item), stepIsDotted(item))) / PPQN;
+      return (quarterNoteDurationMs() * noteValueTicks(stepDurationKey(item), stepIsDotted(item), stepIsTriplet(item))) / PPQN;
     }
 
-    function playTrackStep(track) {
-      const data = normalizeStep(track.sequence[track.playIndex], track.outputChannel);
-      if (!stepHasNotes(data)) return;
-
-      const lengthMs = Math.max(40, stepPlaybackDurationMs(data) * 0.85);
-      const trackIndex = tracks.indexOf(track);
-      if (trackIndex >= 0) {
-        flashTrackButton(trackIndex);
-      }
-      for (const note of data.notes) {
-        sendNote(note.note, note.velocity || 100, track.outputChannel, lengthMs);
-      }
-    }
-
-    function advanceTrackPlayback(track) {
-      const rowIndex = rowIndexForStep(track, track.playIndex);
+    function advancePlaybackState(track, state) {
+      const rowIndex = rowIndexForStep(track, state.index);
       const { end: rowEnd } = rowBounds(rowIndex, track);
 
-      if (track.soloRowIndex === null && track.playIndex === rowEnd - 1) {
+      if (track.soloRowIndex === null && state.index === rowEnd - 1) {
         const loopsEndingHere = buildRowLoopsByEnd(track)[rowIndex];
         for (const loop of loopsEndingHere) {
-          if (shouldJumpForLoop(track, loop)) {
-            track.playIndex = rowBounds(loop.startRowIndex, track).start;
+          if (shouldJumpForLoopRuntime(state.loopRuntime, loop)) {
+            state.index = rowBounds(loop.startRowIndex, track).start;
             return;
           }
         }
       }
 
       const { start, end } = playbackBounds(track);
-      track.playIndex += 1;
-      if (track.playIndex >= end) {
-        track.playIndex = start;
+      state.index += 1;
+      if (state.index >= end) {
+        if (track.sequenceEndIndex !== null) {
+          state.index = end - 1;
+          state.ended = true;
+        } else {
+          state.index = start;
+        }
+      }
+    }
+
+    function updatePlaybackUi(nowMs = performance.now(), force = false) {
+      let changed = force;
+      const visibleTrack = currentTrack();
+
+      activePlaybackTracks().forEach(track => {
+        if (!Array.isArray(track.playbackQueue)) {
+          track.playbackQueue = [];
+        }
+
+        while (track.playbackQueue.length > 1 && track.playbackQueue[1].startTimeMs <= nowMs) {
+          track.playbackQueue.shift();
+        }
+
+        const playbackEnded = Boolean(
+          track.scheduledPlaybackEnded &&
+          track.playbackQueue.length === 1 &&
+          track.playbackQueue[0].endTimeMs <= nowMs
+        );
+        if (track.playbackEnded !== playbackEnded) {
+          track.playbackEnded = playbackEnded;
+          if (track === visibleTrack) {
+            changed = true;
+          }
+        }
+
+        const nextStepIndex = track.playbackQueue[0]?.stepIndex ?? playbackBounds(track).start;
+        if (track.playIndex !== nextStepIndex) {
+          track.playIndex = nextStepIndex;
+          if (track === visibleTrack) {
+            changed = true;
+          }
+        }
+      });
+
+      if (isPlaying && isFreezeUiEnabled()) {
+        return;
+      }
+
+      if (changed) {
+        if (force) {
+          renderGrid();
+        } else {
+          updateVisiblePlaybackCell(visibleTrack.playbackEnded ? null : visibleTrack.playIndex);
+          updateVisiblePlaybackLoopMarkers();
+        }
       }
     }
 
     function tick() {
+      if (!isPlaying) return;
+
+      const nowMs = performance.now();
+      const scheduleUntilMs = nowMs + playbackLookaheadMs();
+
       activePlaybackTracks().forEach(track => {
-        if (track.playCountdownUnits <= 0) {
-          playTrackStep(track);
-          track.playCountdownUnits = Math.max(1, noteValueBaseUnits("sixteenth"));
+        if (!Number.isFinite(track.nextPlaybackTimeMs) || track.nextPlaybackTimeMs <= 0) {
+          track.nextPlaybackTimeMs = nowMs + PLAYBACK_START_DELAY_MS;
         }
 
-        track.playCountdownUnits -= 1;
-      });
-      renderGrid();
-      activePlaybackTracks().forEach(track => {
-        if (track.playCountdownUnits <= 0) {
-          advanceTrackPlayback(track);
+        while (track.nextPlaybackTimeMs <= scheduleUntilMs && !track.scheduledPlaybackEnded) {
+          const scheduledState = {
+            index: track.scheduledPlayIndex,
+            loopRuntime: track.scheduledLoopRuntime,
+            ended: false
+          };
+          const data = normalizeStep(track.sequence[scheduledState.index], track.outputChannel);
+          const stepLengthMs = Math.max(40, stepPlaybackDurationMs(data));
+          const noteLengthMs = Math.max(40, stepLengthMs * 0.85);
+          const outputPort = getTrackOutputPort(track);
+
+          track.playbackQueue.push({
+            startTimeMs: track.nextPlaybackTimeMs,
+            endTimeMs: track.nextPlaybackTimeMs + stepLengthMs,
+            stepIndex: scheduledState.index
+          });
+          if (track.playbackQueue.length > 48) {
+            track.playbackQueue.shift();
+          }
+
+          if (stepHasNotes(data)) {
+            const trackIndex = tracks.indexOf(track);
+            if (trackIndex >= 0) {
+              pulseTrackLed(trackIndex);
+            }
+            for (const note of data.notes) {
+              sendNote(note.note, note.velocity || 100, track.outputChannel, noteLengthMs, track.nextPlaybackTimeMs, false, outputPort);
+            }
+          }
+
+          advancePlaybackState(track, scheduledState);
+          track.scheduledPlayIndex = scheduledState.index;
+          track.scheduledPlaybackEnded = scheduledState.ended;
+          track.nextPlaybackTimeMs += stepLengthMs;
         }
       });
-      playTimer = setTimeout(tick, baseStepDurationMs());
+
+      updatePlaybackUi(nowMs);
+      playTimer = setTimeout(tick, PLAYBACK_SCHEDULER_INTERVAL_MS);
     }
 
     function startPlayback() {
@@ -1868,10 +3743,23 @@
       }
 
       isPlaying = true;
-      activePlaybackTracks().forEach(resetTrackPlaybackCursor);
+      const startTimeMs = performance.now() + PLAYBACK_START_DELAY_MS;
+      activePlaybackTracks().forEach(track => {
+        if (isSendProgramChangesEnabled()) {
+          sendRaw(
+            [0xC0 | track.outputChannel, track.program],
+            "OUT program",
+            startTimeMs - 1,
+            true,
+            getTrackOutputPort(track)
+          );
+        }
+        resetTrackPlaybackScheduler(track, startTimeMs);
+      });
       playBtn.classList.add("active");
       playBtn.textContent = "Stop";
-      setStatus(playScope === "all" ? "Started playback for all tracks." : `Started playback for track ${selectedTrackIndex + 1}.`);
+      setStatus(isPlaySelectedMode() ? `Started playback for track ${selectedTrackIndex + 1}.` : "Started playback for all tracks.");
+      updatePlaybackUi(startTimeMs, true);
       tick();
     }
 
@@ -1942,14 +3830,14 @@
     function createMidiTrackChunk(track, index) {
       const channel = clampNumber(track.outputChannel, index % 16, 0, 15);
       const events = [];
-      const trackNameBytes = asciiBytes(`Track ${index + 1}`);
+      const trackNameBytes = asciiBytes(normalizeTrackName(track.trackName, index));
       events.push({ tick: 0, order: 0, bytes: [0xff, 0x03, trackNameBytes.length, ...trackNameBytes] });
 
       let currentTick = 0;
-      for (let stepIndex = 0; stepIndex < track.sequence.length; stepIndex++) {
+      for (let stepIndex = 0; stepIndex < sequenceEndStepCount(track); stepIndex++) {
         const item = normalizeStep(track.sequence[stepIndex], channel);
         const startTick = currentTick;
-        const endTick = startTick + noteValueTicks(item.durationKey, item.dotted);
+        const endTick = startTick + noteValueTicks(item.durationKey, item.dotted, item.triplet);
 
         for (const note of item.notes) {
           const velocity = clampNumber(note.velocity, 100, 1, 127);
@@ -1998,7 +3886,10 @@
     }
 
     function saveMidiFile() {
-      downloadBlob(new Blob([buildMidiFile()], { type: "audio/midi" }), "midiseq-sequence.mid");
+      downloadBlob(
+        new Blob([buildMidiFile()], { type: "audio/midi" }),
+        `${projectBaseName() || "midiseq-sequence"}.mid`
+      );
       setStatus("Saved MIDI file.");
     }
 
@@ -2006,13 +3897,19 @@
       const project = {
         type: PROJECT_TYPE,
         version: PROJECT_VERSION,
+        projectName: projectBaseName(),
         bpm: clampNumber(bpmEl.value, 90, 20, 300),
         selectedTrackIndex,
-        playScope,
+        playSelectedOnly: isPlaySelectedMode(),
+        playScope: isPlaySelectedMode() ? "selected" : "all",
+        sendProgramChanges: isSendProgramChangesEnabled(),
         tracks: tracks.map(serializeTrack)
       };
 
-      downloadBlob(new Blob([textEncoder.encode(JSON.stringify(project, null, 2))], { type: "application/json" }), "midiseq-project.json");
+      downloadBlob(
+        new Blob([textEncoder.encode(JSON.stringify(project, null, 2))], { type: "application/json" }),
+        `${projectBaseName() || "midiseq-project"}.mas`
+      );
       setStatus("Saved project file.");
     }
 
@@ -2171,7 +4068,7 @@
           channel: noteOn.channel
         });
         notes.sort((left, right) => left.note - right.note);
-        sequence[stepIndex] = createStep(notes, DEFAULT_STEP_DURATION, false, noteOn.channel);
+        sequence[stepIndex] = createStep(notes, DEFAULT_STEP_DURATION, false, false, noteOn.channel);
       }
 
       const firstNoteChannel = parsedTrack.noteOns[0]?.channel ?? (index % 16);
@@ -2184,11 +4081,14 @@
         playCountdownUnits: 0,
         soloRowIndex: null,
         outputChannel: firstNoteChannel,
+        program: 0,
+        trackName: defaultTrackName(index),
+        muted: false,
         loopRuntime: new Map()
       };
     }
 
-    function loadProjectFromText(text) {
+    function loadProjectFromText(text, sourceName = "") {
       const project = JSON.parse(text);
       if (project?.type !== PROJECT_TYPE) {
         throw new Error("Unsupported project file.");
@@ -2197,14 +4097,17 @@
       const projectVersion = Number.isInteger(project?.version) ? project.version : 1;
       prepareForLoad();
       bpmEl.value = clampNumber(project.bpm, 90, 20, 300);
-      playScope = project.playScope === "all" ? "all" : "selected";
+      syncBpmLed();
+      updatePlayModeButtons(typeof project.playSelectedOnly === "boolean" ? project.playSelectedOnly : project.playScope !== "all");
+      syncProgramSendingControl(Boolean(project.sendProgramChanges));
+      projectNameEl.value = normalizeProjectName(project.projectName) || stripKnownFileSuffix(sourceName);
 
       const nextTracks = Array.from({ length: TRACK_COUNT }, (_, index) => normalizeTrack(project.tracks?.[index], index, projectVersion));
       replaceTracks(nextTracks, project.selectedTrackIndex ?? 0);
       setStatus("Loaded project file.");
     }
 
-    function loadMidiFromBuffer(buffer) {
+    function loadMidiFromBuffer(buffer, sourceName = "") {
       const midi = parseMidiFile(buffer);
       if ((midi.division & 0x8000) !== 0) {
         throw new Error("SMPTE MIDI timing is not supported.");
@@ -2224,8 +4127,10 @@
 
       if (midi.tempoBpm !== null) {
         bpmEl.value = clampNumber(midi.tempoBpm, 90, 20, 300);
+        syncBpmLed();
       }
 
+      projectNameEl.value = stripKnownFileSuffix(sourceName);
       const firstNonEmptyTrack = nextTracks.findIndex(track => trackHasContent(track));
       replaceTracks(nextTracks, firstNonEmptyTrack >= 0 ? firstNonEmptyTrack : 0);
       setStatus("Loaded MIDI file.");
@@ -2241,9 +4146,9 @@
         const lowerName = file.name.toLowerCase();
 
         if (header === "MThd" || lowerName.endsWith(".mid") || lowerName.endsWith(".midi")) {
-          loadMidiFromBuffer(buffer);
+          loadMidiFromBuffer(buffer, file.name);
         } else {
-          loadProjectFromText(textDecoder.decode(buffer));
+          loadProjectFromText(textDecoder.decode(buffer), file.name);
         }
       } catch (err) {
         setStatus("Could not load file: " + err.message);
@@ -2252,9 +4157,21 @@
       }
     }
 
-    playBtn.addEventListener("click", () => isPlaying ? stopPlayback() : startPlayback());
+    populateChannelOptions(inChannelEl, true);
+    populateChannelOptions(outChannelEl, false);
+    populateProgramOptions();
+    syncTrackRoutingControls();
+    playBtn.addEventListener("click", async () => {
+      if (isPlaying) {
+        stopPlayback();
+        return;
+      }
+      if (!(await ensureMidiAccess())) return;
+      startPlayback();
+    });
 
-    recordBtn.addEventListener("click", () => {
+    recordBtn.addEventListener("click", async () => {
+      if (!(await ensureMidiAccess())) return;
       const nextState = !isRecording;
       if (nextState && isPlaying) {
         stopPlayback(true);
@@ -2263,56 +4180,118 @@
       setStatus(nextState ? `Recording enabled on track ${selectedTrackIndex + 1}. Play/release a note, or press Space for a rest.` : "Recording disabled.");
     });
 
-    testBtn.addEventListener("click", () => {
-      resetAllNotes(true);
-      sendNote(60, 100, currentTrack().outputChannel, 500);
-      flashTrackButton(selectedTrackIndex);
+    testBtn.addEventListener("click", async () => {
+      if (!(await ensureMidiAccess())) return;
+      if (isTrackMuted(currentTrack())) {
+        setStatus(`${currentTrack().trackName} is muted.`);
+        return;
+      }
+      resetAllNotes(true, false, [getTrackOutputPort(currentTrack())].filter(Boolean));
+      sendNote(60, 100, currentTrack().outputChannel, 500, undefined, true, getTrackOutputPort(currentTrack()));
+      pulseTrackLed(selectedTrackIndex);
       setStatus("Reset notes and sent test note C4.");
     });
 
-    resetBtn.addEventListener("click", () => {
-      resetAllNotes();
+    resetBtn.addEventListener("click", async () => {
+      if (!(await ensureMidiAccess())) return;
+      resetAllNotes(false, true);
       setStatus("Reset all currently playing notes.");
     });
 
-    refreshBtn.addEventListener("click", () => {
-      showMidiReadyOverlayOnNextPortScan = true;
-      selectFixedPorts();
+    refreshBtn.addEventListener("click", async () => {
+      await ensureMidiAccess(true);
     });
+    midiFilterBtn.addEventListener("click", () => setMidiFilterOpen(true));
     saveMidiBtn.addEventListener("click", saveMidiFile);
     saveProjectBtn.addEventListener("click", saveProjectFile);
     loadFileBtn.addEventListener("click", () => loadFileInput.click());
+    helpBtn.addEventListener("click", () => setHelpOpen(true));
+    helpCloseBtn.addEventListener("click", () => setHelpOpen(false));
+    helpOverlayEl.addEventListener("click", event => {
+      if (event.target === helpOverlayEl) {
+        setHelpOpen(false);
+      }
+    });
+    midiFilterCloseBtn.addEventListener("click", () => setMidiFilterOpen(false));
+    midiFilterOverlayEl.addEventListener("click", event => {
+      if (event.target === midiFilterOverlayEl) {
+        setMidiFilterOpen(false);
+      }
+    });
+    [inDeviceEl, outDeviceEl].forEach(selectEl => {
+      selectEl.addEventListener("mousedown", async event => {
+        if (midiAccess) return;
+        event.preventDefault();
+        if (await ensureMidiAccess()) {
+          syncTrackRoutingControls();
+          setTimeout(() => selectEl.focus(), 0);
+        }
+      });
+    });
     loadFileInput.addEventListener("change", () => handleLoadFile(loadFileInput.files?.[0]));
+    projectNameEl.addEventListener("change", () => {
+      projectNameEl.value = normalizeProjectName(projectNameEl.value);
+    });
+    bpmEl.addEventListener("input", syncBpmLed);
+    bpmEl.addEventListener("change", syncBpmLed);
     stepDurationSelect.addEventListener("change", () => updateSelectedStepDuration(stepDurationSelect.value));
     stepDottedInput.addEventListener("change", () => updateSelectedStepDotted(stepDottedInput.checked));
+    stepTripletInput.addEventListener("change", () => updateSelectedStepTriplet(stepTripletInput.checked));
+    inDeviceEl.addEventListener("change", () => {
+      currentTrack().inputDeviceId = inDeviceEl.value;
+      syncTrackRoutingControls();
+      setStatus(`Set track ${selectedTrackIndex + 1} input device to ${getTrackInputPort(currentTrack())?.name || "none"}.`);
+    });
+    inChannelEl.addEventListener("change", () => {
+      currentTrack().inputChannel = inputChannelValue();
+      setStatus(`Set track ${selectedTrackIndex + 1} input channel to ${currentTrack().inputChannel === null ? "Omni" : currentTrack().inputChannel + 1}.`);
+    });
+    outDeviceEl.addEventListener("change", () => {
+      currentTrack().outputDeviceId = outDeviceEl.value;
+      syncTrackRoutingControls();
+      setStatus(`Set track ${selectedTrackIndex + 1} output device to ${getTrackOutputPort(currentTrack())?.name || "none"}.`);
+    });
     outChannelEl.addEventListener("change", () => {
       currentTrack().outputChannel = outputChannel();
       renderGrid();
       setStatus(`Set track ${selectedTrackIndex + 1} output channel to ${currentTrack().outputChannel + 1}.`);
     });
-    playSelectedModeInput.addEventListener("change", () => {
-      if (!playSelectedModeInput.checked) return;
-      playScope = "selected";
-      updatePlayModeButtons();
-      restartPlaybackForScope();
-      setStatus(`Playback mode set to selected track ${selectedTrackIndex + 1}.`);
+    programSelectEl.addEventListener("change", () => {
+      currentTrack().program = clampNumber(programSelectEl.value, 0, 0, 127);
+      setStatus(`Set track ${selectedTrackIndex + 1} GM program to ${GM_PROGRAM_NAMES[currentTrack().program]}.`);
     });
-    playAllModeInput.addEventListener("change", () => {
-      if (!playAllModeInput.checked) return;
-      playScope = "all";
-      updatePlayModeButtons();
+    trackNameEl.addEventListener("change", () => {
+      currentTrack().trackName = normalizeTrackName(trackNameEl.value, selectedTrackIndex);
+      trackNameEl.value = currentTrack().trackName;
+      renderTrackBar();
+      setStatus(`Renamed track ${selectedTrackIndex + 1} to ${currentTrack().trackName}.`);
+    });
+    playSelectedModeInput.addEventListener("change", () => {
+      applySoloTrackMuting(true);
+      renderTrackBar();
+      renderGrid();
       restartPlaybackForScope();
-      setStatus("Playback mode set to all tracks.");
+      setStatus(isPlaySelectedMode()
+        ? `Solo enabled for ${currentTrack().trackName}. All other tracks muted.`
+        : "Solo disabled. All tracks unmuted.");
+    });
+    freezeUiInput.addEventListener("change", () => {
+      if (isPlaying && isFreezeUiEnabled()) {
+        clearPlaybackUiIndicators();
+      } else if (isPlaying) {
+        updatePlaybackUi(performance.now(), true);
+      } else {
+        renderGrid();
+      }
+      setStatus(isFreezeUiEnabled() ? "Freeze UI enabled." : "Freeze UI disabled.");
+    });
+    sendProgramChangesInput.addEventListener("change", () => {
+      syncProgramSendingControl();
+      setStatus(isSendProgramChangesEnabled() ? "Send Program Changes enabled." : "Send Program Changes disabled.");
     });
 
-    clearCellBtn.addEventListener("click", () => {
-      const track = currentTrack();
-      const step = normalizeStep(track.sequence[track.selectedIndex], track.outputChannel);
-      track.sequence[track.selectedIndex] = createStep([], step.durationKey, step.dotted, track.outputChannel);
-      renderGrid();
-      renderTrackBar();
-      setStatus(`Cleared track ${selectedTrackIndex + 1} step ${track.selectedIndex + 1} to a rest.`);
-    });
+    copyTrackBtn.addEventListener("click", copyTrack);
+    pasteTrackBtn.addEventListener("click", pasteTrack);
 
     clearAllBtn.addEventListener("click", () => {
       const track = currentTrack();
@@ -2327,16 +4306,61 @@
     });
 
     document.addEventListener("keydown", (event) => {
-      if (event.code !== "Space" || !isRecording) return;
+      if (event.code === "Escape" && helpOverlayEl.classList.contains("open")) {
+        event.preventDefault();
+        setHelpOpen(false);
+        return;
+      }
+
+      if (event.code === "Escape" && midiFilterOverlayEl.classList.contains("open")) {
+        event.preventDefault();
+        setMidiFilterOpen(false);
+        return;
+      }
+
+      if (helpOverlayEl.classList.contains("open")) return;
 
       const tag = document.activeElement?.tagName?.toLowerCase();
       if (tag === "input" || tag === "textarea" || tag === "select") return;
 
+      const arrowKeyDirections = {
+        ArrowLeft: "left",
+        ArrowRight: "right",
+        ArrowUp: "up",
+        ArrowDown: "down"
+      };
+      const direction = arrowKeyDirections[event.code];
+      if (direction) {
+        event.preventDefault();
+        moveSelectedStep(direction);
+        return;
+      }
+
+      if (event.code === "Insert") {
+        event.preventDefault();
+        if (!event.repeat) insertSelectedStep();
+        return;
+      }
+
+      if (event.code === "Delete") {
+        event.preventDefault();
+        if (!event.repeat) deleteSelectedStep();
+        return;
+      }
+
+      if (event.code === "Enter" || event.code === "NumpadEnter") {
+        event.preventDefault();
+        if (!event.repeat) toggleSelectedSequenceEnd();
+        return;
+      }
+
+      if (event.code !== "Space" || !isRecording) return;
+
       event.preventDefault();
 
       const track = currentTrack();
-      const step = normalizeStep(track.sequence[track.selectedIndex], track.outputChannel);
-      track.sequence[track.selectedIndex] = createStep([], step.durationKey, step.dotted, track.outputChannel);
+      const entry = currentNoteEntrySettings();
+      track.sequence[track.selectedIndex] = createStep([], entry.durationKey, entry.dotted, entry.triplet, track.outputChannel);
       clearPendingRecordedNotesForTrack(selectedTrackIndex);
 
       const previousStep = track.selectedIndex + 1;
@@ -2346,11 +4370,14 @@
     });
 
     renderNoteValueOptions(stepDurationSelect, DEFAULT_STEP_DURATION);
+    syncBpmLed();
+    syncProgramSendingControl();
+    pasteTrackBtn.disabled = true;
+    applySoloTrackMuting();
     renderTrackBar();
-    syncOutputChannelInput();
+    syncTrackRoutingControls();
     updatePlayModeButtons();
     renderGrid();
-    initMidi();
   </script>
 </body>
 </html>

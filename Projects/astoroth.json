@@ -1,0 +1,4858 @@
+{
+  "type": "midiseq-project",
+  "version": 2,
+  "bpm": 100,
+  "selectedTrackIndex": 2,
+  "playScope": "all",
+  "tracks": [
+    {
+      "sequence": [
+        {
+          "note": 67,
+          "velocity": 43,
+          "channel": 0
+        },
+        {
+          "note": 72,
+          "velocity": 62,
+          "channel": 0
+        },
+        {
+          "note": 76,
+          "velocity": 74,
+          "channel": 0
+        },
+        {
+          "note": 67,
+          "velocity": 63,
+          "channel": 0
+        },
+        {
+          "note": 72,
+          "velocity": 65,
+          "channel": 0
+        },
+        {
+          "note": 77,
+          "velocity": 62,
+          "channel": 0
+        },
+        {
+          "note": 67,
+          "velocity": 48,
+          "channel": 0
+        },
+        {
+          "note": 72,
+          "velocity": 60,
+          "channel": 0
+        },
+        {
+          "note": 79,
+          "velocity": 61,
+          "channel": 0
+        },
+        {
+          "note": 67,
+          "velocity": 53,
+          "channel": 0
+        },
+        {
+          "note": 72,
+          "velocity": 57,
+          "channel": 0
+        },
+        {
+          "note": 77,
+          "velocity": 68,
+          "channel": 0
+        },
+        {
+          "note": 67,
+          "velocity": 62,
+          "channel": 0
+        },
+        {
+          "note": 72,
+          "velocity": 66,
+          "channel": 0
+        },
+        {
+          "note": 74,
+          "velocity": 52,
+          "channel": 0
+        },
+        {
+          "note": 76,
+          "velocity": 62,
+          "channel": 0
+        },
+        {
+          "note": 67,
+          "velocity": 47,
+          "channel": 0
+        },
+        {
+          "note": 72,
+          "velocity": 66,
+          "channel": 0
+        },
+        {
+          "note": 76,
+          "velocity": 68,
+          "channel": 0
+        },
+        {
+          "note": 67,
+          "velocity": 58,
+          "channel": 0
+        },
+        {
+          "note": 72,
+          "velocity": 59,
+          "channel": 0
+        },
+        {
+          "note": 77,
+          "velocity": 62,
+          "channel": 0
+        },
+        {
+          "note": 67,
+          "velocity": 53,
+          "channel": 0
+        },
+        {
+          "note": 72,
+          "velocity": 63,
+          "channel": 0
+        },
+        {
+          "note": 79,
+          "velocity": 61,
+          "channel": 0
+        },
+        {
+          "note": 67,
+          "velocity": 76,
+          "channel": 0
+        },
+        {
+          "note": 72,
+          "velocity": 75,
+          "channel": 0
+        },
+        {
+          "note": 77,
+          "velocity": 71,
+          "channel": 0
+        },
+        {
+          "note": 67,
+          "velocity": 76,
+          "channel": 0
+        },
+        {
+          "note": 72,
+          "velocity": 77,
+          "channel": 0
+        },
+        {
+          "note": 76,
+          "velocity": 77,
+          "channel": 0
+        },
+        {
+          "note": 74,
+          "velocity": 81,
+          "channel": 0
+        },
+        {
+          "note": 64,
+          "velocity": 70,
+          "channel": 0
+        },
+        {
+          "note": 69,
+          "velocity": 76,
+          "channel": 0
+        },
+        {
+          "note": 72,
+          "velocity": 80,
+          "channel": 0
+        },
+        {
+          "note": 64,
+          "velocity": 73,
+          "channel": 0
+        },
+        {
+          "note": 69,
+          "velocity": 69,
+          "channel": 0
+        },
+        {
+          "note": 74,
+          "velocity": 78,
+          "channel": 0
+        },
+        {
+          "note": 64,
+          "velocity": 75,
+          "channel": 0
+        },
+        {
+          "note": 69,
+          "velocity": 71,
+          "channel": 0
+        },
+        {
+          "note": 76,
+          "velocity": 76,
+          "channel": 0
+        },
+        {
+          "note": 64,
+          "velocity": 70,
+          "channel": 0
+        },
+        {
+          "note": 69,
+          "velocity": 78,
+          "channel": 0
+        },
+        {
+          "note": 74,
+          "velocity": 80,
+          "channel": 0
+        },
+        {
+          "note": 64,
+          "velocity": 70,
+          "channel": 0
+        },
+        {
+          "note": 69,
+          "velocity": 59,
+          "channel": 0
+        },
+        {
+          "note": 71,
+          "velocity": 80,
+          "channel": 0
+        },
+        {
+          "note": 72,
+          "velocity": 84,
+          "channel": 0
+        },
+        {
+          "note": 64,
+          "velocity": 58,
+          "channel": 0
+        },
+        {
+          "note": 69,
+          "velocity": 73,
+          "channel": 0
+        },
+        {
+          "note": 72,
+          "velocity": 88,
+          "channel": 0
+        },
+        {
+          "note": 64,
+          "velocity": 71,
+          "channel": 0
+        },
+        {
+          "note": 69,
+          "velocity": 63,
+          "channel": 0
+        },
+        {
+          "note": 74,
+          "velocity": 80,
+          "channel": 0
+        },
+        {
+          "note": 64,
+          "velocity": 66,
+          "channel": 0
+        },
+        {
+          "note": 69,
+          "velocity": 78,
+          "channel": 0
+        },
+        {
+          "note": 76,
+          "velocity": 79,
+          "channel": 0
+        },
+        {
+          "note": 64,
+          "velocity": 65,
+          "channel": 0
+        },
+        {
+          "note": 69,
+          "velocity": 76,
+          "channel": 0
+        },
+        {
+          "note": 74,
+          "velocity": 65,
+          "channel": 0
+        },
+        {
+          "note": 64,
+          "velocity": 69,
+          "channel": 0
+        },
+        {
+          "note": 69,
+          "velocity": 77,
+          "channel": 0
+        },
+        {
+          "note": 72,
+          "velocity": 85,
+          "channel": 0
+        },
+        {
+          "note": 71,
+          "velocity": 70,
+          "channel": 0
+        },
+        {
+          "note": 60,
+          "velocity": 78,
+          "channel": 0
+        },
+        {
+          "note": 65,
+          "velocity": 61,
+          "channel": 0
+        },
+        {
+          "note": 69,
+          "velocity": 78,
+          "channel": 0
+        },
+        {
+          "note": 60,
+          "velocity": 76,
+          "channel": 0
+        },
+        {
+          "note": 65,
+          "velocity": 61,
+          "channel": 0
+        },
+        {
+          "note": 71,
+          "velocity": 79,
+          "channel": 0
+        },
+        {
+          "note": 60,
+          "velocity": 60,
+          "channel": 0
+        },
+        {
+          "note": 65,
+          "velocity": 62,
+          "channel": 0
+        },
+        {
+          "note": 72,
+          "velocity": 85,
+          "channel": 0
+        },
+        {
+          "note": 60,
+          "velocity": 78,
+          "channel": 0
+        },
+        {
+          "note": 65,
+          "velocity": 68,
+          "channel": 0
+        },
+        {
+          "note": 71,
+          "velocity": 84,
+          "channel": 0
+        },
+        {
+          "note": 60,
+          "velocity": 79,
+          "channel": 0
+        },
+        {
+          "note": 65,
+          "velocity": 77,
+          "channel": 0
+        },
+        {
+          "note": 67,
+          "velocity": 70,
+          "channel": 0
+        },
+        {
+          "note": 69,
+          "velocity": 86,
+          "channel": 0
+        },
+        {
+          "note": 60,
+          "velocity": 86,
+          "channel": 0
+        },
+        {
+          "note": 65,
+          "velocity": 78,
+          "channel": 0
+        },
+        {
+          "note": 69,
+          "velocity": 85,
+          "channel": 0
+        },
+        {
+          "note": 60,
+          "velocity": 85,
+          "channel": 0
+        },
+        {
+          "note": 65,
+          "velocity": 70,
+          "channel": 0
+        },
+        {
+          "note": 71,
+          "velocity": 80,
+          "channel": 0
+        },
+        {
+          "note": 60,
+          "velocity": 82,
+          "channel": 0
+        },
+        {
+          "note": 65,
+          "velocity": 70,
+          "channel": 0
+        },
+        {
+          "note": 72,
+          "velocity": 79,
+          "channel": 0
+        },
+        {
+          "note": 60,
+          "velocity": 85,
+          "channel": 0
+        },
+        {
+          "note": 65,
+          "velocity": 69,
+          "channel": 0
+        },
+        {
+          "note": 71,
+          "velocity": 88,
+          "channel": 0
+        },
+        {
+          "note": 60,
+          "velocity": 85,
+          "channel": 0
+        },
+        {
+          "note": 65,
+          "velocity": 79,
+          "channel": 0
+        },
+        {
+          "note": 69,
+          "velocity": 84,
+          "channel": 0
+        },
+        {
+          "note": 67,
+          "velocity": 80,
+          "channel": 0
+        },
+        {
+          "note": 62,
+          "velocity": 55,
+          "channel": 0
+        },
+        {
+          "note": 67,
+          "velocity": 59,
+          "channel": 0
+        },
+        {
+          "note": 71,
+          "velocity": 74,
+          "channel": 0
+        },
+        {
+          "note": 62,
+          "velocity": 56,
+          "channel": 0
+        },
+        {
+          "note": 67,
+          "velocity": 58,
+          "channel": 0
+        },
+        {
+          "note": 72,
+          "velocity": 60,
+          "channel": 0
+        },
+        {
+          "note": 62,
+          "velocity": 58,
+          "channel": 0
+        },
+        {
+          "note": 67,
+          "velocity": 54,
+          "channel": 0
+        },
+        {
+          "note": 74,
+          "velocity": 59,
+          "channel": 0
+        },
+        {
+          "note": 62,
+          "velocity": 56,
+          "channel": 0
+        },
+        {
+          "note": 67,
+          "velocity": 48,
+          "channel": 0
+        },
+        {
+          "note": 72,
+          "velocity": 62,
+          "channel": 0
+        },
+        {
+          "note": 62,
+          "velocity": 61,
+          "channel": 0
+        },
+        {
+          "note": 67,
+          "velocity": 58,
+          "channel": 0
+        },
+        {
+          "note": 69,
+          "velocity": 69,
+          "channel": 0
+        },
+        {
+          "note": 71,
+          "velocity": 62,
+          "channel": 0
+        },
+        {
+          "note": 62,
+          "velocity": 66,
+          "channel": 0
+        },
+        {
+          "note": 67,
+          "velocity": 63,
+          "channel": 0
+        },
+        {
+          "note": 71,
+          "velocity": 76,
+          "channel": 0
+        },
+        {
+          "note": 62,
+          "velocity": 59,
+          "channel": 0
+        },
+        {
+          "note": 67,
+          "velocity": 56,
+          "channel": 0
+        },
+        {
+          "note": 72,
+          "velocity": 71,
+          "channel": 0
+        },
+        {
+          "note": 62,
+          "velocity": 63,
+          "channel": 0
+        },
+        {
+          "note": 67,
+          "velocity": 58,
+          "channel": 0
+        },
+        {
+          "note": 74,
+          "velocity": 62,
+          "channel": 0
+        },
+        {
+          "note": 62,
+          "velocity": 57,
+          "channel": 0
+        },
+        {
+          "note": 67,
+          "velocity": 62,
+          "channel": 0
+        },
+        {
+          "note": 76,
+          "velocity": 77,
+          "channel": 0
+        },
+        {
+          "note": 62,
+          "velocity": 49,
+          "channel": 0
+        },
+        {
+          "note": 67,
+          "velocity": 59,
+          "channel": 0
+        },
+        {
+          "note": 77,
+          "velocity": 78,
+          "channel": 0
+        },
+        {
+          "note": 76,
+          "velocity": 71,
+          "channel": 0
+        },
+        {
+          "note": 79,
+          "velocity": 43,
+          "channel": 0
+        },
+        {
+          "note": 84,
+          "velocity": 62,
+          "channel": 0
+        },
+        {
+          "note": 88,
+          "velocity": 74,
+          "channel": 0
+        },
+        {
+          "note": 79,
+          "velocity": 63,
+          "channel": 0
+        },
+        {
+          "note": 84,
+          "velocity": 65,
+          "channel": 0
+        },
+        {
+          "note": 89,
+          "velocity": 62,
+          "channel": 0
+        },
+        {
+          "note": 79,
+          "velocity": 48,
+          "channel": 0
+        },
+        {
+          "note": 84,
+          "velocity": 60,
+          "channel": 0
+        },
+        {
+          "note": 91,
+          "velocity": 61,
+          "channel": 0
+        },
+        {
+          "note": 79,
+          "velocity": 53,
+          "channel": 0
+        },
+        {
+          "note": 84,
+          "velocity": 57,
+          "channel": 0
+        },
+        {
+          "note": 89,
+          "velocity": 68,
+          "channel": 0
+        },
+        {
+          "note": 79,
+          "velocity": 62,
+          "channel": 0
+        },
+        {
+          "note": 84,
+          "velocity": 66,
+          "channel": 0
+        },
+        {
+          "note": 86,
+          "velocity": 52,
+          "channel": 0
+        },
+        {
+          "note": 88,
+          "velocity": 62,
+          "channel": 0
+        },
+        {
+          "note": 79,
+          "velocity": 47,
+          "channel": 0
+        },
+        {
+          "note": 84,
+          "velocity": 66,
+          "channel": 0
+        },
+        {
+          "note": 88,
+          "velocity": 68,
+          "channel": 0
+        },
+        {
+          "note": 79,
+          "velocity": 58,
+          "channel": 0
+        },
+        {
+          "note": 84,
+          "velocity": 59,
+          "channel": 0
+        },
+        {
+          "note": 89,
+          "velocity": 62,
+          "channel": 0
+        },
+        {
+          "note": 79,
+          "velocity": 53,
+          "channel": 0
+        },
+        {
+          "note": 84,
+          "velocity": 63,
+          "channel": 0
+        },
+        {
+          "note": 91,
+          "velocity": 61,
+          "channel": 0
+        },
+        {
+          "note": 79,
+          "velocity": 76,
+          "channel": 0
+        },
+        {
+          "note": 84,
+          "velocity": 75,
+          "channel": 0
+        },
+        {
+          "note": 89,
+          "velocity": 71,
+          "channel": 0
+        },
+        {
+          "note": 79,
+          "velocity": 76,
+          "channel": 0
+        },
+        {
+          "note": 84,
+          "velocity": 77,
+          "channel": 0
+        },
+        {
+          "note": 88,
+          "velocity": 77,
+          "channel": 0
+        },
+        {
+          "note": 86,
+          "velocity": 81,
+          "channel": 0
+        },
+        {
+          "note": 76,
+          "velocity": 70,
+          "channel": 0
+        },
+        {
+          "note": 81,
+          "velocity": 76,
+          "channel": 0
+        },
+        {
+          "note": 84,
+          "velocity": 80,
+          "channel": 0
+        },
+        {
+          "note": 76,
+          "velocity": 73,
+          "channel": 0
+        },
+        {
+          "note": 81,
+          "velocity": 69,
+          "channel": 0
+        },
+        {
+          "note": 86,
+          "velocity": 78,
+          "channel": 0
+        },
+        {
+          "note": 76,
+          "velocity": 75,
+          "channel": 0
+        },
+        {
+          "note": 81,
+          "velocity": 71,
+          "channel": 0
+        },
+        {
+          "note": 88,
+          "velocity": 76,
+          "channel": 0
+        },
+        {
+          "note": 76,
+          "velocity": 70,
+          "channel": 0
+        },
+        {
+          "note": 81,
+          "velocity": 78,
+          "channel": 0
+        },
+        {
+          "note": 86,
+          "velocity": 80,
+          "channel": 0
+        },
+        {
+          "note": 76,
+          "velocity": 70,
+          "channel": 0
+        },
+        {
+          "note": 81,
+          "velocity": 59,
+          "channel": 0
+        },
+        {
+          "note": 83,
+          "velocity": 80,
+          "channel": 0
+        },
+        {
+          "note": 84,
+          "velocity": 84,
+          "channel": 0
+        },
+        {
+          "note": 76,
+          "velocity": 58,
+          "channel": 0
+        },
+        {
+          "note": 81,
+          "velocity": 73,
+          "channel": 0
+        },
+        {
+          "note": 84,
+          "velocity": 88,
+          "channel": 0
+        },
+        {
+          "note": 76,
+          "velocity": 71,
+          "channel": 0
+        },
+        {
+          "note": 81,
+          "velocity": 63,
+          "channel": 0
+        },
+        {
+          "note": 86,
+          "velocity": 80,
+          "channel": 0
+        },
+        {
+          "note": 76,
+          "velocity": 66,
+          "channel": 0
+        },
+        {
+          "note": 81,
+          "velocity": 78,
+          "channel": 0
+        },
+        {
+          "note": 88,
+          "velocity": 79,
+          "channel": 0
+        },
+        {
+          "note": 76,
+          "velocity": 65,
+          "channel": 0
+        },
+        {
+          "note": 81,
+          "velocity": 76,
+          "channel": 0
+        },
+        {
+          "note": 86,
+          "velocity": 65,
+          "channel": 0
+        },
+        {
+          "note": 76,
+          "velocity": 69,
+          "channel": 0
+        },
+        {
+          "note": 81,
+          "velocity": 77,
+          "channel": 0
+        },
+        {
+          "note": 84,
+          "velocity": 85,
+          "channel": 0
+        },
+        {
+          "note": 83,
+          "velocity": 70,
+          "channel": 0
+        },
+        {
+          "note": 72,
+          "velocity": 78,
+          "channel": 0
+        },
+        {
+          "note": 77,
+          "velocity": 61,
+          "channel": 0
+        },
+        {
+          "note": 81,
+          "velocity": 78,
+          "channel": 0
+        },
+        {
+          "note": 72,
+          "velocity": 76,
+          "channel": 0
+        },
+        {
+          "note": 77,
+          "velocity": 61,
+          "channel": 0
+        },
+        {
+          "note": 83,
+          "velocity": 79,
+          "channel": 0
+        },
+        {
+          "note": 72,
+          "velocity": 60,
+          "channel": 0
+        },
+        {
+          "note": 77,
+          "velocity": 62,
+          "channel": 0
+        },
+        {
+          "note": 84,
+          "velocity": 85,
+          "channel": 0
+        },
+        {
+          "note": 72,
+          "velocity": 78,
+          "channel": 0
+        },
+        {
+          "note": 77,
+          "velocity": 68,
+          "channel": 0
+        },
+        {
+          "note": 83,
+          "velocity": 84,
+          "channel": 0
+        },
+        {
+          "note": 72,
+          "velocity": 79,
+          "channel": 0
+        },
+        {
+          "note": 77,
+          "velocity": 77,
+          "channel": 0
+        },
+        {
+          "note": 79,
+          "velocity": 70,
+          "channel": 0
+        },
+        {
+          "note": 81,
+          "velocity": 86,
+          "channel": 0
+        },
+        {
+          "note": 72,
+          "velocity": 86,
+          "channel": 0
+        },
+        {
+          "note": 77,
+          "velocity": 78,
+          "channel": 0
+        },
+        {
+          "note": 81,
+          "velocity": 85,
+          "channel": 0
+        },
+        {
+          "note": 72,
+          "velocity": 85,
+          "channel": 0
+        },
+        {
+          "note": 77,
+          "velocity": 70,
+          "channel": 0
+        },
+        {
+          "note": 83,
+          "velocity": 80,
+          "channel": 0
+        },
+        {
+          "note": 72,
+          "velocity": 82,
+          "channel": 0
+        },
+        {
+          "note": 77,
+          "velocity": 70,
+          "channel": 0
+        },
+        {
+          "note": 84,
+          "velocity": 79,
+          "channel": 0
+        },
+        {
+          "note": 72,
+          "velocity": 85,
+          "channel": 0
+        },
+        {
+          "note": 77,
+          "velocity": 69,
+          "channel": 0
+        },
+        {
+          "note": 83,
+          "velocity": 88,
+          "channel": 0
+        },
+        {
+          "note": 72,
+          "velocity": 85,
+          "channel": 0
+        },
+        {
+          "note": 77,
+          "velocity": 79,
+          "channel": 0
+        },
+        {
+          "note": 81,
+          "velocity": 84,
+          "channel": 0
+        },
+        {
+          "note": 79,
+          "velocity": 80,
+          "channel": 0
+        },
+        {
+          "note": 74,
+          "velocity": 55,
+          "channel": 0
+        },
+        {
+          "note": 79,
+          "velocity": 59,
+          "channel": 0
+        },
+        {
+          "note": 83,
+          "velocity": 74,
+          "channel": 0
+        },
+        {
+          "note": 74,
+          "velocity": 56,
+          "channel": 0
+        },
+        {
+          "note": 79,
+          "velocity": 58,
+          "channel": 0
+        },
+        {
+          "note": 84,
+          "velocity": 60,
+          "channel": 0
+        },
+        {
+          "note": 74,
+          "velocity": 58,
+          "channel": 0
+        },
+        {
+          "note": 79,
+          "velocity": 54,
+          "channel": 0
+        },
+        {
+          "note": 86,
+          "velocity": 59,
+          "channel": 0
+        },
+        {
+          "note": 74,
+          "velocity": 56,
+          "channel": 0
+        },
+        {
+          "note": 79,
+          "velocity": 48,
+          "channel": 0
+        },
+        {
+          "note": 84,
+          "velocity": 62,
+          "channel": 0
+        },
+        {
+          "note": 74,
+          "velocity": 61,
+          "channel": 0
+        },
+        {
+          "note": 79,
+          "velocity": 58,
+          "channel": 0
+        },
+        {
+          "note": 81,
+          "velocity": 69,
+          "channel": 0
+        },
+        {
+          "note": 83,
+          "velocity": 62,
+          "channel": 0
+        },
+        {
+          "note": 74,
+          "velocity": 66,
+          "channel": 0
+        },
+        {
+          "note": 79,
+          "velocity": 63,
+          "channel": 0
+        },
+        {
+          "note": 83,
+          "velocity": 76,
+          "channel": 0
+        },
+        {
+          "note": 74,
+          "velocity": 59,
+          "channel": 0
+        },
+        {
+          "note": 79,
+          "velocity": 56,
+          "channel": 0
+        },
+        {
+          "note": 84,
+          "velocity": 71,
+          "channel": 0
+        },
+        {
+          "note": 74,
+          "velocity": 63,
+          "channel": 0
+        },
+        {
+          "note": 79,
+          "velocity": 58,
+          "channel": 0
+        },
+        {
+          "note": 86,
+          "velocity": 62,
+          "channel": 0
+        },
+        {
+          "note": 74,
+          "velocity": 57,
+          "channel": 0
+        },
+        {
+          "note": 79,
+          "velocity": 62,
+          "channel": 0
+        },
+        {
+          "note": 88,
+          "velocity": 77,
+          "channel": 0
+        },
+        {
+          "note": 74,
+          "velocity": 49,
+          "channel": 0
+        },
+        {
+          "note": 79,
+          "velocity": 59,
+          "channel": 0
+        },
+        {
+          "note": 89,
+          "velocity": 78,
+          "channel": 0
+        },
+        {
+          "note": 88,
+          "velocity": 71,
+          "channel": 0
+        }
+      ],
+      "rowLoops": [
+        {
+          "start": true,
+          "end": false,
+          "count": 2
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": true,
+          "count": 2
+        },
+        {
+          "start": true,
+          "end": false,
+          "count": 2
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": true,
+          "count": 0
+        }
+      ],
+      "selectedIndex": 0,
+      "soloRowIndex": null,
+      "outputChannel": 0
+    },
+    {
+      "sequence": [
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 36,
+          "velocity": 59,
+          "channel": 1
+        },
+        {
+          "note": 36,
+          "velocity": 77,
+          "channel": 1
+        },
+        {
+          "note": 48,
+          "velocity": 65,
+          "channel": 1
+        },
+        {
+          "note": 36,
+          "velocity": 70,
+          "channel": 1
+        },
+        {
+          "note": 36,
+          "velocity": 60,
+          "channel": 1
+        },
+        {
+          "note": 36,
+          "velocity": 47,
+          "channel": 1
+        },
+        {
+          "note": 48,
+          "velocity": 68,
+          "channel": 1
+        },
+        {
+          "note": 36,
+          "velocity": 77,
+          "channel": 1
+        },
+        {
+          "note": 36,
+          "velocity": 71,
+          "channel": 1
+        },
+        {
+          "note": 36,
+          "velocity": 71,
+          "channel": 1
+        },
+        {
+          "note": 48,
+          "velocity": 77,
+          "channel": 1
+        },
+        {
+          "note": 36,
+          "velocity": 79,
+          "channel": 1
+        },
+        {
+          "note": 36,
+          "velocity": 74,
+          "channel": 1
+        },
+        {
+          "note": 36,
+          "velocity": 51,
+          "channel": 1
+        },
+        {
+          "note": 48,
+          "velocity": 71,
+          "channel": 1
+        },
+        {
+          "note": 36,
+          "velocity": 78,
+          "channel": 1
+        },
+        {
+          "note": 36,
+          "velocity": 75,
+          "channel": 1
+        },
+        {
+          "note": 36,
+          "velocity": 58,
+          "channel": 1
+        },
+        {
+          "note": 48,
+          "velocity": 69,
+          "channel": 1
+        },
+        {
+          "note": 36,
+          "velocity": 77,
+          "channel": 1
+        },
+        {
+          "note": 36,
+          "velocity": 70,
+          "channel": 1
+        },
+        {
+          "note": 36,
+          "velocity": 54,
+          "channel": 1
+        },
+        {
+          "note": 48,
+          "velocity": 68,
+          "channel": 1
+        },
+        {
+          "note": 36,
+          "velocity": 74,
+          "channel": 1
+        },
+        {
+          "note": 36,
+          "velocity": 77,
+          "channel": 1
+        },
+        {
+          "note": 36,
+          "velocity": 62,
+          "channel": 1
+        },
+        {
+          "note": 48,
+          "velocity": 71,
+          "channel": 1
+        },
+        {
+          "note": 36,
+          "velocity": 71,
+          "channel": 1
+        },
+        {
+          "note": 36,
+          "velocity": 69,
+          "channel": 1
+        },
+        {
+          "note": 36,
+          "velocity": 52,
+          "channel": 1
+        },
+        {
+          "note": 48,
+          "velocity": 65,
+          "channel": 1
+        },
+        {
+          "note": 36,
+          "velocity": 78,
+          "channel": 1
+        },
+        {
+          "note": 33,
+          "velocity": 78,
+          "channel": 1
+        },
+        {
+          "note": 33,
+          "velocity": 78,
+          "channel": 1
+        },
+        {
+          "note": 45,
+          "velocity": 77,
+          "channel": 1
+        },
+        {
+          "note": 33,
+          "velocity": 82,
+          "channel": 1
+        },
+        {
+          "note": 33,
+          "velocity": 73,
+          "channel": 1
+        },
+        {
+          "note": 33,
+          "velocity": 66,
+          "channel": 1
+        },
+        {
+          "note": 45,
+          "velocity": 78,
+          "channel": 1
+        },
+        {
+          "note": 33,
+          "velocity": 76,
+          "channel": 1
+        },
+        {
+          "note": 33,
+          "velocity": 79,
+          "channel": 1
+        },
+        {
+          "note": 33,
+          "velocity": 74,
+          "channel": 1
+        },
+        {
+          "note": 45,
+          "velocity": 78,
+          "channel": 1
+        },
+        {
+          "note": 33,
+          "velocity": 84,
+          "channel": 1
+        },
+        {
+          "note": 33,
+          "velocity": 65,
+          "channel": 1
+        },
+        {
+          "note": 33,
+          "velocity": 62,
+          "channel": 1
+        },
+        {
+          "note": 45,
+          "velocity": 79,
+          "channel": 1
+        },
+        {
+          "note": 33,
+          "velocity": 78,
+          "channel": 1
+        },
+        {
+          "note": 33,
+          "velocity": 78,
+          "channel": 1
+        },
+        {
+          "note": 33,
+          "velocity": 71,
+          "channel": 1
+        },
+        {
+          "note": 45,
+          "velocity": 75,
+          "channel": 1
+        },
+        {
+          "note": 33,
+          "velocity": 70,
+          "channel": 1
+        },
+        {
+          "note": 33,
+          "velocity": 76,
+          "channel": 1
+        },
+        {
+          "note": 33,
+          "velocity": 65,
+          "channel": 1
+        },
+        {
+          "note": 45,
+          "velocity": 74,
+          "channel": 1
+        },
+        {
+          "note": 33,
+          "velocity": 77,
+          "channel": 1
+        },
+        {
+          "note": 33,
+          "velocity": 76,
+          "channel": 1
+        },
+        {
+          "note": 33,
+          "velocity": 59,
+          "channel": 1
+        },
+        {
+          "note": 45,
+          "velocity": 76,
+          "channel": 1
+        },
+        {
+          "note": 33,
+          "velocity": 74,
+          "channel": 1
+        },
+        {
+          "note": 33,
+          "velocity": 76,
+          "channel": 1
+        },
+        {
+          "note": 33,
+          "velocity": 70,
+          "channel": 1
+        },
+        {
+          "note": 45,
+          "velocity": 75,
+          "channel": 1
+        },
+        {
+          "note": 33,
+          "velocity": 79,
+          "channel": 1
+        },
+        {
+          "note": 29,
+          "velocity": 84,
+          "channel": 1
+        },
+        {
+          "note": 29,
+          "velocity": 78,
+          "channel": 1
+        },
+        {
+          "note": 41,
+          "velocity": 66,
+          "channel": 1
+        },
+        {
+          "note": 29,
+          "velocity": 76,
+          "channel": 1
+        },
+        {
+          "note": 29,
+          "velocity": 69,
+          "channel": 1
+        },
+        {
+          "note": 29,
+          "velocity": 73,
+          "channel": 1
+        },
+        {
+          "note": 41,
+          "velocity": 77,
+          "channel": 1
+        },
+        {
+          "note": 29,
+          "velocity": 87,
+          "channel": 1
+        },
+        {
+          "note": 29,
+          "velocity": 70,
+          "channel": 1
+        },
+        {
+          "note": 29,
+          "velocity": 75,
+          "channel": 1
+        },
+        {
+          "note": 41,
+          "velocity": 79,
+          "channel": 1
+        },
+        {
+          "note": 29,
+          "velocity": 87,
+          "channel": 1
+        },
+        {
+          "note": 29,
+          "velocity": 74,
+          "channel": 1
+        },
+        {
+          "note": 29,
+          "velocity": 76,
+          "channel": 1
+        },
+        {
+          "note": 41,
+          "velocity": 77,
+          "channel": 1
+        },
+        {
+          "note": 29,
+          "velocity": 81,
+          "channel": 1
+        },
+        {
+          "note": 29,
+          "velocity": 81,
+          "channel": 1
+        },
+        {
+          "note": 29,
+          "velocity": 87,
+          "channel": 1
+        },
+        {
+          "note": 41,
+          "velocity": 82,
+          "channel": 1
+        },
+        {
+          "note": 29,
+          "velocity": 90,
+          "channel": 1
+        },
+        {
+          "note": 29,
+          "velocity": 81,
+          "channel": 1
+        },
+        {
+          "note": 29,
+          "velocity": 71,
+          "channel": 1
+        },
+        {
+          "note": 41,
+          "velocity": 79,
+          "channel": 1
+        },
+        {
+          "note": 29,
+          "velocity": 82,
+          "channel": 1
+        },
+        {
+          "note": 29,
+          "velocity": 85,
+          "channel": 1
+        },
+        {
+          "note": 29,
+          "velocity": 75,
+          "channel": 1
+        },
+        {
+          "note": 41,
+          "velocity": 77,
+          "channel": 1
+        },
+        {
+          "note": 29,
+          "velocity": 84,
+          "channel": 1
+        },
+        {
+          "note": 29,
+          "velocity": 74,
+          "channel": 1
+        },
+        {
+          "note": 29,
+          "velocity": 66,
+          "channel": 1
+        },
+        {
+          "note": 41,
+          "velocity": 79,
+          "channel": 1
+        },
+        {
+          "note": 29,
+          "velocity": 87,
+          "channel": 1
+        },
+        {
+          "note": 31,
+          "velocity": 76,
+          "channel": 1
+        },
+        {
+          "note": 31,
+          "velocity": 74,
+          "channel": 1
+        },
+        {
+          "note": 43,
+          "velocity": 80,
+          "channel": 1
+        },
+        {
+          "note": 31,
+          "velocity": 78,
+          "channel": 1
+        },
+        {
+          "note": 31,
+          "velocity": 84,
+          "channel": 1
+        },
+        {
+          "note": 31,
+          "velocity": 59,
+          "channel": 1
+        },
+        {
+          "note": 43,
+          "velocity": 82,
+          "channel": 1
+        },
+        {
+          "note": 31,
+          "velocity": 81,
+          "channel": 1
+        },
+        {
+          "note": 31,
+          "velocity": 77,
+          "channel": 1
+        },
+        {
+          "note": 31,
+          "velocity": 78,
+          "channel": 1
+        },
+        {
+          "note": 43,
+          "velocity": 78,
+          "channel": 1
+        },
+        {
+          "note": 31,
+          "velocity": 85,
+          "channel": 1
+        },
+        {
+          "note": 31,
+          "velocity": 82,
+          "channel": 1
+        },
+        {
+          "note": 31,
+          "velocity": 59,
+          "channel": 1
+        },
+        {
+          "note": 43,
+          "velocity": 84,
+          "channel": 1
+        },
+        {
+          "note": 31,
+          "velocity": 85,
+          "channel": 1
+        },
+        {
+          "note": 31,
+          "velocity": 85,
+          "channel": 1
+        },
+        {
+          "note": 31,
+          "velocity": 66,
+          "channel": 1
+        },
+        {
+          "note": 43,
+          "velocity": 86,
+          "channel": 1
+        },
+        {
+          "note": 31,
+          "velocity": 84,
+          "channel": 1
+        },
+        {
+          "note": 31,
+          "velocity": 75,
+          "channel": 1
+        },
+        {
+          "note": 31,
+          "velocity": 74,
+          "channel": 1
+        },
+        {
+          "note": 43,
+          "velocity": 79,
+          "channel": 1
+        },
+        {
+          "note": 31,
+          "velocity": 79,
+          "channel": 1
+        },
+        {
+          "note": 31,
+          "velocity": 81,
+          "channel": 1
+        },
+        {
+          "note": 31,
+          "velocity": 76,
+          "channel": 1
+        },
+        {
+          "note": 43,
+          "velocity": 77,
+          "channel": 1
+        },
+        {
+          "note": 31,
+          "velocity": 85,
+          "channel": 1
+        },
+        {
+          "note": 31,
+          "velocity": 79,
+          "channel": 1
+        },
+        {
+          "note": 31,
+          "velocity": 78,
+          "channel": 1
+        },
+        {
+          "note": 43,
+          "velocity": 71,
+          "channel": 1
+        },
+        {
+          "note": 31,
+          "velocity": 85,
+          "channel": 1
+        }
+      ],
+      "rowLoops": [
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": true,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": true,
+          "count": 0
+        }
+      ],
+      "selectedIndex": 46,
+      "soloRowIndex": null,
+      "outputChannel": 1
+    },
+    {
+      "sequence": [
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 59,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 63,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 69,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 48,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 59,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 63,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 69,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 48,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 59,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 63,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 69,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 48,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 59,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 63,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 69,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 48,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 59,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 63,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 69,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 48,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 59,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 63,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 69,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 48,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 59,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 63,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 69,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 48,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 59,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 63,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 69,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 48,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 59,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 63,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 69,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 48,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 75,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 69,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 52,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 75,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 56,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 56,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 51,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 62,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 69,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 66,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 57,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 66,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 68,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 55,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 73,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 71,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 66,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 63,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 69,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 76,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 55,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 58,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 58,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 77,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 44,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 55,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 40,
+          "velocity": 66,
+          "channel": 2
+        },
+        {
+          "note": 35,
+          "velocity": 74,
+          "channel": 2
+        },
+        {
+          "note": 35,
+          "velocity": 45,
+          "channel": 2
+        },
+        {
+          "note": 35,
+          "velocity": 56,
+          "channel": 2
+        },
+        {
+          "note": 40,
+          "velocity": 56,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 35,
+          "velocity": 89,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 59,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 40,
+          "velocity": 69,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 63,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 35,
+          "velocity": 76,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 69,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 40,
+          "velocity": 78,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 48,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 35,
+          "velocity": 89,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 60,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 40,
+          "velocity": 69,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 46,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 35,
+          "velocity": 76,
+          "channel": 2
+        },
+        {
+          "note": 35,
+          "velocity": 47,
+          "channel": 2
+        },
+        {
+          "note": 59,
+          "velocity": 46,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 40,
+          "velocity": 78,
+          "channel": 2
+        },
+        {
+          "note": 35,
+          "velocity": 60,
+          "channel": 2
+        },
+        {
+          "note": 40,
+          "velocity": 76,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 35,
+          "velocity": 89,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 65,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 40,
+          "velocity": 69,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 44,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 35,
+          "velocity": 76,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 55,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 40,
+          "velocity": 78,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 58,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 35,
+          "velocity": 89,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 61,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 40,
+          "velocity": 69,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 51,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 35,
+          "velocity": 76,
+          "channel": 2
+        },
+        {
+          "note": 35,
+          "velocity": 71,
+          "channel": 2
+        },
+        {
+          "note": 59,
+          "velocity": 56,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 40,
+          "velocity": 78,
+          "channel": 2
+        },
+        {
+          "note": 35,
+          "velocity": 58,
+          "channel": 2
+        },
+        {
+          "note": 40,
+          "velocity": 62,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 35,
+          "velocity": 89,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 70,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 40,
+          "velocity": 69,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 52,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 35,
+          "velocity": 76,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 59,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 40,
+          "velocity": 78,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 59,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 35,
+          "velocity": 89,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 62,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 40,
+          "velocity": 69,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 60,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 35,
+          "velocity": 76,
+          "channel": 2
+        },
+        {
+          "note": 35,
+          "velocity": 51,
+          "channel": 2
+        },
+        {
+          "note": 59,
+          "velocity": 58,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 40,
+          "velocity": 78,
+          "channel": 2
+        },
+        {
+          "note": 35,
+          "velocity": 49,
+          "channel": 2
+        },
+        {
+          "note": 40,
+          "velocity": 58,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 35,
+          "velocity": 89,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 62,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 40,
+          "velocity": 69,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 53,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 35,
+          "velocity": 76,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 46,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 40,
+          "velocity": 78,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 58,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 35,
+          "velocity": 89,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 44,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 40,
+          "velocity": 69,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 59,
+          "velocity": 55,
+          "channel": 2
+        },
+        {
+          "rest": true
+        },
+        {
+          "note": 35,
+          "velocity": 76,
+          "channel": 2
+        },
+        {
+          "note": 35,
+          "velocity": 58,
+          "channel": 2
+        },
+        {
+          "note": 40,
+          "velocity": 66,
+          "channel": 2
+        },
+        {
+          "note": 35,
+          "velocity": 74,
+          "channel": 2
+        },
+        {
+          "note": 35,
+          "velocity": 45,
+          "channel": 2
+        },
+        {
+          "note": 35,
+          "velocity": 56,
+          "channel": 2
+        },
+        {
+          "note": 40,
+          "velocity": 56,
+          "channel": 2
+        },
+        {
+          "rest": true
+        }
+      ],
+      "rowLoops": [
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": true,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        },
+        {
+          "start": false,
+          "end": true,
+          "count": 0
+        }
+      ],
+      "selectedIndex": 66,
+      "soloRowIndex": null,
+      "outputChannel": 2
+    },
+    {
+      "sequence": [
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        }
+      ],
+      "rowLoops": [
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        }
+      ],
+      "selectedIndex": 0,
+      "soloRowIndex": null,
+      "outputChannel": 3
+    },
+    {
+      "sequence": [
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        }
+      ],
+      "rowLoops": [
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        }
+      ],
+      "selectedIndex": 0,
+      "soloRowIndex": null,
+      "outputChannel": 4
+    },
+    {
+      "sequence": [
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        }
+      ],
+      "rowLoops": [
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        }
+      ],
+      "selectedIndex": 0,
+      "soloRowIndex": null,
+      "outputChannel": 5
+    },
+    {
+      "sequence": [
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        }
+      ],
+      "rowLoops": [
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        }
+      ],
+      "selectedIndex": 0,
+      "soloRowIndex": null,
+      "outputChannel": 6
+    },
+    {
+      "sequence": [
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        }
+      ],
+      "rowLoops": [
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        }
+      ],
+      "selectedIndex": 0,
+      "soloRowIndex": null,
+      "outputChannel": 7
+    },
+    {
+      "sequence": [
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        }
+      ],
+      "rowLoops": [
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        }
+      ],
+      "selectedIndex": 0,
+      "soloRowIndex": null,
+      "outputChannel": 8
+    },
+    {
+      "sequence": [
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        }
+      ],
+      "rowLoops": [
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        }
+      ],
+      "selectedIndex": 0,
+      "soloRowIndex": null,
+      "outputChannel": 9
+    },
+    {
+      "sequence": [
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        }
+      ],
+      "rowLoops": [
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        }
+      ],
+      "selectedIndex": 0,
+      "soloRowIndex": null,
+      "outputChannel": 10
+    },
+    {
+      "sequence": [
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        }
+      ],
+      "rowLoops": [
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        }
+      ],
+      "selectedIndex": 0,
+      "soloRowIndex": null,
+      "outputChannel": 11
+    },
+    {
+      "sequence": [
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        }
+      ],
+      "rowLoops": [
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        }
+      ],
+      "selectedIndex": 0,
+      "soloRowIndex": null,
+      "outputChannel": 12
+    },
+    {
+      "sequence": [
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        }
+      ],
+      "rowLoops": [
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        }
+      ],
+      "selectedIndex": 0,
+      "soloRowIndex": null,
+      "outputChannel": 13
+    },
+    {
+      "sequence": [
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        }
+      ],
+      "rowLoops": [
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        }
+      ],
+      "selectedIndex": 0,
+      "soloRowIndex": null,
+      "outputChannel": 14
+    },
+    {
+      "sequence": [
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        },
+        {
+          "rest": true
+        }
+      ],
+      "rowLoops": [
+        {
+          "start": false,
+          "end": false,
+          "count": 0
+        }
+      ],
+      "selectedIndex": 0,
+      "soloRowIndex": null,
+      "outputChannel": 15
+    }
+  ]
+}
